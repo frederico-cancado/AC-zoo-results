@@ -1,0 +1,12 @@
+name = "ac-zoo-root-matching"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[[lean_lib]]
+name = "RootMatching"
+
+[[lean_lib]]
+name = "ClassicalPackaging"
+
+[[lean_lib]]
+name = "Audit"

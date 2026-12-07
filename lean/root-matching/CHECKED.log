@@ -1,0 +1,24 @@
+Private partial root-matching verification; Lean source and axiom audit only.
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exit code: 0
+
+$ lake build
+✔ [6/8] Built Audit (262ms)
+Build completed successfully (8 jobs).
+Exit code: 0
+
+$ lake env lean Audit.lean
+Exit code: 0
+
+$ lake env lean --stdin
+'ACZoo.RootMatching.unique_matching_label' does not depend on any axioms
+'ACZoo.RootMatching.functional_relation' does not depend on any axioms
+'ACZoo.RootMatching.matching_selectors_agree' does not depend on any axioms
+'ACZoo.RootMatching.decodedMatch' does not depend on any axioms
+'ACZoo.RootMatching.selectorOfDecoders' does not depend on any axioms
+'ACZoo.RootMatching.selectorOfDecoders_matches' does not depend on any axioms
+'ACZoo.RootMatching.ClassicalPackaging.selector' depends on axioms: [Classical.choice]
+'ACZoo.RootMatching.ClassicalPackaging.selector_matches' depends on axioms: [Classical.choice]
+'ACZoo.RootMatching.ClassicalPackaging.selector_is_forced' depends on axioms: [Classical.choice]
+Exit code: 0
