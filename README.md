@@ -2,7 +2,15 @@
 
 **Frederico Cançado — articles and preliminary research**
 
-## Latest article — 14 October 2026 (corrected 15 October 2026)
+## Bases over one fixed field and the axiom of choice
+
+**Frederico Cançado · Research preprint · 7 December 2026**
+
+Fix a field $F$. Does the existence of a Hamel basis in every vector space over $F$ imply the axiom of choice? This preprint gives a proof in pure ZF that uses the same field throughout, including when $F$ is the two-element field or the rationals. The proof was developed with AI assistance and awaits independent mathematical review.
+
+[Read the five-page preprint](articles/2026-12-07-fixed-field-bases/fixed-field-bases.pdf) · [Manuscript source](articles/2026-12-07-fixed-field-bases/fixed-field-bases.md) · [Literature check](articles/2026-12-07-fixed-field-bases/literature-check.md) · [Weak Choice Atlas entry](https://frederico-cancado.github.io/weak-choice-atlas/#principle/vector_basis_fixed_field?theory=ZF&research=1)
+
+## Article — 14 October 2026 (corrected 15 October 2026)
 
 ### Algebraic closures: existence without uniqueness
 
