@@ -27,6 +27,47 @@ theorem FinitelyEncoded.subtype {A : Type v} {P : A → Prop}
   obtain ⟨n, code, injective⟩ := h
   exact ⟨n, fun x => code x.val, fun {_ _} hxy => Subtype.ext (injective hxy)⟩
 
+/-- A finite ordinal labels the elements by a total injective functional graph. -/
+def FinitelyGraphEncoded (A : Type v) : Prop :=
+  ∃ n : Nat, ∃ code : A → Fin n → Prop,
+    (∀ x, ∃ k, code x k) ∧
+    (∀ {x j k}, code x j → code x k → j = k) ∧
+    (∀ {x y k}, code x k → code y k → x = y)
+
+theorem FinitelyEncoded.toGraph {A : Type v} (finite : FinitelyEncoded A) : FinitelyGraphEncoded A := by
+  obtain ⟨n, code, inj⟩ := finite
+  exact ⟨n, fun x k => code x = k, fun x => ⟨code x, rfl⟩,
+    fun h k => h.symm.trans k, fun h k => inj (h.trans k.symm)⟩
+
+theorem FinitelyGraphEncoded.ofInjective {A : Type u} {B : Type v} (f : A → B)
+    (inj : Function.Injective f) (finite : FinitelyGraphEncoded B) : FinitelyGraphEncoded A := by
+  obtain ⟨n, code, total, unique, injective⟩ := finite
+  exact ⟨n, fun a k => code (f a) k, fun a => total (f a), fun hx hy => unique hx hy,
+    fun hx hy => inj (injective hx hy)⟩
+
+theorem FinitelyGraphEncoded.subtype {A : Type v} {P : A → Prop}
+    (finite : FinitelyGraphEncoded A) : FinitelyGraphEncoded (Subtype P) :=
+  finite.ofInjective Subtype.val (fun {_ _} h => Subtype.ext h)
+
+/-- Compose a total injective functional graph with a finite graph encoding. -/
+theorem FinitelyGraphEncoded.ofFunctionalEmbedding {A : Type u} {B : Type v}
+    (r : A → B → Prop) (existsValue : ∀ a, ∃ b, r a b)
+    (uniqueValue : ∀ {a b c}, r a b → r a c → b = c)
+    (injectiveValue : ∀ {a a' b}, r a b → r a' b → a = a')
+    (finite : FinitelyGraphEncoded B) : FinitelyGraphEncoded A := by
+  obtain ⟨n, code, total, unique, injective⟩ := finite
+  refine ⟨n, fun a k => ∃ b, r a b ∧ code b k, ?_, ?_, ?_⟩
+  · intro a
+    obtain ⟨b, hb⟩ := existsValue a
+    obtain ⟨k, hk⟩ := total b
+    exact ⟨k, b, hb, hk⟩
+  · rintro a i j ⟨b, hb, hi⟩ ⟨c, hc, hj⟩
+    cases uniqueValue hb hc
+    exact unique hi hj
+  · rintro a a' i ⟨b, hb, hi⟩ ⟨c, hc, hj⟩
+    cases injective hi hj
+    exact injectiveValue hb hc
+
 /-- Group operations and laws without adding a classical library dependency. -/
 structure GroupData (A : Type v) where
   mul : A → A → A
@@ -167,9 +208,10 @@ structure GroupSystem {ι : Type u} (ord : DirectedOrder ι)
     (bond hij).map ((bond hjk).map x) = (bond (ord.trans hij hjk)).map x
   surjective {i j : ι} (h : ord.le i j) : Function.Surjective (bond h).map
 
-structure TorsorSystem {ι : Type u} (ord : DirectedOrder ι) extends GroupSystem.{u, v} ord where
+structure TorsorSystem {ι : Type u} (ord : DirectedOrder ι)
+    (finiteType : Type v → Prop := FinitelyEncoded) extends GroupSystem.{u, v} ord finiteType where
   points : ι → Type v
-  finitePoints (i : ι) : FinitelyEncoded (points i)
+  finitePoints (i : ι) : finiteType (points i)
   inhabitedPoints (i : ι) : Nonempty (points i)
   action (i : ι) : RegularAction (group i) (points i)
   restrict {i j : ι} (h : ord.le i j) : points j → points i
@@ -180,7 +222,8 @@ structure TorsorSystem {ι : Type u} (ord : DirectedOrder ι) extends GroupSyste
   equivariant {i j : ι} (h : ord.le i j) (g : carrier j) (x : points j) :
     restrict h ((action j).act g x) = (action i).act ((bond h).map g) (restrict h x)
 
-def TorsorSystem.HasPoint {ι : Type u} {ord : DirectedOrder ι} (X : TorsorSystem.{u, v} ord) :
+def TorsorSystem.HasPoint {ι : Type u} {ord : DirectedOrder ι} {finiteType : Type v → Prop}
+    (X : TorsorSystem.{u, v} ord finiteType) :
     Prop :=
   ∃ x : (i : ι) → X.points i,
     ∀ ⦃i j : ι⦄ (h : ord.le i j), X.restrict h (x j) = x i
@@ -196,14 +239,14 @@ def IsLiftGraph {ι : Type u} {ord : DirectedOrder ι} {finiteType : Type v → 
   (∀ (i j : ι) (h : ord.le i j) (x : S.carrier j), r j x → r i ((S.bond h).map x)) ∧
   r i₀ a
 
-variable {ι : Type u} {ord : DirectedOrder ι} (S : GroupSystem.{u, v} ord)
-variable {i₀ : ι} (a : S.carrier i₀)
-
 /-- The system of fibers and kernels on the tail above the chosen index. -/
-def fiberSystem : TorsorSystem (ord.tailOrder i₀) where
+def fiberSystemWith {ι : Type u} {ord : DirectedOrder ι} {finiteType : Type v → Prop}
+    (S : GroupSystem.{u, v} ord finiteType) {i₀ : ι} (a : S.carrier i₀)
+    (subtypeFinite : ∀ {A : Type v} {P : A → Prop}, finiteType A → finiteType (Subtype P)) :
+    TorsorSystem (ord.tailOrder i₀) finiteType where
   carrier j := (S.bond j.property).Kernel
   group j := (S.bond j.property).kernelGroup
-  finite j := (S.finite j.val).subtype
+  finite j := subtypeFinite (S.finite j.val)
   bond {i j} h := Hom.restrictKernel (S.bond i.property) (S.bond j.property) (S.bond h)
     (S.bond_trans i.property h)
   bond_refl i x := Subtype.ext (S.bond_refl i.val x.val)
@@ -212,7 +255,7 @@ def fiberSystem : TorsorSystem (ord.tailOrder i₀) where
     (S.bond i.property) (S.bond j.property) (S.bond h) (S.bond_trans i.property h)
     (S.group i₀).one (S.surjective h)
   points j := (S.bond j.property).Fiber a
-  finitePoints j := (S.finite j.val).subtype
+  finitePoints j := subtypeFinite (S.finite j.val)
   inhabitedPoints j := by
     obtain ⟨x, hx⟩ := S.surjective j.property a
     exact ⟨⟨x, hx⟩⟩
@@ -226,6 +269,12 @@ def fiberSystem : TorsorSystem (ord.tailOrder i₀) where
     a (S.surjective h)
   equivariant {i j} h g x := Hom.restrictFiber_equivariant
     (S.bond i.property) (S.bond j.property) (S.bond h) (S.bond_trans i.property h) a g x
+
+variable {ι : Type u} {ord : DirectedOrder ι} (S : GroupSystem.{u, v} ord)
+variable {i₀ : ι} (a : S.carrier i₀)
+
+/-- The fiber system with function data for finite encodings. -/
+def fiberSystem : TorsorSystem (ord.tailOrder i₀) := S.fiberSystemWith a FinitelyEncoded.subtype
 
 abbrev TailPoint := (j : ord.Tail i₀) → (S.fiberSystem a).points j
 

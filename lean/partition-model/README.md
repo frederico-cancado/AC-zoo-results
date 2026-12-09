@@ -1,0 +1,20 @@
+# The partition-principle model in Lean
+
+This package checks extensions and reusable lemmas for the first-order membership language of OpenAI's *The Partition Principle does not imply Choice*. The original construction and its code come from [OpenAI Math at `adc7f124`](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/SetTheory/PartitionConsistency). The October 7 AC ZOO report uses this construction as an external input.
+
+[HomogeneousInputs.lean](HomogeneousInputs.lean) proves that the original model forces a nonempty generator whose products with ordinals surject onto all nonempty sets, and whose non-well-orderable surjective images are bijective with the generator. The consistency theorem retains the original target `ZF + PP + ACwo + ¬AC`. [InternalGraphs.lean](InternalGraphs.lean) constructs first-order definable graphs by Replacement. [InternalAntichains.lean](InternalAntichains.lean) derives finiteness of internal cardinal antichains from the internal finite-basis sentence in any model of ZF. Deriving that sentence from the generator properties and ordinal choice remains open in Lean.
+
+Run from this directory with Git and Elan installed. The package pins Lean 4.34.1 and the same Mathlib revision as the original formalization.
+
+```sh
+mkdir -p .lake
+git clone --depth=1 --filter=blob:none --no-checkout https://github.com/openai/math.git .lake/openai-source
+git -C .lake/openai-source sparse-checkout init --cone
+git -C .lake/openai-source sparse-checkout set lean/OAI/SetTheory/PartitionConsistency
+git -C .lake/openai-source fetch --depth=1 --filter=blob:none origin adc7f1241b42e322a6451854ab7e4b4c146bf78a
+git -C .lake/openai-source checkout --detach adc7f1241b42e322a6451854ab7e4b4c146bf78a
+lake exe cache get Mathlib
+lake build
+```
+
+Use a short checkout path on Windows. The older toolchain's cache extractor can hit the Windows path-length limit on nested Mathlib artifacts. The upstream files and their license are fetched into the ignored build directory.

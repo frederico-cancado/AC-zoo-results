@@ -23,6 +23,18 @@ import PowerSetRootBounds
 #guard_msgs in
 #print axioms ACZoo.FiniteTorsors.TorsorSystem.pointGraph_of_projection
 
+/-- info: 'ACZoo.FiniteTorsors.TorsorSystem.graphProjection_of_graphCompactness' does not depend on any axioms -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.TorsorSystem.graphProjection_of_graphCompactness
+
+/-- info: 'ACZoo.FiniteTorsors.TorsorSystem.graphProjection_iff_graphCompactness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.TorsorSystem.graphProjection_iff_graphCompactness
+
+/-- info: 'ACZoo.FiniteTorsors.FiniteChoice.finite_choiceGraph_of_graphProjection' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.FiniteChoice.finite_choiceGraph_of_graphProjection
+
 /-- info: 'ACZoo.FiniteTorsors.TorsorSystem.twoOrbitBond_eq_iff_kernelOrbit' does not depend on any axioms -/
 #guard_msgs in
 #print axioms ACZoo.FiniteTorsors.TorsorSystem.twoOrbitBond_eq_iff_kernelOrbit

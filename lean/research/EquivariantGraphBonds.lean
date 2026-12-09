@@ -14,27 +14,10 @@ namespace ACZoo.FiniteTorsors
 
 universe u v
 
-/-- A finite ordinal labels the elements by a total injective functional graph. -/
-def FinitelyGraphEncoded (A : Type v) : Prop :=
-  ∃ n : Nat, ∃ code : A → Fin n → Prop,
-    (∀ x, ∃ k, code x k) ∧
-    (∀ {x j k}, code x j → code x k → j = k) ∧
-    (∀ {x y k}, code x k → code y k → x = y)
-
-theorem FinitelyEncoded.toGraph {A : Type v} (finite : FinitelyEncoded A) : FinitelyGraphEncoded A := by
-  obtain ⟨n, code, inj⟩ := finite
-  exact ⟨n, fun x k => code x = k, fun x => ⟨code x, rfl⟩,
-    fun h k => h.symm.trans k, fun h k => inj (h.trans k.symm)⟩
-
-theorem FinitelyGraphEncoded.ofInjective {A B : Type v} (f : A → B)
-    (inj : Function.Injective f) (finite : FinitelyGraphEncoded B) : FinitelyGraphEncoded A := by
-  obtain ⟨n, code, total, unique, injective⟩ := finite
-  exact ⟨n, fun a k => code (f a) k, fun a => total (f a), fun hx hy => unique hx hy,
-    fun hx hy => inj (injective hx hy)⟩
-
 namespace TorsorSystem
 
-variable {I : Type u} {ord : DirectedOrder I} (X : TorsorSystem.{u, v} ord)
+variable {I : Type u} {ord : DirectedOrder I} {finiteType : Type v → Prop}
+    (X : TorsorSystem.{u, v} ord finiteType)
 
 structure OrbitPerm (i : I) where
   relates : X.TwoOrbits i → X.TwoOrbits i → Prop
@@ -53,7 +36,7 @@ theorem ext {p q : X.OrbitPerm i} (iff : ∀ x y, p.relates x y ↔ q.relates x 
       cases eq
       rfl
 
-def identity (X : TorsorSystem.{u, v} ord) (i : I) : X.OrbitPerm i :=
+def identity (X : TorsorSystem.{u, v} ord finiteType) (i : I) : X.OrbitPerm i :=
   ⟨Eq, ⟨fun x => ⟨x, rfl⟩, fun h k => h.symm.trans k, fun x => ⟨x, rfl⟩,
     fun h k => h.trans k.symm, fun g {_ _} h => congrArg (X.twoOrbitAction i g) h⟩⟩
 
@@ -82,7 +65,7 @@ def compose (p q : X.OrbitPerm i) : X.OrbitPerm i where
     · rintro g x y ⟨z, hx, hy⟩
       exact ⟨X.twoOrbitAction i g z, q.spec.equivariant g hx, p.spec.equivariant g hy⟩
 
-def group (X : TorsorSystem.{u, v} ord) (i : I) : GroupData (X.OrbitPerm i) where
+def group (X : TorsorSystem.{u, v} ord finiteType) (i : I) : GroupData (X.OrbitPerm i) where
   mul := compose
   one := identity X i
   inv := reverse
@@ -141,7 +124,7 @@ def project (h : ord.le i j) (p : X.OrbitPerm j) : X.OrbitPerm i where
       · rw [X.twoOrbitBond_equivariant, hk, ha]
       · rw [X.twoOrbitBond_equivariant, hk, hb]
 
-def projectHom (X : TorsorSystem.{u, v} ord) (h : ord.le i j) : Hom (group X j) (group X i) where
+def projectHom (X : TorsorSystem.{u, v} ord finiteType) (h : ord.le i j) : Hom (group X j) (group X i) where
   map := project h
   map_one := ext fun x y => by
     constructor
@@ -301,7 +284,7 @@ private theorem jointOrbit_projects (h : ord.le i j) (p : X.OrbitPerm i)
   exact p.spec.equivariant ((X.bond h).map g) base
 
 /-- Lift the two images of locally chosen orbit representatives. -/
-theorem project_surjective (X : TorsorSystem.{u, v} ord) (h : ord.le i j) :
+theorem project_surjective (X : TorsorSystem.{u, v} ord finiteType) (h : ord.le i j) :
     Function.Surjective (projectHom X h).map := by
   intro p
   obtain ⟨x⟩ := X.inhabitedPoints j
@@ -346,7 +329,8 @@ theorem determined {p q : X.OrbitPerm i} {a₀ a₁ b₀ b₁ : X.TwoOrbits i}
   have qz := atPoint q q₀ q₁
   exact ⟨fun h => (p.spec.leftUnique pz h) ▸ qz, fun h => (q.spec.leftUnique qz h) ▸ pz⟩
 
-private theorem sum_finite {A B : Type v} (aFinite : FinitelyEncoded A) (bFinite : FinitelyEncoded B) :
+private theorem sum_finite {A : Type u} {B : Type v}
+    (aFinite : FinitelyEncoded A) (bFinite : FinitelyEncoded B) :
     FinitelyEncoded (A ⊕ B) := by
   obtain ⟨n, codeA, injA⟩ := aFinite
   obtain ⟨m, codeB, injB⟩ := bFinite
@@ -374,32 +358,80 @@ private theorem sum_finite {A B : Type v} (aFinite : FinitelyEncoded A) (bFinite
       exact False.elim ((Nat.not_le_of_lt bound) impossible)
     | inr b => exact congrArg Sum.inr (injB (Fin.ext (Nat.add_left_cancel h)))
 
+private theorem ordinal_finite (n : Nat) : FinitelyEncoded (Fin n) :=
+  ⟨n, id, fun {_ _} h => h⟩
+
+private theorem sum_graphFinite {A : Type u} {B : Type v}
+    (aFinite : FinitelyGraphEncoded A) (bFinite : FinitelyGraphEncoded B) :
+    FinitelyGraphEncoded (A ⊕ B) := by
+  obtain ⟨n, codeA, totalA, uniqueA, injA⟩ := aFinite
+  obtain ⟨m, codeB, totalB, uniqueB, injB⟩ := bFinite
+  let relates (x : A ⊕ B) (y : Fin n ⊕ Fin m) : Prop :=
+    match x, y with
+    | .inl x, .inl y => codeA x y
+    | .inr x, .inr y => codeB x y
+    | _, _ => False
+  apply FinitelyGraphEncoded.ofFunctionalEmbedding relates _ _ _
+    (sum_finite (ordinal_finite n) (ordinal_finite m)).toGraph
+  · intro x
+    cases x with
+    | inl x =>
+      obtain ⟨k, hk⟩ := totalA x
+      exact ⟨.inl k, hk⟩
+    | inr x =>
+      obtain ⟨k, hk⟩ := totalB x
+      exact ⟨.inr k, hk⟩
+  · intro x y z hy hz
+    cases x <;> cases y <;> cases z
+    all_goals first
+      | exact False.elim hy
+      | exact False.elim hz
+      | exact congrArg Sum.inl (uniqueA hy hz)
+      | exact congrArg Sum.inr (uniqueB hy hz)
+  · intro x y k hx hy
+    cases x <;> cases y <;> cases k
+    all_goals first
+      | exact False.elim hx
+      | exact False.elim hy
+      | exact congrArg Sum.inl (injA hx hy)
+      | exact congrArg Sum.inr (injB hx hy)
+
+private theorem prod_graphFinite {A : Type u} {B : Type v}
+    (aFinite : FinitelyGraphEncoded A) (bFinite : FinitelyGraphEncoded B) :
+    FinitelyGraphEncoded (A × B) := by
+  obtain ⟨n, codeA, totalA, uniqueA, injA⟩ := aFinite
+  obtain ⟨m, codeB, totalB, uniqueB, injB⟩ := bFinite
+  let relates (x : A × B) (y : Fin n × Fin m) : Prop := codeA x.1 y.1 ∧ codeB x.2 y.2
+  apply FinitelyGraphEncoded.ofFunctionalEmbedding relates _ _ _
+    ((ordinal_finite n).prod (ordinal_finite m)).toGraph
+  · intro x
+    obtain ⟨a, ha⟩ := totalA x.1
+    obtain ⟨b, hb⟩ := totalB x.2
+    exact ⟨(a, b), ha, hb⟩
+  · exact fun {_ _ _} hy hz => Prod.ext (uniqueA hy.1 hz.1) (uniqueB hy.2 hz.2)
+  · exact fun {_ _ _} hx hy => Prod.ext (injA hx.1 hy.1) (injB hx.2 hy.2)
+
 /-- Numbering via the images of the two representatives chosen at this one stage. -/
-theorem finite (X : TorsorSystem.{u, v} ord) (i : I) : FinitelyGraphEncoded (X.OrbitPerm i) := by
+theorem finiteWith (X : TorsorSystem.{u, v} ord finiteType) (i : I)
+    (carrierFinite : FinitelyGraphEncoded (X.carrier i))
+    (pointsFinite : FinitelyGraphEncoded (X.points i)) : FinitelyGraphEncoded (X.OrbitPerm i) := by
   obtain ⟨x⟩ := X.inhabitedPoints i
   let a₀ : X.TwoOrbits i := .inl (X.group i).one
   let a₁ : X.TwoOrbits i := .inr x
   have sources : component a₀ ≠ component a₁ := Bool.noConfusion
-  have finiteStage := sum_finite (X.finite i) (X.finitePoints i)
-  obtain ⟨n, code, injective⟩ := finiteStage.prod finiteStage
-  let numbers (p : X.OrbitPerm i) (k : Fin n) :=
-    ∃ b₀ b₁, p.relates a₀ b₀ ∧ p.relates a₁ b₁ ∧ code (b₀, b₁) = k
-  refine ⟨n, numbers, ?_, ?_, ?_⟩
+  have finiteStage := sum_graphFinite carrierFinite pointsFinite
+  let relates (p : X.OrbitPerm i) (pair : X.TwoOrbits i × X.TwoOrbits i) :=
+    p.relates a₀ pair.1 ∧ p.relates a₁ pair.2
+  apply FinitelyGraphEncoded.ofFunctionalEmbedding relates _ _ _ (prod_graphFinite finiteStage finiteStage)
   · intro p
     obtain ⟨y₀, hy₀⟩ := p.spec.leftTotal a₀
     obtain ⟨y₁, hy₁⟩ := p.spec.leftTotal a₁
-    exact ⟨code (y₀, y₁), y₀, y₁, hy₀, hy₁, rfl⟩
-  · rintro p j k ⟨y₀, y₁, hy₀, hy₁, hj⟩ ⟨z₀, z₁, hz₀, hz₁, hk⟩
-    cases p.spec.leftUnique hy₀ hz₀
-    cases p.spec.leftUnique hy₁ hz₁
-    exact hj.symm.trans hk
-  · rintro p q k ⟨y₀, y₁, hy₀, hy₁, hy⟩ ⟨z₀, z₁, hz₀, hz₁, hz⟩
-    have eq : (y₀, y₁) = (z₀, z₁) := injective (hy.trans hz.symm)
-    cases Prod.mk.inj eq with
-    | intro h₀ h₁ =>
-      cases h₀
-      cases h₁
-      exact determined sources hy₀ hy₁ hz₀ hz₁
+    exact ⟨(y₀, y₁), hy₀, hy₁⟩
+  · exact fun {p _ _} h k => Prod.ext (p.spec.leftUnique h.1 k.1) (p.spec.leftUnique h.2 k.2)
+  · exact fun {_ _ _} h k => determined sources h.1 h.2 k.1 k.2
+
+theorem finite (X : TorsorSystem.{u, v} ord) (i : I) : FinitelyGraphEncoded (X.OrbitPerm i) :=
+  finiteWith X i (X.finite i).toGraph (X.finitePoints i).toGraph
 
 end OrbitPerm
 
@@ -457,7 +489,7 @@ def mul (p q : X.SignedPerm i) : X.SignedPerm i where
     rintro x y ⟨z, hx, hy⟩
     rw [p.sign hy, q.sign hx, Bool.xor_assoc]
 
-def one (X : TorsorSystem.{u, v} ord) (i : I) : X.SignedPerm i where
+def one (X : TorsorSystem.{u, v} ord finiteType) (i : I) : X.SignedPerm i where
   perm := OrbitPerm.identity X i
   flip := false
   sign := by intro x y h; rw [Bool.false_xor]; exact congrArg component h.symm
@@ -469,7 +501,7 @@ def inv (p : X.SignedPerm i) : X.SignedPerm i where
     intro x y h
     rw [p.sign h, ← Bool.xor_assoc, Bool.xor_self, Bool.false_xor]
 
-def group (X : TorsorSystem.{u, v} ord) (i : I) : GroupData (X.SignedPerm i) where
+def group (X : TorsorSystem.{u, v} ord finiteType) (i : I) : GroupData (X.SignedPerm i) where
   mul := mul
   one := one X i
   inv := inv
@@ -486,13 +518,13 @@ def project (h : ord.le i j) (p : X.SignedPerm j) : X.SignedPerm i where
     rintro x y ⟨z, w, hw, rfl, rfl⟩
     simpa only [OrbitPerm.component_bond] using p.sign hw
 
-def projectHom (X : TorsorSystem.{u, v} ord) (h : ord.le i j) :
+def projectHom (X : TorsorSystem.{u, v} ord finiteType) (h : ord.le i j) :
     Hom (group X j) (group X i) where
   map := project h
   map_one := ext (OrbitPerm.projectHom X h).map_one
   map_mul p q := ext ((OrbitPerm.projectHom X h).map_mul p.perm q.perm)
 
-theorem project_surjective (X : TorsorSystem.{u, v} ord) (h : ord.le i j) :
+theorem project_surjective (X : TorsorSystem.{u, v} ord finiteType) (h : ord.le i j) :
     Function.Surjective (projectHom X h).map := by
   intro q
   obtain ⟨p, agrees⟩ := OrbitPerm.project_surjective X h q.perm
@@ -507,22 +539,27 @@ theorem project_surjective (X : TorsorSystem.{u, v} ord) (h : ord.le i j) :
   exact ⟨lifted, ext agrees⟩
 
 /-- The inverse system of equivariant graph automorphisms with their indicated signs. -/
-def groupSystem (X : TorsorSystem.{u, v} ord) : GroupSystem ord FinitelyGraphEncoded where
+def groupSystemWith (X : TorsorSystem.{u, v} ord finiteType)
+    (asGraph : ∀ {A : Type v}, finiteType A → FinitelyGraphEncoded A) :
+    GroupSystem ord FinitelyGraphEncoded where
   carrier := X.SignedPerm
   group := group X
   finite i := FinitelyGraphEncoded.ofInjective SignedPerm.perm (fun {_ _} h => ext h)
-    (OrbitPerm.finite X i)
+    (OrbitPerm.finiteWith X i (asGraph (X.finite i)) (asGraph (X.finitePoints i)))
   bond := projectHom X
   bond_refl _ p := ext p.perm.project_reflexive
   bond_trans hij hjk p := ext (p.perm.project_transitive hij hjk)
   surjective := project_surjective X
 
-def flipHom (X : TorsorSystem.{u, v} ord) (i : I) : Hom ((groupSystem X).group i) boolGroup where
+def groupSystem (X : TorsorSystem.{u, v} ord) : GroupSystem ord FinitelyGraphEncoded :=
+  groupSystemWith X FinitelyEncoded.toGraph
+
+def flipHom (X : TorsorSystem.{u, v} ord finiteType) (i : I) : Hom (group X i) boolGroup where
   map p := ⟨p.flip⟩
   map_one := rfl
   map_mul _ _ := rfl
 
-theorem flip_surjective (X : TorsorSystem.{u, v} ord) (i : I) :
+theorem flip_surjective (X : TorsorSystem.{u, v} ord finiteType) (i : I) :
     Function.Surjective (flipHom X i).map := by
   rintro ⟨b⟩
   cases b with
@@ -533,8 +570,8 @@ theorem flip_surjective (X : TorsorSystem.{u, v} ord) (i : I) :
     intro x y h
     cases x <;> cases y <;> first | rfl | exact False.elim h
 
-theorem flip_commutes (X : TorsorSystem.{u, v} ord) (h : ord.le i j) (p : X.SignedPerm j) :
-    (flipHom X i).map ((groupSystem X).bond h |>.map p) = (flipHom X j).map p := rfl
+theorem flip_commutes (X : TorsorSystem.{u, v} ord finiteType) (h : ord.le i j) (p : X.SignedPerm j) :
+    (flipHom X i).map ((projectHom X h).map p) = (flipHom X j).map p := rfl
 
 end SignedPerm
 

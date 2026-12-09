@@ -1,0 +1,9 @@
+name = "ac-zoo-nielsen-schreier"
+defaultTargets = ["NielsenSchreierSelection"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "NielsenSchreierSelection"
+roots = ["FreeWordConjugacy", "WeightedRotations", "NielsenSchreierSelection", "MarkerDecoding", "FreeWordGroup", "KernelMarkerClass", "KernelBasisChoice"]

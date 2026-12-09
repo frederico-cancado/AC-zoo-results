@@ -15,7 +15,8 @@ namespace ACZoo.FiniteTorsors.TorsorSystem
 
 universe u v
 
-variable {I : Type u} {ord : DirectedOrder I} (X : TorsorSystem.{u, v} ord)
+variable {I : Type u} {ord : DirectedOrder I} {finiteType : Type v → Prop}
+    (X : TorsorSystem.{u, v} ord finiteType)
 
 abbrev TwoOrbits (i : I) := Sum (X.carrier i) (X.points i)
 

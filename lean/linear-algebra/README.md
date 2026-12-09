@@ -1,0 +1,18 @@
+# Linear algebra and algebraic closures
+
+This package uses Mathlib with Lean 4.36.0. It checks parts of the fixed-field bases preprint and the algebraic-closures supplement using actual linear maps, quotient spaces, bases, and intermediate fields.
+
+Run from this directory with Elan installed.
+
+```sh
+lake exe cache get Mathlib.Algebra.DirectSum.Module Mathlib.Data.Finset.Max \
+  Mathlib.LinearAlgebra.Basis.Basic Mathlib.LinearAlgebra.Dimension.StrongRankCondition \
+  Mathlib.LinearAlgebra.Finsupp.LinearCombination Mathlib.LinearAlgebra.Finsupp.Supported \
+  Mathlib.LinearAlgebra.Quotient.Basic Mathlib.FieldTheory.IsAlgClosed.Basic \
+  Mathlib.FieldTheory.SplittingField.IsSplittingField
+lake build
+```
+
+The [fixed-field extension proof](FixedFieldExtensions.lean) extends one scalar map on a direct sum and uses it for every coordinate. The [block-splitting proof](FixedFieldBlockSplitting.lean) takes the disjoint finite sets of basis elements as input. The [section proof](FixedFieldKernelSupports.lean) uses an extension into the kernel to construct a uniquely specified element in every fiber. The [canonical row proof](FixedFieldCanonicalRows.lean) proves that pivot coordinates determine a vector and that each pivot has a unique normalized row in the span of one finite support class. Its graph-valued conclusion uses excluded middle as an explicit hypothesis and has no `Classical.choice` dependency. Assembling the replaced support classes into a basis and coding their indices remain open formalization steps.
+
+The [closure assembly proof](CoherentClosureIsomorphism.lean) constructs directed finite splitting-field stages from lists of polynomials, verifies that local isomorphisms restrict surjectively, and glues compatible local isomorphism graphs. [The torsor construction](ClosureFromTorsors.lean) applies graph-valued torsor compactness to these stages and yields a global isomorphism graph for supplied algebraic closures in the same carrier universe. These Mathlib formulations use the ambient classical metatheory. Guarded axiom checks identify the dependencies. The internal ZF statements still require interpreting the structures and hypotheses inside the set-theoretic model.

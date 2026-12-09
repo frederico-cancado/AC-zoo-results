@@ -1,0 +1,36 @@
+name = "ac-zoo-linear-algebra"
+version = "0.1.0"
+defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "ClosureFromTorsors"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "ac-zoo-research"
+path = "../research"
+
+[[lean_lib]]
+name = "FixedFieldExtensions"
+
+[[lean_lib]]
+name = "FixedFieldBlockSplitting"
+
+[[lean_lib]]
+name = "FixedFieldKernelSupports"
+
+[[lean_lib]]
+name = "FixedFieldSupportRank"
+
+[[lean_lib]]
+name = "FixedFieldCanonicalRows"
+
+[[lean_lib]]
+name = "CoherentClosureIsomorphism"
+
+[[lean_lib]]
+name = "ClosureFromTorsors"
