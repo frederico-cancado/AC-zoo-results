@@ -6,6 +6,13 @@ import InternalOrdinalOrder
 import InternalSetOperations
 import InternalSliceCandidates
 import InternalSlices
+import InternalCopiedPart
+import InternalDisjointUnion
+import InternalEmbeddingOrdinals
+import InternalGraphOperations
+import InternalIndexedBijection
+import InternalOrdinalBounds
+import InternalSliceInjections
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -98,3 +105,59 @@ info: 'OAI.PartitionConsistency.InternalOrdinalOrder.existsUnique_leastOrdinal' 
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalOrdinalOrder.existsUnique_leastOrdinal
+
+/--
+info: 'OAI.PartitionConsistency.InternalCopiedPart.exists_copiedPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCopiedPart.exists_copiedPart
+
+/--
+info: 'OAI.PartitionConsistency.InternalDisjointUnion.exists_disjointUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDisjointUnion.exists_disjointUnion
+
+/--
+info: 'OAI.PartitionConsistency.InternalEmbeddingOrdinals.exists_sliceOrdinalGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalEmbeddingOrdinals.exists_sliceOrdinalGraph
+
+/--
+info: 'OAI.PartitionConsistency.InternalGraphOperations.exists_inverse_bijection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalGraphOperations.exists_inverse_bijection
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedBijection.exists_indexedBijection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedBijection.exists_indexedBijection
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalBounds.exists_ordinalBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalBounds.exists_ordinalBound
+
+/--
+info: 'OAI.PartitionConsistency.InternalSliceInjections.exists_boundedSliceInjectionGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSliceInjections.exists_boundedSliceInjectionGraph

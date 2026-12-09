@@ -1,6 +1,6 @@
 name = "ac-zoo-linear-algebra"
 version = "0.1.0"
-defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "ClosureFromTorsors"]
+defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "ClosureFromTorsors"]
 
 [leanOptions]
 warningAsError = true
@@ -28,6 +28,9 @@ name = "FixedFieldSupportRank"
 
 [[lean_lib]]
 name = "FixedFieldCanonicalRows"
+
+[[lean_lib]]
+name = "FixedFieldCanonicalBasis"
 
 [[lean_lib]]
 name = "CoherentClosureIsomorphism"

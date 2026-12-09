@@ -42,3 +42,24 @@ name = "InternalSliceCandidates"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "InternalGraphOperations"
+
+[[lean_lib]]
+name = "InternalDisjointUnion"
+
+[[lean_lib]]
+name = "InternalIndexedBijection"
+
+[[lean_lib]]
+name = "InternalCopiedPart"
+
+[[lean_lib]]
+name = "InternalOrdinalBounds"
+
+[[lean_lib]]
+name = "InternalEmbeddingOrdinals"
+
+[[lean_lib]]
+name = "InternalSliceInjections"
