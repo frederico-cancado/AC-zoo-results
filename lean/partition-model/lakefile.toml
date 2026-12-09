@@ -26,4 +26,19 @@ name = "InternalAntichains"
 name = "InternalGraphs"
 
 [[lean_lib]]
+name = "InternalSlices"
+
+[[lean_lib]]
+name = "InternalSetOperations"
+
+[[lean_lib]]
+name = "InternalOrdinalChoice"
+
+[[lean_lib]]
+name = "InternalOrdinalOrder"
+
+[[lean_lib]]
+name = "InternalSliceCandidates"
+
+[[lean_lib]]
 name = "Audit"

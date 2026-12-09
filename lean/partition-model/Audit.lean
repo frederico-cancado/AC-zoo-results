@@ -1,6 +1,11 @@
 import HomogeneousInputs
 import InternalAntichains
 import InternalGraphs
+import InternalOrdinalChoice
+import InternalOrdinalOrder
+import InternalSetOperations
+import InternalSliceCandidates
+import InternalSlices
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -33,3 +38,63 @@ info: 'OAI.PartitionConsistency.InternalAntichains.antichainsFinite_of_finiteBas
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalAntichains.antichainsFinite_of_finiteBasis
+
+/-- info: 'OAI.PartitionConsistency.InternalSlices.exists_sliceFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSlices.exists_sliceFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalSlices.existsUnique_firstHit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSlices.existsUnique_firstHit
+
+/--
+info: 'OAI.PartitionConsistency.InternalSlices.exists_bijectionToSlice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSlices.exists_bijectionToSlice
+
+/--
+info: 'OAI.PartitionConsistency.InternalSetOperations.exists_cartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSetOperations.exists_cartesian
+
+/--
+info: 'OAI.PartitionConsistency.InternalSetOperations.graph_mem_cartesianPowerSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSetOperations.graph_mem_cartesianPowerSet
+
+/--
+info: 'OAI.PartitionConsistency.InternalSliceCandidates.exists_sliceBijectionGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSliceCandidates.exists_sliceBijectionGraph
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalOrder.ordinal_trichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalOrder.ordinal_trichotomy
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalOrder.existsUnique_leastOrdinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalOrder.existsUnique_leastOrdinal
