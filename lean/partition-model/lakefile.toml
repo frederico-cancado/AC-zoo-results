@@ -63,3 +63,15 @@ name = "InternalEmbeddingOrdinals"
 
 [[lean_lib]]
 name = "InternalSliceInjections"
+
+[[lean_lib]]
+name = "InternalWellorderedPart"
+
+[[lean_lib]]
+name = "InternalNormalFormParts"
+
+[[lean_lib]]
+name = "InternalLexicographicOrder"
+
+[[lean_lib]]
+name = "InternalWordCodes"

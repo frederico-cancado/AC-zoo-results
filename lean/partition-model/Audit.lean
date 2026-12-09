@@ -1,18 +1,22 @@
 import HomogeneousInputs
 import InternalAntichains
-import InternalGraphs
-import InternalOrdinalChoice
-import InternalOrdinalOrder
-import InternalSetOperations
-import InternalSliceCandidates
-import InternalSlices
 import InternalCopiedPart
 import InternalDisjointUnion
 import InternalEmbeddingOrdinals
 import InternalGraphOperations
+import InternalGraphs
 import InternalIndexedBijection
+import InternalLexicographicOrder
+import InternalNormalFormParts
 import InternalOrdinalBounds
+import InternalOrdinalChoice
+import InternalOrdinalOrder
+import InternalSetOperations
+import InternalSliceCandidates
 import InternalSliceInjections
+import InternalSlices
+import InternalWellorderedPart
+import InternalWordCodes
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -161,3 +165,51 @@ info: 'OAI.PartitionConsistency.InternalSliceInjections.exists_boundedSliceInjec
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSliceInjections.exists_boundedSliceInjectionGraph
+
+/--
+info: 'OAI.PartitionConsistency.InternalLexicographicOrder.exists_lexMinimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLexicographicOrder.exists_lexMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalLexicographicOrder.lex_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLexicographicOrder.lex_linear
+
+/--
+info: 'OAI.PartitionConsistency.InternalLexicographicOrder.internal_wellOrder_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLexicographicOrder.internal_wellOrder_induction
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalFormParts.exists_normalFormParts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalFormParts.exists_normalFormParts
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordCodes.realize_finiteWordsExist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordCodes.realize_finiteWordsExist
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist
