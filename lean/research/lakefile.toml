@@ -6,7 +6,16 @@ defaultTargets = ["Audit"]
 warningAsError = true
 
 [[lean_lib]]
+name = "BottomProjection"
+
+[[lean_lib]]
+name = "CoherentTorsorGraph"
+
+[[lean_lib]]
 name = "EquivariantDescent"
+
+[[lean_lib]]
+name = "EquivariantGraphBonds"
 
 [[lean_lib]]
 name = "FiniteBasis"

@@ -1,4 +1,7 @@
+import BottomProjection
+import CoherentTorsorGraph
 import EquivariantDescent
+import EquivariantGraphBonds
 import FiniteBasis
 import FiniteChoiceFromTorsors
 import FiniteTorsors
@@ -7,6 +10,18 @@ import FixedFieldRetractionSection
 import HartogsEnumeration
 import NormalFormSlices
 import PowerSetRootBounds
+
+/-- info: 'ACZoo.FiniteTorsors.GroupSystem.lift_graph_from_bottom' does not depend on any axioms -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.GroupSystem.lift_graph_from_bottom
+
+/-- info: 'ACZoo.FiniteTorsors.TorsorSystem.SignedPerm.groupSystem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.TorsorSystem.SignedPerm.groupSystem
+
+/-- info: 'ACZoo.FiniteTorsors.TorsorSystem.pointGraph_of_projection' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.TorsorSystem.pointGraph_of_projection
 
 /-- info: 'ACZoo.FiniteTorsors.TorsorSystem.twoOrbitBond_eq_iff_kernelOrbit' does not depend on any axioms -/
 #guard_msgs in
@@ -51,6 +66,10 @@ import PowerSetRootBounds
 /-- info: 'ACZoo.FixedFieldBases.hartogs_initialSegment' does not depend on any axioms -/
 #guard_msgs in
 #print axioms ACZoo.FixedFieldBases.hartogs_initialSegment
+
+/-- info: 'ACZoo.FixedFieldBases.wellOrder_from_separatedCodes' does not depend on any axioms -/
+#guard_msgs in
+#print axioms ACZoo.FixedFieldBases.wellOrder_from_separatedCodes
 
 /-- info: 'ACZoo.NormalFormSlices.slice_surjectiveGraph' does not depend on any axioms -/
 #guard_msgs in

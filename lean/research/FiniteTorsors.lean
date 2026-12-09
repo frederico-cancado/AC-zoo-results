@@ -156,10 +156,11 @@ def tailOrder (ord : DirectedOrder ι) (i₀ : ι) : DirectedOrder (ord.Tail i�
 
 end DirectedOrder
 
-structure GroupSystem {ι : Type u} (ord : DirectedOrder ι) where
+structure GroupSystem {ι : Type u} (ord : DirectedOrder ι)
+    (finiteType : Type v → Prop := FinitelyEncoded) where
   carrier : ι → Type v
   group (i : ι) : GroupData (carrier i)
-  finite (i : ι) : FinitelyEncoded (carrier i)
+  finite (i : ι) : finiteType (carrier i)
   bond {i j : ι} (h : ord.le i j) : Hom (group j) (group i)
   bond_refl (i : ι) (x : carrier i) : (bond (ord.refl i)).map x = x
   bond_trans {i j k : ι} (hij : ord.le i j) (hjk : ord.le j k) (x : carrier k) :
@@ -185,6 +186,15 @@ def TorsorSystem.HasPoint {ι : Type u} {ord : DirectedOrder ι} (X : TorsorSyst
     ∀ ⦃i j : ι⦄ (h : ord.le i j), X.restrict h (x j) = x i
 
 namespace GroupSystem
+
+/-- A coherent functional graph lifting a prescribed coordinate. -/
+def IsLiftGraph {ι : Type u} {ord : DirectedOrder ι} {finiteType : Type v → Prop}
+    (S : GroupSystem.{u, v} ord finiteType) {i₀ : ι} {a : S.carrier i₀}
+    (r : (i : ι) → S.carrier i → Prop) : Prop :=
+  (∀ i, ∃ x, r i x) ∧
+  (∀ i (x y : S.carrier i), r i x → r i y → x = y) ∧
+  (∀ (i j : ι) (h : ord.le i j) (x : S.carrier j), r j x → r i ((S.bond h).map x)) ∧
+  r i₀ a
 
 variable {ι : Type u} {ord : DirectedOrder ι} (S : GroupSystem.{u, v} ord)
 variable {i₀ : ι} (a : S.carrier i₀)
@@ -259,12 +269,6 @@ theorem tailValue_on_tail (i : ord.Tail i₀) : S.TailValue p i.val (p i).val :=
 
 theorem tailValue_at_base : S.TailValue p i₀ a :=
   ⟨⟨i₀, ord.refl i₀⟩, ord.refl i₀, (p ⟨i₀, ord.refl i₀⟩).property⟩
-
-def IsLiftGraph (r : (i : ι) → S.carrier i → Prop) : Prop :=
-  (∀ i, ∃ x, r i x) ∧
-  (∀ i (x y : S.carrier i), r i x → r i y → x = y) ∧
-  (∀ (i j : ι) (h : ord.le i j) (x : S.carrier j), r j x → r i ((S.bond h).map x)) ∧
-  r i₀ a
 
 /-- Every coherent lift extending the tail point has exactly the indicated graph. -/
 theorem tailValue_iff_of_liftGraph {r : (i : ι) → S.carrier i → Prop}

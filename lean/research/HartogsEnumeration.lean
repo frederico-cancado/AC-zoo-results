@@ -9,7 +9,8 @@ The well-ordered index and its no-injection property are explicit inputs. The
 step takes the history on the current initial segment. For a history that is
 an injection, it returns a fresh point or stops when the range is all of `X`.
 The section that supplies this step and the ordinal coding in the manuscript
-are separate arguments.
+are separate arguments. The final theorem checks the least-code argument in
+the second paragraph of §4, with coverage and separation of codes supplied.
 -/
 
 namespace ACZoo.FixedFieldBases
@@ -101,5 +102,49 @@ theorem hartogs_initialSegment (wellFounded : WellFounded earlier)
     obtain ⟨j, before, hj⟩ := step.exhausted cutoff _ isSomeEarlier
       (fun _ _ _ _ _ => successInjective) stopped x
     exact ⟨⟨j, before⟩, Option.some.inj ((getEq ⟨j, before⟩).symm.trans hj)⟩
+
+/-- If each point has a code in a well-order and different points share no code,
+their least codes give a well-order of the points. The code predicates need
+no simultaneous Type-level choice of witnesses. -/
+theorem wellOrder_from_separatedCodes {Code : Type u} {X : Type v} {lt : Code → Code → Prop}
+    (wf : WellFounded lt) (trans : ∀ {a b c}, lt a b → lt b c → lt a c)
+    (order : ∀ a b, lt a b ∨ a = b ∨ lt b a) (em : ∀ p : Prop, p ∨ ¬ p)
+    (codes : X → Code → Prop) (coverage : ∀ x, ∃ c, codes x c)
+    (separated : ∀ {x y c}, codes x c → codes y c → x = y) :
+    ∃ r : X → X → Prop, WellFounded r ∧ (∀ {a b c}, r a b → r b c → r a c) ∧
+      (∀ a b, r a b ∨ a = b ∨ r b a) := by
+  let least (x : X) (c : Code) := codes x c ∧ ∀ d, lt d c → ¬ codes x d
+  have existsLeast (x : X) : ∃ c, least x c := by
+    obtain ⟨c, hc⟩ := coverage x
+    exact exists_minimal wf em (codes x) hc
+  have uniqueLeast {x : X} {a b : Code} (ha : least x a) (hb : least x b) : a = b := by
+    rcases order a b with before | same | after
+    · exact False.elim (hb.2 a before ha.1)
+    · exact same
+    · exact False.elim (ha.2 b after hb.1)
+  let r (x y : X) := ∃ a b, least x a ∧ least y b ∧ lt a b
+  refine ⟨r, ⟨?_⟩, ?_, ?_⟩
+  · have accessible (c : Code) : ∀ x, least x c → Acc r x := by
+      induction c using wf.induction with
+      | h c ih =>
+          intro x hx
+          apply Acc.intro x
+          intro y hy
+          obtain ⟨d, e, yd, xe, de⟩ := hy
+          exact ih d (uniqueLeast xe hx ▸ de) y yd
+    intro x
+    obtain ⟨c, atC⟩ := existsLeast x
+    exact accessible c x atC
+  · intro x y z hxy hyz
+    obtain ⟨a, b, xa, yb, ab⟩ := hxy
+    obtain ⟨b', c, yb', zc, bc⟩ := hyz
+    exact ⟨a, c, xa, zc, trans (uniqueLeast yb yb' ▸ ab) bc⟩
+  · intro x y
+    obtain ⟨a, xa⟩ := existsLeast x
+    obtain ⟨b, yb⟩ := existsLeast y
+    rcases order a b with before | same | after
+    · exact Or.inl ⟨a, b, xa, yb, before⟩
+    · exact Or.inr (Or.inl (separated (same ▸ xa.1) yb.1))
+    · exact Or.inr (Or.inr ⟨b, a, yb, xa, after⟩)
 
 end ACZoo.FixedFieldBases
