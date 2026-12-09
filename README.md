@@ -2,6 +2,8 @@
 
 **Frederico Cançado — articles and preliminary research**
 
+[Lean formalizations and checked coverage](lean/README.md)
+
 ## Bases over one fixed field and the axiom of choice
 
 **Frederico Cançado · Research preprint · 7 December 2026**

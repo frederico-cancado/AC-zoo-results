@@ -1,0 +1,36 @@
+name = "ac-zoo-research"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "EquivariantDescent"
+
+[[lean_lib]]
+name = "FiniteBasis"
+
+[[lean_lib]]
+name = "FiniteChoiceFromTorsors"
+
+[[lean_lib]]
+name = "FiniteTorsors"
+
+[[lean_lib]]
+name = "FixedFieldBlockAllocation"
+
+[[lean_lib]]
+name = "FixedFieldRetractionSection"
+
+[[lean_lib]]
+name = "HartogsEnumeration"
+
+[[lean_lib]]
+name = "NormalFormSlices"
+
+[[lean_lib]]
+name = "PowerSetRootBounds"
+
+[[lean_lib]]
+name = "Audit"

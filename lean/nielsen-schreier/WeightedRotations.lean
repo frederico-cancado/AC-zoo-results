@@ -10,15 +10,16 @@ Here a word of weights is a list of integers. The proof uses prefix cancellation
 rather than counting cycles via the gcd. It concludes that two cuts at distinct
 positions give different weight words, provided the weights sum to one.
 
-The free-group conjugacy theorem, the selection of the least rotation, and the
-decoding into a choice function are separate steps.
+The second part characterizes the rotation with least weight tuple among the supplied
+cyclically reduced representatives. The last part checks the list-level decoding of a
+marker word once its reduced form is available.
 -/
 
 namespace ACZoo.NielsenSchreier
 
 /-- Rotate left by cutting at the given position. -/
-def rotateAt (weights : List Int) (position : Nat) : List Int :=
-  weights.drop position ++ weights.take position
+def rotateAt {α : Type u} (word : List α) (position : Nat) : List α :=
+  word.drop position ++ word.take position
 
 private theorem stripShorterPrefix {left right : List Int}
     (commute : left ++ right = right ++ left)
@@ -158,7 +159,163 @@ theorem sumOne_rotationsDistinct {weights : List Int} (total : weights.sum = 1)
   · exact (different (Fin.ext equal)).elim
   · exact (rotateAt_ne_of_lt greater i.isLt total).symm
 
+private theorem lexTrichotomy (left right : List Int) :
+    left < right ∨ left = right ∨ right < left := by
+  induction left generalizing right with
+  | nil =>
+      cases right with
+      | nil => exact Or.inr (Or.inl rfl)
+      | cons _ _ => exact Or.inl List.Lex.nil
+  | cons a tail ih =>
+      cases right with
+      | nil => exact Or.inr (Or.inr List.Lex.nil)
+      | cons b rest =>
+          rcases Int.lt_trichotomy a b with less | equal | greater
+          · exact Or.inl (List.Lex.rel less)
+          · subst b
+            rcases ih rest with less | equal | greater
+            · exact Or.inl (List.Lex.cons less)
+            · exact Or.inr (Or.inl (congrArg (a :: ·) equal))
+            · exact Or.inr (Or.inr (List.Lex.cons greater))
+          · exact Or.inr (Or.inr (List.Lex.rel greater))
+
+private theorem exists_leastWeights {α : Type u} (weight : α → Int)
+    (head : List α) (tail : List (List α)) :
+    ∃ least ∈ head :: tail, ∀ candidate ∈ head :: tail,
+      ¬ candidate.map weight < least.map weight := by
+  induction tail generalizing head with
+  | nil =>
+      refine ⟨head, by simp, ?_⟩
+      intro candidate member
+      simp at member
+      subst candidate
+      exact List.lex_irrefl Int.lt_irrefl _
+  | cons next rest ih =>
+      obtain ⟨least, member, minimal⟩ := ih next
+      by_cases earlier : head.map weight < least.map weight
+      · refine ⟨head, by simp, ?_⟩
+        intro candidate candidateMember
+        rcases List.mem_cons.mp candidateMember with rfl | inTail
+        · exact List.lex_irrefl Int.lt_irrefl _
+        · exact fun smaller => minimal candidate inTail (List.lt_trans smaller earlier)
+      · refine ⟨least, List.mem_cons_of_mem head member, ?_⟩
+        intro candidate candidateMember
+        rcases List.mem_cons.mp candidateMember with rfl | inTail
+        · exact earlier
+        · exact minimal candidate inTail
+
+private theorem map_rotateAt {α : Type u} (weight : α → Int) (word : List α) (cut : Nat) :
+    (rotateAt word cut).map weight = rotateAt (word.map weight) cut := by
+  simp [rotateAt, List.map_drop, List.map_take]
+
+/-- If the cyclically reduced representatives of a class are exactly the rotations of a
+weight-one word, the least weight tuple characterizes exactly one representative. -/
+theorem exists_unique_leastRotation {α : Type u} (weight : α → Int)
+    (word : List α) (representative : List α → Prop) (total : (word.map weight).sum = 1)
+    (isRotation : ∀ w, representative w ↔ ∃ cut < word.length, w = rotateAt word cut) :
+    ∃ least : List α,
+      (representative least ∧ ∀ w, representative w → ¬ w.map weight < least.map weight) ∧
+      ∀ other : List α,
+        (representative other ∧ ∀ w, representative w → ¬ w.map weight < other.map weight) →
+        other = least := by
+  let rotations := (List.range word.length).map (rotateAt word)
+  have memRotations (w : List α) : w ∈ rotations ↔ representative w := by
+    rw [isRotation]
+    exact List.mem_map.trans ⟨fun ⟨cut, mem, eq⟩ => ⟨cut, List.mem_range.mp mem, eq.symm⟩,
+      fun ⟨cut, bound, eq⟩ => ⟨cut, List.mem_range.mpr bound, eq.symm⟩⟩
+  have wordNonempty : word ≠ [] := by
+    rintro rfl
+    simp at total
+  have hasMember : rotateAt word 0 ∈ rotations :=
+    (memRotations _).mpr ((isRotation _).mpr ⟨0, List.length_pos_iff.mpr wordNonempty, rfl⟩)
+  obtain ⟨least, member, minimal⟩ : ∃ least ∈ rotations, ∀ w ∈ rotations,
+      ¬ w.map weight < least.map weight := by
+    cases shape : rotations with
+    | nil => simp [shape] at hasMember
+    | cons head tail => exact exists_leastWeights weight head tail
+  have leastRep := (memRotations least).mp member
+  refine ⟨least, ⟨leastRep, fun w h => minimal w ((memRotations w).mpr h)⟩, ?_⟩
+  intro other ⟨otherRep, otherMinimal⟩
+  have weightEq : other.map weight = least.map weight := by
+    rcases lexTrichotomy (other.map weight) (least.map weight) with less | equal | greater
+    · exact False.elim (minimal other ((memRotations other).mpr otherRep) less)
+    · exact equal
+    · exact False.elim (otherMinimal least leastRep greater)
+  obtain ⟨i, ib, rfl⟩ := (isRotation other).mp otherRep
+  obtain ⟨j, jb, rfl⟩ := (isRotation least).mp leastRep
+  rw [map_rotateAt, map_rotateAt] at weightEq
+  let i' : Fin (word.map weight).length := ⟨i, by simpa using ib⟩
+  let j' : Fin (word.map weight).length := ⟨j, by simpa using jb⟩
+  by_cases cutsEqual : i' = j'
+  · exact congrArg (rotateAt word) (congrArg Fin.val cutsEqual)
+  · exact False.elim (sumOne_rotationsDistinct total cutsEqual weightEq)
+
+/-- The prefix before the middle letter of a reduced marker word. -/
+def markerPrefix {α : Type u} (word : List α) : List α :=
+  word.take (word.length / 2)
+
+/-- The ambient spelling `v t v⁻¹` determines `v` without the original conjugator. -/
+theorem markerPrefix_conjugate {α : Type u} (inverse : α → α) (marker : α)
+    (initial : List α) :
+    markerPrefix (initial ++ marker :: initial.reverse.map inverse) = initial := by
+  have half : (initial ++ marker :: initial.reverse.map inverse).length / 2 = initial.length := by
+    simp only [List.length_append, List.length_cons, List.length_map, List.length_reverse]
+    omega
+  rw [markerPrefix, half, List.take_append_length]
+
+private theorem exists_blockLetter {α : Type u} (coordinate : α → Int) (inBlock : α → Bool)
+    (zeroOutside : ∀ letter, inBlock letter = false → coordinate letter = 0)
+    {letters : List α} (total : (letters.map coordinate).sum = 1) :
+    ∃ letter ∈ letters, inBlock letter := by
+  cases outcome : letters.find? inBlock with
+  | some letter => exact ⟨letter, List.mem_of_find?_eq_some outcome, List.find?_some outcome⟩
+  | none =>
+      have allZero : ∀ letter ∈ letters, coordinate letter = 0 := by
+        intro letter member
+        simpa using zeroOutside letter (by simpa using List.find?_eq_none.mp outcome letter member)
+      have sumZero (xs : List α) (h : ∀ letter ∈ xs, coordinate letter = 0) :
+          (xs.map coordinate).sum = 0 := by
+        induction xs with
+        | nil => rfl
+        | cons head tail ih =>
+            rw [List.map_cons, List.sum_cons, h head (by simp),
+              ih (fun letter member => h letter (List.mem_cons_of_mem head member)), Int.zero_add]
+      have zero := sumZero letters allZero
+      omega
+
+/-- Coordinate one forces a letter from the block. The first such letter is uniquely
+determined by the ambient marker word and has the required block tag. -/
+theorem decode_marker_letter {α : Type u} (inverse : α → α) (marker : α)
+    (coordinate : α → Int) (inBlock : α → Bool)
+    (zeroOutside : ∀ letter, inBlock letter = false → coordinate letter = 0)
+    {word initial : List α} (spelling : word = initial ++ marker :: initial.reverse.map inverse)
+    (total : (initial.map coordinate).sum = 1) :
+    ∃ letter, (markerPrefix word).find? inBlock = some letter ∧ inBlock letter ∧ letter ∈ initial := by
+  rw [spelling, markerPrefix_conjugate]
+  obtain ⟨letter, member, inTag⟩ := exists_blockLetter coordinate inBlock zeroOutside total
+  cases outcome : initial.find? inBlock with
+  | none => exact False.elim (List.find?_eq_none.mp outcome letter member inTag)
+  | some first =>
+      exact ⟨first, rfl, List.find?_some outcome, List.mem_of_find?_eq_some outcome⟩
+
+/-- info: 'ACZoo.NielsenSchreier.sumOne_append_ne_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
 #print axioms sumOne_append_ne_swap
+
+/-- info: 'ACZoo.NielsenSchreier.sumOne_rotationsDistinct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
 #print axioms sumOne_rotationsDistinct
+
+/-- info: 'ACZoo.NielsenSchreier.exists_unique_leastRotation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_unique_leastRotation
+
+/-- info: 'ACZoo.NielsenSchreier.markerPrefix_conjugate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms markerPrefix_conjugate
+
+/-- info: 'ACZoo.NielsenSchreier.decode_marker_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms decode_marker_letter
 
 end ACZoo.NielsenSchreier
