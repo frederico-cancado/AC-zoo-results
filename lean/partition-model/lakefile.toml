@@ -75,3 +75,57 @@ name = "InternalLexicographicOrder"
 
 [[lean_lib]]
 name = "InternalWordCodes"
+
+[[lean_lib]]
+name = "InternalFiniteSets"
+
+[[lean_lib]]
+name = "InternalOrdinalCollapse"
+
+[[lean_lib]]
+name = "InternalOrdinalPairBases"
+
+[[lean_lib]]
+name = "InternalOmegaInduction"
+
+[[lean_lib]]
+name = "InternalCardinalOperations"
+
+[[lean_lib]]
+name = "InternalCardinalNormalForm"
+
+[[lean_lib]]
+name = "InternalFinitePreimages"
+
+[[lean_lib]]
+name = "InternalCardinalProfiles"
+
+[[lean_lib]]
+name = "InternalFiniteChoice"
+
+[[lean_lib]]
+name = "InternalFiniteBasisTransfer"
+
+[[lean_lib]]
+name = "InternalOmegaBounds"
+
+[[lean_lib]]
+name = "InternalDescendingSequences"
+
+[[lean_lib]]
+name = "InternalWellOrderRecursion"
+
+[[lean_lib]]
+name = "InternalOrderTypes"
+
+[[lean_lib]]
+name = "InternalHomogeneousNormalForm"
+
+[[lean_lib]]
+name = "InternalHomogeneousFiniteBasis"
+
+[[lean_lib]]
+name = "InternalWordOperations"
+
+[[lean_lib]]
+name = "InternalWordInduction"

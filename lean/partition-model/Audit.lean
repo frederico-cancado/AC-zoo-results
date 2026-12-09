@@ -1,22 +1,34 @@
 import HomogeneousInputs
 import InternalAntichains
+import InternalCardinalProfiles
 import InternalCopiedPart
+import InternalDescendingSequences
 import InternalDisjointUnion
 import InternalEmbeddingOrdinals
+import InternalFiniteBasisTransfer
+import InternalFiniteChoice
 import InternalGraphOperations
 import InternalGraphs
+import InternalHomogeneousFiniteBasis
+import InternalHomogeneousNormalForm
 import InternalIndexedBijection
 import InternalLexicographicOrder
 import InternalNormalFormParts
+import InternalOmegaInduction
+import InternalOrderTypes
 import InternalOrdinalBounds
 import InternalOrdinalChoice
 import InternalOrdinalOrder
+import InternalOrdinalPairBases
 import InternalSetOperations
 import InternalSliceCandidates
 import InternalSliceInjections
 import InternalSlices
 import InternalWellorderedPart
+import InternalWellOrderRecursion
 import InternalWordCodes
+import InternalWordInduction
+import InternalWordOperations
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -213,3 +225,55 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalPairBases.exists_finiteCoinitial_of_ordinalPairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalPairBases.exists_finiteCoinitial_of_ordinalPairs
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaInduction.omega_induction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaInduction.omega_induction
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteChoice.exists_bounded_finiteChoiceGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteChoice.exists_bounded_finiteChoiceGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteBasisTransfer.exists_finiteBasis_of_profileGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteBasisTransfer.exists_finiteBasis_of_profileGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalDescendingSequences.noDescendingSequences_of_finiteBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDescendingSequences.noDescendingSequences_of_finiteBasis
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderRecursion.exists_recursiveGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderRecursion.exists_recursiveGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalOrderTypes.exists_orderType' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrderTypes.exists_orderType
+
+/-- info: 'OAI.PartitionConsistency.InternalHomogeneousNormalForm.exists_cardinalForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHomogeneousNormalForm.exists_cardinalForm
+
+/-- info: 'OAI.PartitionConsistency.InternalCardinalProfiles.collect_profiles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCardinalProfiles.collect_profiles
+
+/-- info: 'OAI.PartitionConsistency.InternalHomogeneousFiniteBasis.derives_finiteBasisImplication' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHomogeneousFiniteBasis.derives_finiteBasisImplication
+
+/-- info: 'OAI.PartitionConsistency.InternalHomogeneousFiniteBasis.consistent_finiteBasisTarget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHomogeneousFiniteBasis.consistent_finiteBasisTarget
+
+/-- info: 'OAI.PartitionConsistency.InternalWordOperations.existsUnique_wordAppend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordOperations.existsUnique_wordAppend
+
+/-- info: 'OAI.PartitionConsistency.InternalWordInduction.word_induction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordInduction.word_induction
