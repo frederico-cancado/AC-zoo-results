@@ -8,7 +8,8 @@ Run from this directory with Elan installed.
 lake exe cache get Mathlib.Algebra.DirectSum.Module Mathlib.Data.Finset.Max Mathlib.Data.Finset.Sort \
   Mathlib.Data.List.Shortlex Mathlib.Order.PiLex Mathlib.SetTheory.Cardinal.Arithmetic \
   Mathlib.LinearAlgebra.Basis.Basic Mathlib.LinearAlgebra.Dimension.StrongRankCondition \
-  Mathlib.LinearAlgebra.Finsupp.LinearCombination Mathlib.LinearAlgebra.Finsupp.Supported \
+  Mathlib.LinearAlgebra.Finsupp.LinearCombination Mathlib.LinearAlgebra.Isomorphisms \
+  Mathlib.LinearAlgebra.Finsupp.Supported \
   Mathlib.LinearAlgebra.LinearIndependent.Lemmas Mathlib.LinearAlgebra.Quotient.Basic \
   Mathlib.Order.Prod.Lex.Basic Mathlib.Order.Sum.Order \
   Mathlib.FieldTheory.IsAlgClosed.Basic \
@@ -37,3 +38,5 @@ The [joint-character proof](FixedFieldJointCharacters.lean) shows that the simul
 [FixedFieldEnumeration.lean](FixedFieldEnumeration.lean) codes the initial segment, earlier values, and fresh value of each proper partial enumeration. `exists_powerset_enumeration_of_bases` obtains a section of the map forgetting the fresh value and uses the abstract Hartogs recursion to enumerate the powerset. The guarded axiom check records ambient `Classical.choice`.
 
 The [closure assembly proof](CoherentClosureIsomorphism.lean) constructs directed finite splitting-field stages from lists of polynomials, verifies that local isomorphisms restrict surjectively, and glues compatible local isomorphism graphs. [The torsor construction](ClosureFromTorsors.lean) applies graph-valued torsor compactness to these stages and yields a global isomorphism graph for supplied algebraic closures in the same carrier universe. These Mathlib formulations use the ambient classical metatheory. Guarded axiom checks identify the dependencies. The internal ZF statements still require interpreting the structures and hypotheses inside the set-theoretic model.
+
+[LinearEquationCompactness.lean](LinearEquationCompactness.lean) checks the algebraic-closure supplement’s equivalences between scalar extension, separation of a nonzero vector, and compactness of linear equations over a field in the same universe. One direction factors through the span of coefficient vectors. The converse solves each finite subsystem on a single finitely generated subspace and applies compactness to the additivity, scalar, and prescribed-value equations. These are typed Mathlib results with ambient classical axioms.

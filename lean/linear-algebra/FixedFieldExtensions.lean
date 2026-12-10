@@ -34,9 +34,15 @@ def HasExtensionsIn.{m,s,t} (F : Type s) [Field F] (H : Type t)
 
 variable {F : Type u} [Field F]
 
-/-- Extend a scalar functional using a single nonzero coordinate in a basis of
-the quotient by its kernel. -/
-theorem scalar_extends (bases : HasBasisIn.{v,u} F) : HasExtensionsIn.{v,u,u} F F := by
+/-- Nonzero vectors in this universe admit a scalar functional taking value one. -/
+def HasPointSeparationIn.{m,s} (F : Type s) [Field F] : Prop :=
+  ∀ (V : Type m) [AddCommGroup V] [Module F V] (v : V),
+    v ≠ 0 → ∃ h : V →ₗ[F] F, h v = 1
+
+/-- Separate the image of a vector on which the given functional takes value
+one, in the quotient by its kernel. -/
+theorem scalar_extends_of_point_separation (separates : HasPointSeparationIn.{v,u} F) :
+    HasExtensionsIn.{v,u,u} F F := by
   classical
   intro V _ _ W f
   by_cases zero : ∀ z : W, f z = 0
@@ -54,20 +60,24 @@ theorem scalar_extends (bases : HasBasisIn.{v,u} F) : HasExtensionsIn.{v,u,u} F 
     have eq : x = w := Subtype.ext hxw
     subst x
     exact one_ne_zero (hw.symm.trans hx)
-  obtain ⟨ι, ⟨b⟩⟩ := bases (V ⧸ K)
-  have some_coord : ∃ i, b.coord i (q w) ≠ 0 :=
-    not_forall.mp fun all_zero => qw_ne (b.forall_coord_eq_zero_iff.mp all_zero)
-  obtain ⟨i, hi⟩ := some_coord
+  obtain ⟨g, hg⟩ := separates (V ⧸ K) (q w) qw_ne
   have relation (x : W) : q x = f x • q w := by
     have hzero : f (x - f x • w) = 0 := by simp [hw]
     have h := q_zero (x - f x • w) hzero
     change q ((x : V) - f x • (w : V)) = 0 at h
     rw [map_sub, map_smul] at h
     exact sub_eq_zero.mp h
-  refine ⟨(b.coord i (q w))⁻¹ • (b.coord i).comp q, ?_⟩
-  intro x
-  simp only [LinearMap.smul_apply, LinearMap.comp_apply, relation x, map_smul, smul_eq_mul]
-  rw [mul_left_comm, inv_mul_cancel₀ hi, mul_one]
+  exact ⟨g.comp q, fun x => by simp [relation x, hg]⟩
+
+/-- A basis supplies one nonzero coordinate at each nonzero vector. -/
+theorem scalar_extends (bases : HasBasisIn.{v,u} F) : HasExtensionsIn.{v,u,u} F F := by
+  apply scalar_extends_of_point_separation
+  intro V _ _ point nonzero
+  obtain ⟨ι, ⟨basis⟩⟩ := bases V
+  have some_coord : ∃ i, basis.coord i point ≠ 0 :=
+    not_forall.mp fun all_zero => nonzero (basis.forall_coord_eq_zero_iff.mp all_zero)
+  obtain ⟨i, hi⟩ := some_coord
+  exact ⟨(basis.coord i point)⁻¹ • basis.coord i, inv_mul_cancel₀ hi⟩
 
 open scoped DirectSum
 
