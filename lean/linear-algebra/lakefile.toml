@@ -1,6 +1,6 @@
 name = "ac-zoo-linear-algebra"
 version = "0.1.0"
-defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "ClosureFromTorsors"]
+defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "ClosureFromTorsors"]
 
 [leanOptions]
 warningAsError = true
@@ -43,6 +43,21 @@ name = "FixedFieldMinimalDependence"
 
 [[lean_lib]]
 name = "FixedFieldProjectionLabels"
+
+[[lean_lib]]
+name = "FixedFieldCanonicalDependence"
+
+[[lean_lib]]
+name = "FixedFieldOrdinalLabels"
+
+[[lean_lib]]
+name = "FixedFieldLongProposals"
+
+[[lean_lib]]
+name = "FixedFieldHartogsProposals"
+
+[[lean_lib]]
+name = "FixedFieldProductProposals"
 
 [[lean_lib]]
 name = "CoherentClosureIsomorphism"
