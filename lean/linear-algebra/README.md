@@ -6,7 +6,7 @@ Run from this directory with Elan installed.
 
 ```sh
 lake exe cache get Mathlib.Algebra.DirectSum.Module Mathlib.Data.Finset.Max Mathlib.Data.Finset.Sort \
-  Mathlib.Data.List.Shortlex Mathlib.SetTheory.Cardinal.Arithmetic \
+  Mathlib.Data.List.Shortlex Mathlib.Order.PiLex Mathlib.SetTheory.Cardinal.Arithmetic \
   Mathlib.LinearAlgebra.Basis.Basic Mathlib.LinearAlgebra.Dimension.StrongRankCondition \
   Mathlib.LinearAlgebra.Finsupp.LinearCombination Mathlib.LinearAlgebra.Finsupp.Supported \
   Mathlib.LinearAlgebra.LinearIndependent.Lemmas Mathlib.LinearAlgebra.Quotient.Basic \
@@ -28,6 +28,10 @@ The [joint-character proof](FixedFieldJointCharacters.lean) shows that the simul
 
 [FixedFieldCanonicalDependence.lean](FixedFieldCanonicalDependence.lean) breaks ties by the lexicographic order of increasing index lists and normalizes at the first index. [FixedFieldOrdinalLabels.lean](FixedFieldOrdinalLabels.lean) proves the cardinality of the finite labels and natural ranks and calculates the Hartogs bound. [FixedFieldLongProposals.lean](FixedFieldLongProposals.lean) implements the transfinite recursion. [FixedFieldHartogsProposals.lean](FixedFieldHartogsProposals.lean) discharges the nonembedding assumption at each stage and proves the existence of the disjoint list of eligible blocks from a supplied independent joint eigenfamily. The guarded checks report the ambient classical dependencies.
 
-[FixedFieldProductProposals.lean](FixedFieldProductProposals.lean) constructs the product-space unit vectors and diagonal bit operators for a supplied family of binary characters. Given a basis of that product space, it transports the vectors and operators to finite-support coordinates and applies the Hartogs proposal theorem. The product-space theorem is conditional on the supplied character family and basis; constructing those objects from the manuscript's full data remains to be connected.
+[FixedFieldProductProposals.lean](FixedFieldProductProposals.lean) constructs the product-space unit vectors and diagonal bit operators for a supplied family of binary characters. Given a basis of that product space, it transports the vectors and operators to finite-support coordinates and applies the Hartogs proposal theorem. Its hypotheses supply the binary characters and a product-space basis.
+
+[FixedFieldAllocation.lean](FixedFieldAllocation.lean) constructs the priority order using shortlex on finite sets of operator words and binary lexicographic ranks within finite stages. `exists_allocated_product_blocks` supplies the resulting priority and proposal data to the allocation theorem. `finsupp_extends_of_binary_embedding` combines those blocks with the direct-summand argument.
+
+[FixedFieldSections.lean](FixedFieldSections.lean) proves `exists_section_of_subset_embedding` by composing the canonical replacement-basis code, linear extension into the kernel, and least-support selection. The extension and section theorems work with a well-ordered code-column type in the same universe. Their guarded axiom checks record ambient `Classical.choice`.
 
 The [closure assembly proof](CoherentClosureIsomorphism.lean) constructs directed finite splitting-field stages from lists of polynomials, verifies that local isomorphisms restrict surjectively, and glues compatible local isomorphism graphs. [The torsor construction](ClosureFromTorsors.lean) applies graph-valued torsor compactness to these stages and yields a global isomorphism graph for supplied algebraic closures in the same carrier universe. These Mathlib formulations use the ambient classical metatheory. Guarded axiom checks identify the dependencies. The internal ZF statements still require interpreting the structures and hypotheses inside the set-theoretic model.

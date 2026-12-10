@@ -1,4 +1,6 @@
-import Init
+module
+
+public import Init
 
 /-!
 # Block allocation in the fixed-field bases preprint
@@ -11,6 +13,8 @@ role of the defining Hartogs bound. The graph ranks each finite fiber by the
 number of its earlier indices. The input is abstract, without a construction
 of the proposal blocks or an interpretation in ZF.
 -/
+
+@[expose] public section
 
 namespace ACZoo.FixedFieldBlockAllocation
 

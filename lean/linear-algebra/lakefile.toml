@@ -1,6 +1,6 @@
 name = "ac-zoo-linear-algebra"
 version = "0.1.0"
-defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "ClosureFromTorsors"]
+defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "FixedFieldAllocation", "FixedFieldSections", "ClosureFromTorsors"]
 
 [leanOptions]
 warningAsError = true
@@ -64,3 +64,9 @@ name = "CoherentClosureIsomorphism"
 
 [[lean_lib]]
 name = "ClosureFromTorsors"
+
+[[lean_lib]]
+name = "FixedFieldAllocation"
+
+[[lean_lib]]
+name = "FixedFieldSections"
