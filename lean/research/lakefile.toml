@@ -43,3 +43,12 @@ name = "PowerSetRootBounds"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "StableTorsorImages"
+
+[[lean_lib]]
+name = "CosetTorsorDiagrams"
+
+[[lean_lib]]
+name = "FiniteCosetCompactness"

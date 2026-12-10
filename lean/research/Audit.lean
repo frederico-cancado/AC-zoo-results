@@ -1,15 +1,18 @@
 import BottomProjection
 import CoherentTorsorGraph
+import CosetTorsorDiagrams
 import EquivariantDescent
 import EquivariantGraphBonds
 import FiniteBasis
 import FiniteChoiceFromTorsors
+import FiniteCosetCompactness
 import FiniteTorsors
 import FixedFieldBlockAllocation
 import FixedFieldRetractionSection
 import HartogsEnumeration
 import NormalFormSlices
 import PowerSetRootBounds
+import StableTorsorImages
 
 /-- info: 'ACZoo.FiniteTorsors.GroupSystem.lift_graph_from_bottom' does not depend on any axioms -/
 #guard_msgs in
@@ -94,3 +97,35 @@ import PowerSetRootBounds
 /-- info: 'ACZoo.NormalFormSlices.remainder_wellOrdered' does not depend on any axioms -/
 #guard_msgs in
 #print axioms ACZoo.NormalFormSlices.remainder_wellOrdered
+
+/-- info: 'ACZoo.FiniteTorsors.FiniteDiagram.exists_stable_image_stage' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.FiniteDiagram.exists_stable_image_stage
+
+/-- info: 'ACZoo.FiniteTorsors.FiniteDiagram.stable_restrict_surjective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.FiniteDiagram.stable_restrict_surjective
+
+/-- info: 'ACZoo.FiniteTorsors.FiniteTorsorDiagram.stabilize' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.FiniteTorsorDiagram.stabilize
+
+/-- info: 'ACZoo.FiniteTorsors.FiniteTorsorDiagram.assignmentGraph_of_graphCompactness' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.FiniteTorsorDiagram.assignmentGraph_of_graphCompactness
+
+/-- info: 'ACZoo.FiniteTorsors.CosetDiagram.torsorDiagram' does not depend on any axioms -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.CosetDiagram.torsorDiagram
+
+/-- info: 'ACZoo.FiniteTorsors.CosetDiagram.assignmentGraph_of_graphCompactness' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.CosetDiagram.assignmentGraph_of_graphCompactness
+
+/-- info: 'ACZoo.FiniteTorsors.GroupData.heapClosed_of_rightCoset' does not depend on any axioms -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.GroupData.heapClosed_of_rightCoset
+
+/-- info: 'ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_graphCompactness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_graphCompactness
