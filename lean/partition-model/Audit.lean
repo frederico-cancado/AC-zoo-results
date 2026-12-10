@@ -57,6 +57,7 @@ import InternalWordMonoid
 import InternalWordGenerators
 import InternalGroupWordEvaluation
 import InternalPointedCollapse
+import InternalFreeGroupExists
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -437,3 +438,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPointedCollapse.collapses_agree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPointedCollapse.collapses_agree
+
+/-- info: 'OAI.PartitionConsistency.InternalGroupEvaluationProduct.wordFold_group_concat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGroupEvaluationProduct.wordFold_group_concat
+
+/-- info: 'OAI.PartitionConsistency.InternalEvaluationHomomorphism.exists_evaluationHomomorphism' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEvaluationHomomorphism.exists_evaluationHomomorphism
+
+/-- info: 'OAI.PartitionConsistency.InternalFreeUniversalProperty.exists_freeGroup_in_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFreeUniversalProperty.exists_freeGroup_in_model
+
+/-- info: 'OAI.PartitionConsistency.InternalFreeGroupExists.derives_freeGroupsExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFreeGroupExists.derives_freeGroupsExist

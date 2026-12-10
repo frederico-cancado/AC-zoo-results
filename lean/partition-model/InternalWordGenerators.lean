@@ -51,18 +51,18 @@ theorem realize_generatorWord {n : ℕ} (v : Fin n → M) (tag zero generator re
     Fin.snoc, Fin.castPred, Fin.castLT]
 
 /-- Positive one-letter words form an injective internal map of generators. -/
-theorem exists_generatorGraph (model : Models E ZF)
-    {generators w alphabet words inverse zero reduced : M}
-    (signed : SignedAlphabet E alphabet inverse generators)
+theorem exists_generatorGraph_for_tag (model : Models E ZF)
+    {generators w alphabet words inverse zero reduced tag right tags : M}
+    (tagSpec : PairSpec E tags tag right)
+    (cart : Realize E ![alphabet, tags, generators] (cartesian 0 1 2))
     (omegaSpec : Realize E ![w] (omega 0))
     (wordsSpec : Realize E ![words, w, alphabet] (wordCodesSet 0 1 2))
     (empty : EmptyWord E w alphabet zero)
     (members : ∀ word, E word reduced ↔ WordReduced E w alphabet inverse word) :
-    ∃ tag graph, Realize E ![graph, generators, reduced] (mapsTo 0 1 2) ∧
+    ∃ graph, Realize E ![graph, generators, reduced] (mapsTo 0 1 2) ∧
       (∀ x y, EdgeSpec E graph x y ↔ E x generators ∧
         Realize E ![tag, zero, x, y] (generatorWord 0 1 2 3)) ∧
       ∀ x y word, EdgeSpec E graph x word → EdgeSpec E graph y word → x = y := by
-  obtain ⟨tag, right, tags, _, tagSpec, cart, _, _⟩ := signed
   have inAlphabet {x letter : M} (hx : E x generators) (pair : OrderedPairSpec E letter tag x) :
       E letter alphabet :=
     ((realize_cartesian E ![alphabet, tags, generators] 0 1 2).mp cart letter).mpr
@@ -87,7 +87,7 @@ theorem exists_generatorGraph (model : Models E ZF)
       Realize E ![tag, zero, x, y] (generatorWord 0 1 2 3) := by
     exact ((realize_edge E ![graph, x, y] 0 1 2).symm.trans (edges x y)).trans
       (and_congr_right fun _ => (meaning x y).trans (realize_generatorWord E ![tag, zero, x, y] 0 1 2 3).symm)
-  refine ⟨tag, graph, (realize_mapsTo E _ 0 1 2).mpr ⟨domain, ?_⟩, spec, ?_⟩
+  refine ⟨graph, (realize_mapsTo E _ 0 1 2).mpr ⟨domain, ?_⟩, spec, ?_⟩
   · intro x y hx hEdge
     obtain ⟨letter, pair, append⟩ := (realize_generatorWord E ![tag, zero, x, y] 0 1 2 3).mp
       ((spec x y).mp hEdge).2
@@ -99,6 +99,23 @@ theorem exists_generatorGraph (model : Models E ZF)
       ((spec y word).mp gy).2
     obtain ⟨_, eq⟩ := last_append_unique E model zeroCode zeroCode ha hb
     exact (orderedPair_injective E pa (eq.symm ▸ pb)).2
+
+/-- The positive tag supplied by a signed alphabet gives an injective generator graph. -/
+theorem exists_generatorGraph (model : Models E ZF)
+    {generators w alphabet words inverse zero reduced : M}
+    (signed : SignedAlphabet E alphabet inverse generators)
+    (omegaSpec : Realize E ![w] (omega 0))
+    (wordsSpec : Realize E ![words, w, alphabet] (wordCodesSet 0 1 2))
+    (empty : EmptyWord E w alphabet zero)
+    (members : ∀ word, E word reduced ↔ WordReduced E w alphabet inverse word) :
+    ∃ tag graph, Realize E ![graph, generators, reduced] (mapsTo 0 1 2) ∧
+      (∀ x y, EdgeSpec E graph x y ↔ E x generators ∧
+        Realize E ![tag, zero, x, y] (generatorWord 0 1 2 3)) ∧
+      ∀ x y word, EdgeSpec E graph x word → EdgeSpec E graph y word → x = y := by
+  obtain ⟨tag, right, tags, _, tagSpec, cart, _, _⟩ := signed
+  obtain ⟨graph, spec, edges, injective⟩ :=
+    exists_generatorGraph_for_tag E model tagSpec cart omegaSpec wordsSpec empty members
+  exact ⟨tag, graph, spec, edges, injective⟩
 
 /-- Each internal set injects into its internal group of reduced signed words. -/
 theorem exists_signedWordGroup_with_generators (model : Models E ZF) (generators : M) :

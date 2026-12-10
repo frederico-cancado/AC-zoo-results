@@ -85,6 +85,24 @@ theorem exists_groupLetterAction (model : Models E ZF)
       obtain ⟨p, hp⟩ := orderedPair_exists E model s a
       exact ⟨p, hp, (facts p t).mpr ⟨(ps p).mpr ⟨s, a, hs, ha, hp⟩, s, a, v, hp, hValue, hStep⟩⟩
 
+/-- Right multiplication by the values of successive inverse letters cancels. -/
+theorem groupLetterAction_undo
+    {alphabet inverse values action carrier square op unit : M}
+    (group : GroupTable E carrier square op unit)
+    (assigned : Realize E ![values, alphabet, carrier] (mapsTo 0 1 2))
+    (oppositeValues : ∀ a b x y, EdgeSpec E inverse a b → EdgeSpec E values a x →
+      EdgeSpec E values b y → StepValue E op x y unit)
+    (step : ∀ s a t, StepValue E action s a t ↔
+      E s carrier ∧ E a alphabet ∧ ∃ v, EdgeSpec E values a v ∧ StepValue E op s v t)
+    (s a b t u : M) (hs : E s carrier) (ha : E a alphabet) (hb : E b alphabet)
+    (opposite : EdgeSpec E inverse a b) (hPrior : StepValue E action s a t)
+    (hLater : StepValue E action t b u) : u = s := by
+  have letterMem := (realize_mapsTo E ![values, alphabet, carrier] 0 1 2).mp assigned
+  obtain ⟨_, _, x, hx, hSX⟩ := (step s a t).mp hPrior
+  obtain ⟨_, _, y, hy, hTY⟩ := (step t b u).mp hLater
+  exact group.2.2.2.1 s x y t unit u s hs (letterMem.2 a x ha hx) (letterMem.2 b y hb hy)
+    hSX (oppositeValues a b x y opposite hx hy) hTY (group.2.2.2.2.1 s hs).2
+
 /-- The internal word-evaluation graph into a group identifies equal
 reductions, for any internal inverse-compatible assignment of letter values. -/
 theorem exists_cancellation_invariant_group_evaluation (model : Models E ZF)
@@ -100,14 +118,7 @@ theorem exists_cancellation_invariant_group_evaluation (model : Models E ZF)
         ∃ z, EdgeSpec E graph u z ∧ EdgeSpec E graph v z := by
   obtain ⟨product, action, cart, maps, step⟩ := exists_groupLetterAction E model group assigned
   obtain ⟨graph, evalMaps, eval⟩ := exists_wordFoldGraph E model omegaSpec cart maps group.1 wordsSpec
-  have letterMem := (realize_mapsTo E ![values, alphabet, carrier] 0 1 2).mp assigned
-  have undo (s a b t u : M) (hs : E s carrier) (ha : E a alphabet) (hb : E b alphabet)
-      (opposite : EdgeSpec E inverse a b) (hPrior : StepValue E action s a t)
-      (hLater : StepValue E action t b u) : u = s := by
-    obtain ⟨_, _, x, hx, hSX⟩ := (step s a t).mp hPrior
-    obtain ⟨_, _, y, hy, hTY⟩ := (step t b u).mp hLater
-    exact group.2.2.2.1 s x y t unit u s hs (letterMem.2 a x ha hx) (letterMem.2 b y hb hy)
-      hSX (oppositeValues a b x y opposite hx hy) hTY (group.2.2.2.2.1 s hs).2
+  have undo := groupLetterAction_undo E group assigned oppositeValues step
   refine ⟨graph, evalMaps, ?_⟩
   intro u v related
   obtain ⟨z, hu, hv⟩ := wordFold_respects_reductionEqual E model omegaSpec wordsSpec cart maps group.1 undo related

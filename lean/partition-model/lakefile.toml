@@ -219,3 +219,21 @@ name = "InternalGroupWordEvaluation"
 
 [[lean_lib]]
 name = "InternalPointedCollapse"
+
+[[lean_lib]]
+name = "InternalGroupEvaluationProduct"
+
+[[lean_lib]]
+name = "InternalEvaluationHomomorphism"
+
+[[lean_lib]]
+name = "InternalSignedLetterValues"
+
+[[lean_lib]]
+name = "InternalEvaluationUniqueness"
+
+[[lean_lib]]
+name = "InternalFreeUniversalProperty"
+
+[[lean_lib]]
+name = "InternalFreeGroupExists"
