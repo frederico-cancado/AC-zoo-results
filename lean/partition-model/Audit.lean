@@ -54,6 +54,9 @@ import InternalReductionInvariance
 import InternalRewriteCongruence
 import InternalSignedWordGroup
 import InternalWordMonoid
+import InternalWordGenerators
+import InternalGroupWordEvaluation
+import InternalPointedCollapse
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -418,3 +421,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSignedWordGroup.exists_signedWordGroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSignedWordGroup.exists_signedWordGroup
+
+/-- info: 'OAI.PartitionConsistency.InternalWordGenerators.exists_signedWordGroup_with_generators' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordGenerators.exists_signedWordGroup_with_generators
+
+/-- info: 'OAI.PartitionConsistency.InternalWordEvaluationLaws.wordFold_respects_reductionEqual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordEvaluationLaws.wordFold_respects_reductionEqual
+
+/-- info: 'OAI.PartitionConsistency.InternalGroupWordEvaluation.exists_cancellation_invariant_group_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGroupWordEvaluation.exists_cancellation_invariant_group_evaluation
+
+/-- info: 'OAI.PartitionConsistency.InternalPointedCollapse.collapses_agree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointedCollapse.collapses_agree

@@ -207,3 +207,15 @@ name = "InternalGeneratedRewrite"
 
 [[lean_lib]]
 name = "InternalInverseCancellation"
+
+[[lean_lib]]
+name = "InternalWordGenerators"
+
+[[lean_lib]]
+name = "InternalWordEvaluationLaws"
+
+[[lean_lib]]
+name = "InternalGroupWordEvaluation"
+
+[[lean_lib]]
+name = "InternalPointedCollapse"

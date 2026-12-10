@@ -1,6 +1,6 @@
 name = "ac-zoo-linear-algebra"
 version = "0.1.0"
-defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "FixedFieldAllocation", "FixedFieldSections", "ClosureFromTorsors"]
+defaultTargets = ["FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "FixedFieldAllocation", "FixedFieldSections", "FixedFieldEnumeration", "ClosureFromTorsors"]
 
 [leanOptions]
 warningAsError = true
@@ -70,3 +70,6 @@ name = "FixedFieldAllocation"
 
 [[lean_lib]]
 name = "FixedFieldSections"
+
+[[lean_lib]]
+name = "FixedFieldEnumeration"

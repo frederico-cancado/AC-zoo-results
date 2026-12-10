@@ -1,4 +1,6 @@
-import Init
+module
+
+public import Init
 
 /-!
 # Enumerating a set with a section for proper initial enumerations
@@ -12,6 +14,8 @@ The section that supplies this step and the ordinal coding in the manuscript
 are separate arguments. The final theorem checks the least-code argument in
 the second paragraph of §4, with coverage and separation of codes supplied.
 -/
+
+@[expose] public section
 
 namespace ACZoo.FixedFieldBases
 
