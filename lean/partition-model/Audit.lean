@@ -58,6 +58,8 @@ import InternalWordGenerators
 import InternalGroupWordEvaluation
 import InternalPointedCollapse
 import InternalFreeGroupExists
+import InternalLindenbaum
+import InternalPowersetWellOrdering
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -454,3 +456,59 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFreeGroupExists.derives_freeGroupsExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFreeGroupExists.derives_freeGroupsExist
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderCodes.exists_ordinalPresentation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderCodes.exists_ordinalPresentation
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderCodes.ordinalPresentation_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderCodes.ordinalPresentation_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalHartogs.existsUnique_hartogs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHartogs.existsUnique_hartogs
+
+/-- info: 'OAI.PartitionConsistency.InternalHartogs.derives_hartogsExists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHartogs.derives_hartogsExists
+
+/-- info: 'OAI.PartitionConsistency.InternalLindenbaum.existsUnique_lindenbaum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLindenbaum.existsUnique_lindenbaum
+
+/-- info: 'OAI.PartitionConsistency.InternalLindenbaum.hartogs_is_lindenbaum_of_ordinalChoice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLindenbaum.hartogs_is_lindenbaum_of_ordinalChoice
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaIteration.exists_iterationGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaIteration.exists_iterationGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalTransitiveClosures.exists_transitiveClosure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalTransitiveClosures.exists_transitiveClosure
+
+/-- info: 'OAI.PartitionConsistency.InternalTransitiveClosures.pointClosure_unfold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalTransitiveClosures.pointClosure_unfold
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastCodes.wellorderable_of_separating_codes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastCodes.wellorderable_of_separating_codes
+
+/-- info: 'OAI.PartitionConsistency.InternalPointedCodes.exists_pointedCode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointedCodes.exists_pointedCode
+
+/-- info: 'OAI.PartitionConsistency.InternalPointedCodes.pointedCode_separates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointedCodes.pointedCode_separates
+
+/-- info: 'OAI.PartitionConsistency.InternalPowersetWellOrdering.all_sets_wellorderable_of_ordinal_powersets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowersetWellOrdering.all_sets_wellorderable_of_ordinal_powersets
+
+/-- info: 'OAI.PartitionConsistency.InternalPowersetWellOrdering.derives_ordinalPowersetWellOrdering_implies_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowersetWellOrdering.derives_ordinalPowersetWellOrdering_implies_AC

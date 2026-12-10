@@ -237,3 +237,27 @@ name = "InternalFreeUniversalProperty"
 
 [[lean_lib]]
 name = "InternalFreeGroupExists"
+
+[[lean_lib]]
+name = "InternalWellOrderCodes"
+
+[[lean_lib]]
+name = "InternalHartogs"
+
+[[lean_lib]]
+name = "InternalLindenbaum"
+
+[[lean_lib]]
+name = "InternalOmegaIteration"
+
+[[lean_lib]]
+name = "InternalTransitiveClosures"
+
+[[lean_lib]]
+name = "InternalLeastCodes"
+
+[[lean_lib]]
+name = "InternalPointedCodes"
+
+[[lean_lib]]
+name = "InternalPowersetWellOrdering"
