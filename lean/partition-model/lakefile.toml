@@ -261,3 +261,6 @@ name = "InternalPointedCodes"
 
 [[lean_lib]]
 name = "InternalPowersetWellOrdering"
+
+[[lean_lib]]
+name = "InternalGeneratorMinimum"

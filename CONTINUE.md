@@ -7,7 +7,7 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 ## Verified builds
 
 - In `lean/linear-algebra`, `lake build FixedFieldProductProposals` and the full `lake build` both passed at `5eed360`. The later full build through `FixedFieldEnumeration` also passed under Lean 4.36.0.
-- In `lean/partition-model`, the interrupted handoff `lake build Audit` completed at `5eed360`. The audit through the first-order free-group derivation completed with 9,073 jobs using Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, and OpenAI Math `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. The audit through Hartogs, Lindenbaum, and the pure-set implication to AC completed with 9,081 jobs on the same pins. Follow that package's README to reproduce it.
+- In `lean/partition-model`, the interrupted handoff `lake build Audit` completed at `5eed360`. The audit through the first-order free-group derivation completed with 9,073 jobs using Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, and OpenAI Math `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. The audit through Hartogs, Lindenbaum, and the pure-set implication to AC completed with 9,081 jobs on the same pins. The least-generator-cardinal audit completed with 9,082 jobs. Follow that package's README to reproduce it.
 - The three Lean files extracted directly from the October evidence ZIP also typechecked on the partition-model pins. The smaller research, root-matching, and Nielsen–Schreier packages built on Lean 4.36.0.
 
 ## Remaining work

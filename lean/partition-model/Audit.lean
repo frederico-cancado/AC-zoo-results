@@ -60,6 +60,7 @@ import InternalPointedCollapse
 import InternalFreeGroupExists
 import InternalLindenbaum
 import InternalPowersetWellOrdering
+import InternalGeneratorMinimum
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -512,3 +513,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPowersetWellOrdering.derives_ordinalPowersetWellOrdering_implies_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPowersetWellOrdering.derives_ordinalPowersetWellOrdering_implies_AC
+
+/-- info: 'OAI.PartitionConsistency.InternalGeneratorMinimum.wellorderable_of_ordinal_surjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGeneratorMinimum.wellorderable_of_ordinal_surjection
+
+/-- info: 'OAI.PartitionConsistency.InternalGeneratorMinimum.generator_injects_of_not_wellorderable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGeneratorMinimum.generator_injects_of_not_wellorderable
+
+/-- info: 'OAI.PartitionConsistency.InternalGeneratorMinimum.generator_not_wellorderable_of_not_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGeneratorMinimum.generator_not_wellorderable_of_not_AC
+
+/-- info: 'OAI.PartitionConsistency.InternalGeneratorMinimum.derives_leastGeneratorCardinal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGeneratorMinimum.derives_leastGeneratorCardinal
