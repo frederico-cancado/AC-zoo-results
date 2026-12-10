@@ -129,3 +129,48 @@ name = "InternalWordOperations"
 
 [[lean_lib]]
 name = "InternalWordInduction"
+
+[[lean_lib]]
+name = "InternalPowerSets"
+
+[[lean_lib]]
+name = "InternalPowerIteration"
+
+[[lean_lib]]
+name = "InternalPowerRootBounds"
+
+[[lean_lib]]
+name = "InternalFiniteRanges"
+
+[[lean_lib]]
+name = "InternalCardinalMinima"
+
+[[lean_lib]]
+name = "InternalCantorBernstein"
+
+[[lean_lib]]
+name = "InternalMinimalCardinalClasses"
+
+[[lean_lib]]
+name = "InternalCardinalWellFounded"
+
+[[lean_lib]]
+name = "InternalCardinalDependentChoice"
+
+[[lean_lib]]
+name = "InternalWordFold"
+
+[[lean_lib]]
+name = "InternalWordConcatenation"
+
+[[lean_lib]]
+name = "InternalWordReduction"
+
+[[lean_lib]]
+name = "InternalWordFoldLaws"
+
+[[lean_lib]]
+name = "InternalSignedWordReduction"
+
+[[lean_lib]]
+name = "InternalReducedWords"

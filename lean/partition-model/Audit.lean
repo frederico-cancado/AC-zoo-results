@@ -1,18 +1,24 @@
 import HomogeneousInputs
 import InternalAntichains
+import InternalCantorBernstein
+import InternalCardinalDependentChoice
+import InternalCardinalMinima
 import InternalCardinalProfiles
+import InternalCardinalWellFounded
 import InternalCopiedPart
 import InternalDescendingSequences
 import InternalDisjointUnion
 import InternalEmbeddingOrdinals
 import InternalFiniteBasisTransfer
 import InternalFiniteChoice
+import InternalFiniteRanges
 import InternalGraphOperations
 import InternalGraphs
 import InternalHomogeneousFiniteBasis
 import InternalHomogeneousNormalForm
 import InternalIndexedBijection
 import InternalLexicographicOrder
+import InternalMinimalCardinalClasses
 import InternalNormalFormParts
 import InternalOmegaInduction
 import InternalOrderTypes
@@ -20,15 +26,24 @@ import InternalOrdinalBounds
 import InternalOrdinalChoice
 import InternalOrdinalOrder
 import InternalOrdinalPairBases
+import InternalPowerIteration
+import InternalPowerRootBounds
+import InternalPowerSets
+import InternalReducedWords
 import InternalSetOperations
+import InternalSignedWordReduction
 import InternalSliceCandidates
 import InternalSliceInjections
 import InternalSlices
 import InternalWellorderedPart
 import InternalWellOrderRecursion
 import InternalWordCodes
+import InternalWordConcatenation
+import InternalWordFold
+import InternalWordFoldLaws
 import InternalWordInduction
 import InternalWordOperations
+import InternalWordReduction
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -277,3 +292,75 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalWordInduction.word_induction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalWordInduction.word_induction
+
+/-- info: 'OAI.PartitionConsistency.InternalPowerSets.cantor_no_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowerSets.cantor_no_injection
+
+/-- info: 'OAI.PartitionConsistency.InternalPowerSets.powerSet_bijection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowerSets.powerSet_bijection
+
+/-- info: 'OAI.PartitionConsistency.InternalPowerIteration.powerAt_strict_growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowerIteration.powerAt_strict_growth
+
+/-- info: 'OAI.PartitionConsistency.InternalPowerRootBounds.no_uniformRootDepthBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowerRootBounds.no_uniformRootDepthBound
+
+/-- info: 'OAI.PartitionConsistency.InternalPowerRootBounds.derives_powerRootImplication' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPowerRootBounds.derives_powerRootImplication
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteRanges.finite_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteRanges.finite_of_subset
+
+/-- info: 'OAI.PartitionConsistency.InternalCardinalMinima.coinitialMinima_of_finiteBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCardinalMinima.coinitialMinima_of_finiteBasis
+
+/-- info: 'OAI.PartitionConsistency.InternalCantorBernstein.realize_cantorBernstein' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCantorBernstein.realize_cantorBernstein
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalCardinalClasses.finiteMinimalCardinalClasses_of_finiteBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalCardinalClasses.finiteMinimalCardinalClasses_of_finiteBasis
+
+/-- info: 'OAI.PartitionConsistency.InternalCardinalWellFounded.realize_finiteBasisCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCardinalWellFounded.realize_finiteBasisCharacterization
+
+/-- info: 'OAI.PartitionConsistency.InternalCardinalDependentChoice.derives_cardinalConsequences' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCardinalDependentChoice.derives_cardinalConsequences
+
+/-- info: 'OAI.PartitionConsistency.InternalWordFold.exists_wordFoldGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordFold.exists_wordFoldGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalWordConcatenation.existsUnique_wordConcatenation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordConcatenation.existsUnique_wordConcatenation
+
+/-- info: 'OAI.PartitionConsistency.InternalWordReduction.existsUnique_wordReduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordReduction.existsUnique_wordReduction
+
+/-- info: 'OAI.PartitionConsistency.InternalWordFoldLaws.wordFold_append_value' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordFoldLaws.wordFold_append_value
+
+/-- info: 'OAI.PartitionConsistency.InternalSignedWordReduction.exists_signedWordReduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSignedWordReduction.exists_signedWordReduction
+
+/-- info: 'OAI.PartitionConsistency.InternalReducedWords.wordReduction_append_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReducedWords.wordReduction_append_step
+
+/-- info: 'OAI.PartitionConsistency.InternalReducedWords.wordReduction_output_reduced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReducedWords.wordReduction_output_reduced
