@@ -166,8 +166,37 @@ def torsorDiagram : FiniteTorsorDiagram.{u,v} ord where
       (D.group i).mul (D.ambient.restrict h g.val) (D.ambient.restrict h x.val)
     exact D.group_mul h g.val x.val
 
+/-- The stable acting group at each stage is a subgroup of its ambient group. -/
+def stableGroupEmbedding (em : ∀ p : Prop, p ∨ ¬ p) (i : I) :
+    Hom ((D.torsorDiagram.stabilize em).group i) (D.group i) where
+  map := fun g => g.val.val
+  map_one := rfl
+  map_mul _ _ := rfl
+
+theorem stableGroupEmbedding_injective (em : ∀ p : Prop, p ∨ ¬ p) (i : I) :
+    Function.Injective (D.stableGroupEmbedding em i).map :=
+  fun _ _ eq => Subtype.ext (Subtype.ext eq)
+
 /-- Torsor compactness glues the values in a diagram of finite solution
 cosets. Each finite stage has a solution compatible with the total assignment. -/
+theorem assignmentGraph_of_stabilizedGraph {V : Type u} (Value : V → Type v)
+    (em : ∀ p : Prop, p ∨ ¬ p) (point : (D.torsorDiagram.stabilize em).HasPointGraph)
+    (visible : I → V → Prop) (covers : ∀ v, ∃ i, visible i v)
+    (upward : ∀ ⦃i j⦄, ord.le i j → ∀ v, visible i v → visible j v)
+    (read : ∀ i v, visible i v → D.ambient.obj i → Value v)
+    (readsRestriction : ∀ ⦃i j⦄ (h : ord.le i j) v (seen : visible i v) x,
+      read i v seen (D.ambient.restrict h x) = read j v (upward h v seen) x) :
+    ∃ assign : (v : V) → Value v → Prop,
+      (∀ v, ∃ x, assign v x ∧ ∀ y, assign v y → y = x) ∧
+      ∀ i, ∃ localSolution, D.solution i localSolution ∧
+        ∀ v (seen : visible i v), assign v (read i v seen localSolution) := by
+  obtain ⟨assign, unique, agrees⟩ := D.torsorDiagram.assignmentGraph_of_stabilizedGraph Value em point
+    visible covers upward (fun i v seen x => read i v seen x.val)
+    (fun ⦃_ _⦄ h v seen x => readsRestriction h v seen x.val)
+  refine ⟨assign, unique, fun i => ?_⟩
+  obtain ⟨x, reads⟩ := agrees i
+  exact ⟨x.val, x.property, reads⟩
+
 theorem assignmentGraph_of_graphCompactness {V : Type u} (Value : V → Type v)
     (em : ∀ p : Prop, p ∨ ¬ p) (compact : TorsorSystem.GraphTorsorCompactness.{u,v})
     (visible : I → V → Prop) (covers : ∀ v, ∃ i, visible i v)
@@ -178,13 +207,9 @@ theorem assignmentGraph_of_graphCompactness {V : Type u} (Value : V → Type v)
     ∃ assign : (v : V) → Value v → Prop,
       (∀ v, ∃ x, assign v x ∧ ∀ y, assign v y → y = x) ∧
       ∀ i, ∃ localSolution, D.solution i localSolution ∧
-        ∀ v (seen : visible i v), assign v (read i v seen localSolution) := by
-  obtain ⟨assign, unique, agrees⟩ := D.torsorDiagram.assignmentGraph_of_graphCompactness Value em compact
-    visible covers upward (fun i v seen x => read i v seen x.val)
-    (fun ⦃_ _⦄ h v seen x => readsRestriction h v seen x.val)
-  refine ⟨assign, unique, fun i => ?_⟩
-  obtain ⟨x, reads⟩ := agrees i
-  exact ⟨x.val, x.property, reads⟩
+        ∀ v (seen : visible i v), assign v (read i v seen localSolution) :=
+  D.assignmentGraph_of_stabilizedGraph Value em (compact I ord (D.torsorDiagram.stabilize em))
+    visible covers upward read readsRestriction
 
 end CosetDiagram
 end ACZoo.FiniteTorsors

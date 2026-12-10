@@ -199,13 +199,13 @@ def stabilize (em : ∀ p : Prop, p ∨ ¬ p) : TorsorSystem.{u,v} ord FinitelyG
 
 /-- A coherent graph on the stable system supplies coherent points in the original
 diagram. This is the compactness step after taking the stable images. -/
-theorem pointGraph_of_graphCompactness (em : ∀ p : Prop, p ∨ ¬ p)
-    (compact : TorsorSystem.GraphTorsorCompactness.{u,v}) :
+theorem pointGraph_of_stabilizedGraph (em : ∀ p : Prop, p ∨ ¬ p)
+    (point : (D.stabilize em).HasPointGraph) :
     ∃ r : (i : I) → D.points.obj i → Prop,
       (∀ i, ∃ x, r i x ∧ ∀ y, r i y → y = x) ∧
       (∀ ⦃i j⦄ (h : ord.le i j) x, r j x → r i (D.points.restrict h x)) := by
   let S := D.stabilize em
-  obtain ⟨graph, total, coherent⟩ := compact I ord S
+  obtain ⟨graph, total, coherent⟩ := point
   refine ⟨fun i x => ∃ y : S.points i, graph i y ∧ y.val = x, ?_, ?_⟩
   · intro i
     obtain ⟨x, hx, only⟩ := total i
@@ -215,11 +215,18 @@ theorem pointGraph_of_graphCompactness (em : ∀ p : Prop, p ∨ ¬ p)
   · rintro i j h _ ⟨x, hx, rfl⟩
     exact ⟨S.restrict h x, coherent h x hx, rfl⟩
 
+theorem pointGraph_of_graphCompactness (em : ∀ p : Prop, p ∨ ¬ p)
+    (compact : TorsorSystem.GraphTorsorCompactness.{u,v}) :
+    ∃ r : (i : I) → D.points.obj i → Prop,
+      (∀ i, ∃ x, r i x ∧ ∀ y, r i y → y = x) ∧
+      (∀ ⦃i j⦄ (h : ord.le i j) x, r j x → r i (D.points.restrict h x)) :=
+  D.pointGraph_of_stabilizedGraph em (compact I ord (D.stabilize em))
+
 /-- Glue coherent local solutions into a total assignment. The hypotheses
 give the variables visible at each stage and how restriction reads their
 values. Every stage has a local solution matching the assignment. -/
-theorem assignmentGraph_of_graphCompactness {V : Type u} (Value : V → Type v)
-    (em : ∀ p : Prop, p ∨ ¬ p) (compact : TorsorSystem.GraphTorsorCompactness.{u,v})
+theorem assignmentGraph_of_stabilizedGraph {V : Type u} (Value : V → Type v)
+    (em : ∀ p : Prop, p ∨ ¬ p) (point : (D.stabilize em).HasPointGraph)
     (visible : I → V → Prop) (covers : ∀ v, ∃ i, visible i v)
     (upward : ∀ ⦃i j⦄, ord.le i j → ∀ v, visible i v → visible j v)
     (read : ∀ i v, visible i v → D.points.obj i → Value v)
@@ -228,7 +235,7 @@ theorem assignmentGraph_of_graphCompactness {V : Type u} (Value : V → Type v)
     ∃ assign : (v : V) → Value v → Prop,
       (∀ v, ∃ x, assign v x ∧ ∀ y, assign v y → y = x) ∧
       ∀ i, ∃ localSolution, ∀ v (seen : visible i v), assign v (read i v seen localSolution) := by
-  obtain ⟨localGraph, total, coherent⟩ := D.pointGraph_of_graphCompactness em compact
+  obtain ⟨localGraph, total, coherent⟩ := D.pointGraph_of_stabilizedGraph em point
   let assign (v : V) (x : Value v) :=
     ∃ (i : I) (seen : visible i v) (stage : D.points.obj i),
       localGraph i stage ∧ read i v seen stage = x
@@ -252,6 +259,19 @@ theorem assignmentGraph_of_graphCompactness {V : Type u} (Value : V → Type v)
   · intro i
     obtain ⟨a, ha, _⟩ := total i
     exact ⟨a, fun v seen => ⟨i, seen, a, ha, rfl⟩⟩
+
+theorem assignmentGraph_of_graphCompactness {V : Type u} (Value : V → Type v)
+    (em : ∀ p : Prop, p ∨ ¬ p) (compact : TorsorSystem.GraphTorsorCompactness.{u,v})
+    (visible : I → V → Prop) (covers : ∀ v, ∃ i, visible i v)
+    (upward : ∀ ⦃i j⦄, ord.le i j → ∀ v, visible i v → visible j v)
+    (read : ∀ i v, visible i v → D.points.obj i → Value v)
+    (readsRestriction : ∀ ⦃i j⦄ (h : ord.le i j) v (seen : visible i v) x,
+      read i v seen (D.points.restrict h x) = read j v (upward h v seen) x) :
+    ∃ assign : (v : V) → Value v → Prop,
+      (∀ v, ∃ x, assign v x ∧ ∀ y, assign v y → y = x) ∧
+      ∀ i, ∃ localSolution, ∀ v (seen : visible i v), assign v (read i v seen localSolution) :=
+  D.assignmentGraph_of_stabilizedGraph Value em (compact I ord (D.stabilize em))
+    visible covers upward read readsRestriction
 
 end FiniteTorsorDiagram
 end ACZoo.FiniteTorsors

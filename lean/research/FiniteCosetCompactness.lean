@@ -28,6 +28,13 @@ def assignmentGroup {V : Type u} {A : Type v} (G : GroupData A) (scope : List V)
   inv_mul x := funext (fun v => funext (fun h => G.inv_mul (x v h)))
   mul_inv x := funext (fun v => funext (fun h => G.mul_inv (x v h)))
 
+/-- Torsor compactness restricted to groups embedding in finite powers of
+the chosen group. Lists specify finite coordinate sets. -/
+def PowerSubgroupTorsorCompactness (V : Type u) {A : Type v} (G : GroupData A) : Prop :=
+  ∀ (I : Type u) (ord : DirectedOrder I) (S : TorsorSystem.{u,max u v} ord FinitelyGraphEncoded),
+    (∀ i, ∃ (scope : List V) (f : Hom (S.group i) (assignmentGroup G scope)), Function.Injective f.map) →
+    S.HasPointGraph
+
 structure CosetConstraint (V : Type u) {A : Type v} (G : GroupData A) where
   scope : List V
   holds : LocalAssignment A scope → Prop
@@ -110,11 +117,13 @@ private def diagram (finite : FinitelyEncoded A) (sat : FinitelySatisfiable rule
 
 /-- Every finitely satisfiable family of these coset constraints has a
 functional graph solving all constraints, given graph torsor compactness. -/
-theorem hasAssignmentGraph_of_graphCompactness (finite : FinitelyEncoded A)
-    (em : ∀ p : Prop, p ∨ ¬ p) (compact : TorsorSystem.GraphTorsorCompactness.{u,max u v})
+theorem hasAssignmentGraph_of_powerSubgroupCompactness (finite : FinitelyEncoded A)
+    (em : ∀ p : Prop, p ∨ ¬ p) (compact : PowerSubgroupTorsorCompactness V G)
     (sat : FinitelySatisfiable rules) : HasAssignmentGraph rules := by
   let D := diagram rules finite sat
-  obtain ⟨answer, total, stages⟩ := D.assignmentGraph_of_graphCompactness (fun _ : V => ULift.{u} A) em compact
+  have points := compact _ _ (D.torsorDiagram.stabilize em) fun stage =>
+    ⟨fragmentScope rules stage, D.stableGroupEmbedding em stage, D.stableGroupEmbedding_injective em stage⟩
+  obtain ⟨answer, total, stages⟩ := D.assignmentGraph_of_stabilizedGraph (fun _ : V => ULift.{u} A) em points
     (fun s v => v ∈ fragmentScope rules s) (fun v => ⟨[.inl v], includesVariable rules v⟩)
     (fun ⦃_ _⦄ h v hv => fragmentSubset rules h v hv)
     (fun _ v hv x => ⟨x v hv⟩) (fun ⦃_ _⦄ _ _ _ _ => rfl)
@@ -127,6 +136,11 @@ theorem hasAssignmentGraph_of_graphCompactness (finite : FinitelyEncoded A)
     have hc : Sum.inr c ∈ ([.inr c] : List (V ⊕ C)) := List.mem_cons_self
     exact ⟨fun v hv => x v (includesConstraint rules hc v hv), hx c hc,
       fun v hv => agrees v (includesConstraint rules hc v hv)⟩
+
+theorem hasAssignmentGraph_of_graphCompactness (finite : FinitelyEncoded A)
+    (em : ∀ p : Prop, p ∨ ¬ p) (compact : TorsorSystem.GraphTorsorCompactness.{u,max u v})
+    (sat : FinitelySatisfiable rules) : HasAssignmentGraph rules :=
+  hasAssignmentGraph_of_powerSubgroupCompactness rules finite em (fun I ord S _ => compact I ord S) sat
 
 end CosetConstraint
 end ACZoo.FiniteTorsors

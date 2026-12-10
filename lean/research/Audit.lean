@@ -129,3 +129,11 @@ import StableTorsorImages
 /-- info: 'ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_graphCompactness' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_graphCompactness
+
+/-- info: 'ACZoo.FiniteTorsors.CosetDiagram.stableGroupEmbedding_injective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms ACZoo.FiniteTorsors.CosetDiagram.stableGroupEmbedding_injective
+
+/-- info: 'ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_powerSubgroupCompactness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_powerSubgroupCompactness
