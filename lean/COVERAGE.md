@@ -20,4 +20,6 @@ The [article](../articles/2026-10-14-algebraic-closures/algebraic_closures.tex) 
 
 ## Nielsen–Schreier and fixed-field bases
 
-The [build guide](README.md) maps the new Lean declarations to the relevant paper steps. The remaining ordinal constructions, the pure-set rank step, and interpretation into ZF are still outstanding. In both manuscripts the equivalences over ZF are claims of the preliminary manuscripts awaiting independent review.
+For Nielsen–Schreier, the [build guide](README.md) maps the typed results on pp. 1–3 and the first-order ZF results to the relevant proof steps. The ZF model contains the reduced-word group and its cancellation congruence. The internal free universal property and the choice-extraction argument still need interpretation in the model.
+
+For fixed-field bases, the projected-family dependence step reduces to a supplied cardinal obstruction, and a minimal dependence yields a canonical eligible source block. The ordinal bound, least-subfamily tie-breaking, transfinite recursion, pure-set rank step, and implications over ZF remain to be formalized. Both manuscripts are preliminary.

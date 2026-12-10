@@ -174,3 +174,36 @@ name = "InternalSignedWordReduction"
 
 [[lean_lib]]
 name = "InternalReducedWords"
+
+[[lean_lib]]
+name = "InternalWordMonoid"
+
+[[lean_lib]]
+name = "InternalReducedProduct"
+
+[[lean_lib]]
+name = "InternalReducedAssociativity"
+
+[[lean_lib]]
+name = "InternalGroupTable"
+
+[[lean_lib]]
+name = "InternalSignedWordGroup"
+
+[[lean_lib]]
+name = "InternalInverseWords"
+
+[[lean_lib]]
+name = "InternalReductionInvariance"
+
+[[lean_lib]]
+name = "InternalRewriteCongruence"
+
+[[lean_lib]]
+name = "InternalReductionContexts"
+
+[[lean_lib]]
+name = "InternalGeneratedRewrite"
+
+[[lean_lib]]
+name = "InternalInverseCancellation"

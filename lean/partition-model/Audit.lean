@@ -44,6 +44,16 @@ import InternalWordFoldLaws
 import InternalWordInduction
 import InternalWordOperations
 import InternalWordReduction
+import InternalGeneratedRewrite
+import InternalInverseCancellation
+import InternalInverseWords
+import InternalReducedAssociativity
+import InternalReducedProduct
+import InternalReductionContexts
+import InternalReductionInvariance
+import InternalRewriteCongruence
+import InternalSignedWordGroup
+import InternalWordMonoid
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,
@@ -364,3 +374,47 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalReducedWords.wordReduction_output_reduced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalReducedWords.wordReduction_output_reduced
+
+/-- info: 'OAI.PartitionConsistency.InternalWordMonoid.wordConcatenation_assoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordMonoid.wordConcatenation_assoc
+
+/-- info: 'OAI.PartitionConsistency.InternalReductionInvariance.wordReduction_delete_terminal_inverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReductionInvariance.wordReduction_delete_terminal_inverse_pair
+
+/-- info: 'OAI.PartitionConsistency.InternalRewriteCongruence.reductionEqual_iff_all_rewriteClosed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRewriteCongruence.reductionEqual_iff_all_rewriteClosed
+
+/-- info: 'OAI.PartitionConsistency.InternalReductionContexts.reductionEqual_concat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReductionContexts.reductionEqual_concat
+
+/-- info: 'OAI.PartitionConsistency.InternalGeneratedRewrite.generatedRewrite_iff_reductionEqual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGeneratedRewrite.generatedRewrite_iff_reductionEqual
+
+/-- info: 'OAI.PartitionConsistency.InternalReducedProduct.wordReduction_fixes_reduced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReducedProduct.wordReduction_fixes_reduced
+
+/-- info: 'OAI.PartitionConsistency.InternalReducedProduct.exists_reducedProductGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReducedProduct.exists_reducedProductGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalReducedAssociativity.reducedProduct_assoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReducedAssociativity.reducedProduct_assoc
+
+/-- info: 'OAI.PartitionConsistency.InternalInverseWords.exists_wordInverseGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalInverseWords.exists_wordInverseGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalInverseCancellation.wordInverse_cancels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalInverseCancellation.wordInverse_cancels
+
+/-- info: 'OAI.PartitionConsistency.InternalSignedWordGroup.exists_signedWordGroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSignedWordGroup.exists_signedWordGroup
