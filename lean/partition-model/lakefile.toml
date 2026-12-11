@@ -309,3 +309,9 @@ name = "InternalCoordinateVectors"
 
 [[lean_lib]]
 name = "InternalPointwiseOperations"
+
+[[lean_lib]]
+name = "InternalFiniteUnions"
+
+[[lean_lib]]
+name = "InternalFiniteSupportOperations"
