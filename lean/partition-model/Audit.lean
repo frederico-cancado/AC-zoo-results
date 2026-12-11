@@ -58,6 +58,7 @@ import InternalWeightedBlockGraph
 import InternalWeightedBlockMap
 import InternalWeightedBlockIndicators
 import InternalAlignedWordFolds
+import InternalAdditiveFunctional
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
