@@ -1,3 +1,4 @@
+import InternalFiniteTranspositions
 import InternalConditionalLinearSplitting
 import InternalBlockExpansionLinearity
 import InternalBlockRetraction
@@ -977,3 +978,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalConditionalLinearSplitting.exists_conditionalLinearSplitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalConditionalLinearSplitting.exists_conditionalLinearSplitting
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteTranspositions.wordReordering_same_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteTranspositions.wordReordering_same_length

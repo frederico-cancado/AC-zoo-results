@@ -540,3 +540,6 @@ name = "InternalBlockExpansionLinearity"
 
 [[lean_lib]]
 name = "InternalConditionalLinearSplitting"
+
+[[lean_lib]]
+name = "InternalFiniteTranspositions"
