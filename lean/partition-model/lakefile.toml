@@ -582,3 +582,6 @@ name = "InternalFunctionalKernel"
 
 [[lean_lib]]
 name = "InternalFunctionalDecomposition"
+
+[[lean_lib]]
+name = "InternalBasisNonzero"

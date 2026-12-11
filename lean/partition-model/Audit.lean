@@ -1,3 +1,4 @@
+import InternalBasisNonzero
 import InternalFunctionalDecomposition
 import InternalFunctionalKernel
 import InternalSubspaceCosets
@@ -1059,3 +1060,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFunctionalDecomposition.scalarFunctional_extension_of_point_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFunctionalDecomposition.scalarFunctional_extension_of_point_separation
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisNonzero.basis_nonzero_has_invertible_term' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisNonzero.basis_nonzero_has_invertible_term
