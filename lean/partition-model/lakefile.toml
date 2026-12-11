@@ -495,3 +495,6 @@ name = "InternalWeightedBlockMap"
 
 [[lean_lib]]
 name = "InternalWeightedBlockIndicators"
+
+[[lean_lib]]
+name = "InternalAlignedWordFolds"
