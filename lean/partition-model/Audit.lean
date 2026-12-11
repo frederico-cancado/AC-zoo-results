@@ -1,3 +1,4 @@
+import InternalBlockExpansion
 import InternalFiniteFamilyUnion
 import HomogeneousInputs
 import InternalAntichains
@@ -957,3 +958,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteFamilyUnion.finite_union_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteFamilyUnion.finite_union_of_finite_family
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockExpansion.exists_blockExpansionMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockExpansion.exists_blockExpansionMap

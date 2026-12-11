@@ -83,3 +83,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalWeightedBlockAdditivity.weightedOutput_preserves_add` proves additivity of weighted block outputs under reordering invariance. Together with scalar homogeneity, `weightedBlockMap_is_linear` proves the map satisfies `LinearBetween`; `realize_linearBetween` verifies its first-order encoding. The reordering-invariance premise and a full splitting retraction remain unproved.
 
 `InternalFiniteFamilyUnion.finite_union_of_finite_family` proves in arbitrary ZF models that the union of an internally finite family of internally finite sets is internally finite. Its induction is over the model’s omega; the theorem does not construct the block splitting.
+
+`InternalBlockExpansion.exists_blockExpansionMap` constructs an internal map expanding finitely supported coefficients along disjoint finite blocks, with zero outside the blocks. `finiteSupport_of_expansion` proves its outputs have finite support. Linearity and a splitting identity for this map remain to be established.
