@@ -381,3 +381,21 @@ name = "InternalCharacterProduct"
 
 [[lean_lib]]
 name = "InternalCoordinateFamily"
+
+[[lean_lib]]
+name = "InternalWordFoldSimulation"
+
+[[lean_lib]]
+name = "InternalCoordinateEvaluation"
+
+[[lean_lib]]
+name = "InternalPrefixTracker"
+
+[[lean_lib]]
+name = "InternalCoordinateTags"
+
+[[lean_lib]]
+name = "InternalCoordinateTrackerFold"
+
+[[lean_lib]]
+name = "InternalCoordinateIndependence"

@@ -77,6 +77,7 @@ import InternalProductExistence
 import InternalProductProjections
 import InternalProjectionExistence
 import InternalCoordinateFamily
+import InternalCoordinateIndependence
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -748,3 +749,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoordinateFamily.coordinateFamily_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoordinateFamily.coordinateFamily_eigenvector
+
+/-- info: 'OAI.PartitionConsistency.InternalWordFoldSimulation.wordFold_simulate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordFoldSimulation.wordFold_simulate
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateEvaluation.coordinate_wordFold_simulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateEvaluation.coordinate_wordFold_simulation
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateTrackerFold.tracker_computes_coordinateFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateTrackerFold.tracker_computes_coordinateFold
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateIndependence.coordinate_units_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateIndependence.coordinate_units_independent
