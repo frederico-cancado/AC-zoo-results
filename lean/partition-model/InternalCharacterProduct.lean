@@ -28,7 +28,7 @@ theorem exists_characterProductSetup (model : Models E ZF)
       PointwiseSpec E domain scalars vectors add addOp ∧ ActionSpec E domain scalars vectors mul action ∧
       Realize E ![w] (omega 0) ∧
       CombinationSetup E scalars vectors addOp action alphabet foldProduct foldOp ∧
-      BasisSpec E w scalars vectors basis z alphabet foldOp ∧
+      BasisSpec E w scalars vectors basis zero z alphabet foldOp ∧
       Realize E ![subsets, indices] (functionOn 0 1) ∧
       Realize E ![family, indices] (functionOn 0 1) ∧
       (∀ index selected, EdgeSpec E subsets index selected ↔ E index indices ∧

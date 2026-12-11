@@ -78,6 +78,7 @@ import InternalProductProjections
 import InternalProjectionExistence
 import InternalCoordinateFamily
 import InternalCoordinateIndependence
+import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -765,3 +766,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoordinateIndependence.coordinate_units_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoordinateIndependence.coordinate_units_independent
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterSlice.exists_productCharacterEigenfamilies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterSlice.exists_productCharacterEigenfamilies

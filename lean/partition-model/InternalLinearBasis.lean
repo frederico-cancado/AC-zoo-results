@@ -40,26 +40,27 @@ theorem realize_combination {n : ℕ} (v : Fin n → M) (w scalars basis alphabe
 
 /-- A basis spans through finite folds and has only the trivial finite
 linear relation, with each basis vector appearing at most once. -/
-def BasisSpec (w scalars vectors basis zero alphabet eval : M) : Prop :=
+def BasisSpec (w scalars vectors basis scalarZero vectorZero alphabet eval : M) : Prop :=
   (∀ x, E x basis → E x vectors) ∧
   (∀ x, E x vectors → ∃ code coefficients,
     Combination E w scalars basis alphabet code coefficients ∧
-      WordFold E w alphabet eval vectors zero code x) ∧
+      WordFold E w alphabet eval vectors vectorZero code x) ∧
   ∀ code coefficients, Combination E w scalars basis alphabet code coefficients →
-    WordFold E w alphabet eval vectors zero code zero →
-      ∀ i c, EdgeSpec E coefficients i c → c = zero
+    WordFold E w alphabet eval vectors vectorZero code vectorZero →
+      ∀ i c, EdgeSpec E coefficients i c → c = scalarZero
 
-def linearBasis {n : ℕ} (w scalars vectors basis zero alphabet eval : Fin n) : Formula n :=
-  let spans : Formula 7 := .all ((Formula.mem 7 2).imp (.ex (.ex
-    ((combination 0 1 3 5 8 9).conj (wordFold 0 5 6 2 4 8 7)))))
-  let independent : Formula 7 := .all (.all ((combination 0 1 3 5 7 8).imp
-    ((wordFold 0 5 6 2 4 7 4).imp (.all (.all ((edge 8 9 10).imp (Formula.equal 10 4)))))))
-  rename ![w, scalars, vectors, basis, zero, alphabet, eval]
-    ((subset 3 2).conj (spans.conj independent) : Formula 7)
+def linearBasis {n : ℕ} (w scalars vectors basis scalarZero vectorZero alphabet eval : Fin n) : Formula n :=
+  let spans : Formula 8 := .all ((Formula.mem 8 2).imp (.ex (.ex
+    ((combination 0 1 3 6 9 10).conj (wordFold 0 6 7 2 5 9 8)))))
+  let independent : Formula 8 := .all (.all ((combination 0 1 3 6 8 9).imp
+    ((wordFold 0 6 7 2 5 8 5).imp (.all (.all ((edge 9 10 11).imp (Formula.equal 11 4)))))))
+  rename ![w, scalars, vectors, basis, scalarZero, vectorZero, alphabet, eval]
+    ((subset 3 2).conj (spans.conj independent) : Formula 8)
 
-theorem realize_linearBasis {n : ℕ} (v : Fin n → M) (w scalars vectors basis zero alphabet eval : Fin n) :
-    Realize E v (linearBasis w scalars vectors basis zero alphabet eval) ↔
-      BasisSpec E (v w) (v scalars) (v vectors) (v basis) (v zero) (v alphabet) (v eval) := by
+theorem realize_linearBasis {n : ℕ} (v : Fin n → M)
+    (w scalars vectors basis scalarZero vectorZero alphabet eval : Fin n) :
+    Realize E v (linearBasis w scalars vectors basis scalarZero vectorZero alphabet eval) ↔
+      BasisSpec E (v w) (v scalars) (v vectors) (v basis) (v scalarZero) (v vectorZero) (v alphabet) (v eval) := by
   simp [linearBasis, BasisSpec, Realize, realize_subset, realize_combination, realize_wordFold,
     realize_edge, Function.comp_def, Fin.snoc, Fin.castLT, Fin.castPred]
 

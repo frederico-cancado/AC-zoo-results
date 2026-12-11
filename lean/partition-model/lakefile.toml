@@ -399,3 +399,9 @@ name = "InternalCoordinateTrackerFold"
 
 [[lean_lib]]
 name = "InternalCoordinateIndependence"
+
+[[lean_lib]]
+name = "InternalIndependentSubsets"
+
+[[lean_lib]]
+name = "InternalCharacterSlice"

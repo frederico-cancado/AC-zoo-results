@@ -19,12 +19,12 @@ def BasesForField (scalars _scalarSquare add mul zero one : M) : Prop :=
     Realize E ![w] (omega 0) →
     VectorSpaceTable E scalars add mul zero one vectors square addOp z product action →
     CombinationSetup E scalars vectors addOp action alphabet foldProduct foldOp →
-    ∃ basis, BasisSpec E w scalars vectors basis z alphabet foldOp
+    ∃ basis, BasisSpec E w scalars vectors basis zero z alphabet foldOp
 
 def basesForField {n : ℕ} (scalars scalarSquare add mul zero one : Fin n) : Formula n :=
   let body : Formula 16 := (omega 15).imp
     ((vectorSpaceTable 0 2 3 4 5 6 7 8 9 10 11).imp
-      ((combinationSetup 0 6 8 11 12 13 14).imp (.ex (linearBasis 15 0 6 16 9 12 14))))
+      ((combinationSetup 0 6 8 11 12 13 14).imp (.ex (linearBasis 15 0 6 16 4 9 12 14))))
   let quantified : Formula 6 := .all (.all (.all (.all (.all (.all (.all (.all (.all (.all body)))))))))
   rename ![scalars, scalarSquare, add, mul, zero, one] quantified
 
@@ -46,7 +46,7 @@ theorem basis_for_finiteFunctions (model : Models E ZF)
         ∃ support, Realize E ![support] finiteFormula ∧ InternalFunctionSpaces.SupportSpec E domain zero f support) ∧
       Realize E ![w] (omega 0) ∧
       CombinationSetup E scalars vectors addOp action alphabet foldProduct foldOp ∧
-      BasisSpec E w scalars vectors basis z alphabet foldOp := by
+      BasisSpec E w scalars vectors basis zero z alphabet foldOp := by
   obtain ⟨vectors, square, addOp, z, product, action, space, finite⟩ :=
     InternalFunctionVectorSpace.exists_finiteSupportVectorSpace E model (domain := domain) field.scalarLaws
   have addCart : Realize E ![square, vectors, vectors] (cartesian 0 1 2) :=

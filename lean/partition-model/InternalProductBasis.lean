@@ -28,7 +28,7 @@ theorem basis_for_product (model : Models E ZF)
       (∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2)) ∧
       Realize E ![w] (omega 0) ∧
       CombinationSetup E scalars vectors addOp action alphabet foldProduct foldOp ∧
-      BasisSpec E w scalars vectors basis z alphabet foldOp := by
+      BasisSpec E w scalars vectors basis zero z alphabet foldOp := by
   obtain ⟨vectors, square, addOp, z, product, action, space, full⟩ :=
     exists_productVectorSpace E model (domain := domain) field.scalarLaws
   have addCart : Realize E ![square, vectors, vectors] (cartesian 0 1 2) :=
