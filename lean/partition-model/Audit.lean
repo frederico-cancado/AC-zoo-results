@@ -1,3 +1,4 @@
+import InternalZeroInsertionChain
 import InternalCombinationReordering
 import InternalZeroInsertion
 import InternalPaddedCombination
@@ -1118,3 +1119,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCombinationReordering.combinationFold_reordering_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCombinationReordering.combinationFold_reordering_invariant
+
+/-- info: 'OAI.PartitionConsistency.InternalZeroInsertionChain.combinationFold_reordered_append_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalZeroInsertionChain.combinationFold_reordered_append_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalZeroInsertionChain.combinationFold_zeroInsertionChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalZeroInsertionChain.combinationFold_zeroInsertionChain
