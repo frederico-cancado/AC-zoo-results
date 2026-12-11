@@ -72,6 +72,8 @@ import InternalPointwiseInverses
 import InternalFunctionVectorSpace
 import InternalVectorSpaceExistence
 import InternalFixedFieldBasis
+import InternalProductBasis
+import InternalProductExistence
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -703,3 +705,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFixedFieldBasis.realize_fixedFieldBasisImpliesAC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFixedFieldBasis.realize_fixedFieldBasisImpliesAC
+
+/-- info: 'OAI.PartitionConsistency.InternalProductExistence.derives_productVectorSpacesExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductExistence.derives_productVectorSpacesExist
+
+/-- info: 'OAI.PartitionConsistency.InternalProductBasis.basis_for_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductBasis.basis_for_product

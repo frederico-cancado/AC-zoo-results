@@ -111,6 +111,75 @@ private theorem realize_scalePair (domain op pair result : M) :
     exact ⟨scalar, f, hp, hf, fun x y => ⟨(h x y).mp, fun hx a ha hb =>
       (h x y).mpr ⟨hx, a, ha, hb⟩⟩⟩
 
+/-- The pointwise action table on a full internal function product. -/
+theorem exists_functionAction (model : Models E ZF)
+    {domain scalars scalarSquare scalarOp vectors : M}
+    (cart : Realize E ![scalarSquare, scalars, scalars] (cartesian 0 1 2))
+    (operation : Realize E ![scalarOp, scalarSquare, scalars] (mapsTo 0 1 2))
+    (full : ∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2)) :
+    ∃ product action,
+      Realize E ![product, scalars, vectors] (cartesian 0 1 2) ∧
+      Realize E ![action, product, vectors] (mapsTo 0 1 2) ∧
+      ∀ scalar f result, E scalar scalars → E f vectors →
+        (StepValue E action scalar f result ↔
+          Realize E ![result, domain] (functionOn 0 1) ∧
+          ∀ x y, EdgeSpec E result x y ↔ E x domain ∧
+            ∃ a, EdgeSpec E f x a ∧ StepValue E scalarOp scalar a y) := by
+  obtain ⟨product, productSpec⟩ := exists_cartesian E model scalars vectors
+  have total (pair : M) (hp : E pair product) :
+      ∃! result, Realize E (Fin.snoc (Fin.snoc ![domain, scalarOp] pair) result) scalePair := by
+    obtain ⟨scalar, f, hs, hf, ordered⟩ :=
+      ((realize_cartesian E ![product, scalars, vectors] 0 1 2).mp productSpec pair).mp hp
+    obtain ⟨result, maps, edges⟩ := exists_scaledFunction E model cart operation hs ((full f).mp hf)
+    have graph := ((realize_mapsTo E ![result, domain, scalars] 0 1 2).mp maps).1
+    refine ⟨result, (realize_scalePair E domain scalarOp pair result).mpr ⟨scalar, f, ordered, graph, edges⟩, ?_⟩
+    intro other otherSpec
+    obtain ⟨scalar', f', ordered', otherGraph, otherEdges⟩ :=
+      (realize_scalePair E domain scalarOp pair other).mp otherSpec
+    obtain ⟨eqS, eqF⟩ := orderedPair_injective E ordered' ordered
+    subst scalar'
+    subst f'
+    exact graph_eq_of_edges E model otherGraph graph fun x y => (otherEdges x y).trans (edges x y).symm
+  obtain ⟨action, actionGraph, actionEdges⟩ :=
+    exists_functionGraph E model scalePair ![domain, scalarOp] product total
+  have spec (pair result : M) : EdgeSpec E action pair result ↔ E pair product ∧
+      ∃ scalar f, OrderedPairSpec E pair scalar f ∧ Realize E ![result, domain] (functionOn 0 1) ∧
+        ∀ x y, EdgeSpec E result x y ↔ E x domain ∧
+          ∃ a, EdgeSpec E f x a ∧ StepValue E scalarOp scalar a y :=
+    (realize_edge E ![action, pair, result] 0 1 2).symm.trans
+      ((actionEdges pair result).trans (and_congr_right fun _ => realize_scalePair E domain scalarOp pair result))
+  have actionMap : Realize E ![action, product, vectors] (mapsTo 0 1 2) := by
+    refine (realize_mapsTo E ![action, product, vectors] 0 1 2).mpr ⟨actionGraph, ?_⟩
+    intro pair result hp edge
+    obtain ⟨scalar, f, hs, hf, ordered⟩ :=
+      ((realize_cartesian E ![product, scalars, vectors] 0 1 2).mp productSpec pair).mp hp
+    obtain ⟨_, scalar', f', ordered', graph, values⟩ := (spec pair result).mp edge
+    obtain ⟨eqS, eqF⟩ := orderedPair_injective E ordered' ordered
+    subst scalar'
+    subst f'
+    obtain ⟨canonical, canonicalMap, canonicalValues⟩ :=
+      exists_scaledFunction E model cart operation hs ((full f).mp hf)
+    have eq := graph_eq_of_edges E model graph
+      ((realize_mapsTo E ![canonical, domain, scalars] 0 1 2).mp canonicalMap).1
+      (fun x y => (values x y).trans (canonicalValues x y).symm)
+    have resultMap : Realize E ![result, domain, scalars] (mapsTo 0 1 2) := eq.symm ▸ canonicalMap
+    exact (full result).mpr resultMap
+  refine ⟨product, action, productSpec, actionMap, ?_⟩
+  intro scalar f result hs hf
+  constructor
+  · rintro ⟨pair, ordered, edge⟩
+    obtain ⟨_, scalar', f', ordered', graph, values⟩ := (spec pair result).mp edge
+    obtain ⟨eqS, eqF⟩ := orderedPair_injective E ordered' ordered
+    subst scalar'
+    subst f'
+    exact ⟨graph, values⟩
+  · rintro ⟨graph, values⟩
+    obtain ⟨pair, ordered⟩ := orderedPair_exists E model scalar f
+    have hp := ((realize_cartesian E ![product, scalars, vectors] 0 1 2).mp productSpec pair).mpr
+      ⟨scalar, f, hs, hf, ordered⟩
+    exact ⟨pair, ordered, (spec pair result).mpr ⟨hp, scalar, f, ordered, graph, values⟩⟩
+
+
 /-- Construct one internal scalar-action graph on finitely supported vectors. -/
 theorem exists_finiteSupportAction (model : Models E ZF)
     {domain scalars zero scalarSquare scalarOp vectors : M}

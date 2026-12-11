@@ -33,19 +33,14 @@ private theorem realize_inverseValue (f op zero scalars x y : M) :
   simp only [inverseValue, Realize, realize_edge, realize_stepValue]
   rfl
 
-/-- Each finitely supported function has a pointwise inverse function, also
-finitely supported, with scalar inverse equations at every coordinate. -/
-theorem exists_pointwiseInverse (model : Models E ZF)
-    {domain scalars square scalarOp zero f support : M}
+/-- Every internal function into a group has an internal pointwise inverse. -/
+theorem exists_productInverse (model : Models E ZF)
+    {domain scalars square scalarOp zero f : M}
     (group : GroupTable E scalars square scalarOp zero)
-    (fm : Realize E ![f, domain, scalars] (mapsTo 0 1 2))
-    (finiteSupport : Realize E ![support] finiteFormula)
-    (supportSpec : SupportSpec E domain zero f support) :
+    (fm : Realize E ![f, domain, scalars] (mapsTo 0 1 2)) :
     ∃ inverse, Realize E ![inverse, domain, scalars] (mapsTo 0 1 2) ∧
-      (∀ x y, EdgeSpec E inverse x y ↔ E x domain ∧ E y scalars ∧
-        ∃ a, EdgeSpec E f x a ∧ StepValue E scalarOp a y zero ∧ StepValue E scalarOp y a zero) ∧
-      ∃ inverseSupport, Realize E ![inverseSupport] finiteFormula ∧
-        SupportSpec E domain zero inverse inverseSupport := by
+      ∀ x y, EdgeSpec E inverse x y ↔ E x domain ∧ E y scalars ∧
+        ∃ a, EdgeSpec E f x a ∧ StepValue E scalarOp a y zero ∧ StepValue E scalarOp y a zero := by
   classical
   have fMap := (realize_mapsTo E ![f, domain, scalars] 0 1 2).mp fm
   have fValues := ((realize_functionOn E ![f, domain] 0 1).mp fMap.1).2
@@ -69,6 +64,23 @@ theorem exists_pointwiseInverse (model : Models E ZF)
   have maps : Realize E ![inverse, domain, scalars] (mapsTo 0 1 2) :=
     (realize_mapsTo E ![inverse, domain, scalars] 0 1 2).mpr
       ⟨graph, fun x y _ edge => ((value x y).mp edge).2.1⟩
+  exact ⟨inverse, maps, value⟩
+
+/-- Each finitely supported function has a pointwise inverse function, also
+finitely supported, with scalar inverse equations at every coordinate. -/
+theorem exists_pointwiseInverse (model : Models E ZF)
+    {domain scalars square scalarOp zero f support : M}
+    (group : GroupTable E scalars square scalarOp zero)
+    (fm : Realize E ![f, domain, scalars] (mapsTo 0 1 2))
+    (finiteSupport : Realize E ![support] finiteFormula)
+    (supportSpec : SupportSpec E domain zero f support) :
+    ∃ inverse, Realize E ![inverse, domain, scalars] (mapsTo 0 1 2) ∧
+      (∀ x y, EdgeSpec E inverse x y ↔ E x domain ∧ E y scalars ∧
+        ∃ a, EdgeSpec E f x a ∧ StepValue E scalarOp a y zero ∧ StepValue E scalarOp y a zero) ∧
+      ∃ inverseSupport, Realize E ![inverseSupport] finiteFormula ∧
+        SupportSpec E domain zero inverse inverseSupport := by
+  classical
+  obtain ⟨inverse, maps, value⟩ := exists_productInverse E model group fm
   obtain ⟨invSupport, invSpec⟩ := InternalVectorSupports.exists_vectorSupport E model inverse zero domain
   have invFinite : Realize E ![invSupport] finiteFormula := by
     apply finite_of_subset E model finiteSupport

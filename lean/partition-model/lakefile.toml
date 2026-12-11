@@ -348,3 +348,12 @@ name = "InternalLinearBasis"
 
 [[lean_lib]]
 name = "InternalFixedFieldBasis"
+
+[[lean_lib]]
+name = "InternalProductVectorSpace"
+
+[[lean_lib]]
+name = "InternalProductBasis"
+
+[[lean_lib]]
+name = "InternalProductExistence"
