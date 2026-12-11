@@ -1,3 +1,4 @@
+import InternalAlignedCombinationAddition
 import InternalBasisPaddingInvariant
 import InternalWordPadding
 import InternalWordInjectivity
@@ -1172,3 +1173,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisPaddingInvariant.exists_commonTagCombinations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisPaddingInvariant.exists_commonTagCombinations
+
+/-- info: 'OAI.PartitionConsistency.InternalAlignedCombinationAddition.exists_scaledWordFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalAlignedCombinationAddition.exists_scaledWordFold
+
+/-- info: 'OAI.PartitionConsistency.InternalAlignedCombinationAddition.combinationFold_add_aligned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalAlignedCombinationAddition.combinationFold_add_aligned

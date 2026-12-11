@@ -624,3 +624,6 @@ name = "InternalWordPadding"
 
 [[lean_lib]]
 name = "InternalBasisPaddingInvariant"
+
+[[lean_lib]]
+name = "InternalAlignedCombinationAddition"
