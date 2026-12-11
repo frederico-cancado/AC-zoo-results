@@ -1,3 +1,4 @@
+import InternalDefinableQuotient
 import InternalTranspositionInduction
 import InternalDistantLastSwap
 import InternalLastTwoTransposition
@@ -1016,3 +1017,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalTranspositionInduction.wordFold_transposition_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalTranspositionInduction.wordFold_transposition_invariant
+
+/-- info: 'OAI.PartitionConsistency.InternalDefinableQuotient.exists_quotientByEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDefinableQuotient.exists_quotientByEquivalence
+
+/-- info: 'OAI.PartitionConsistency.InternalDefinableQuotient.exists_descendedBinaryOperation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDefinableQuotient.exists_descendedBinaryOperation

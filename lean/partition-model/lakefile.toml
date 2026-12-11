@@ -561,3 +561,6 @@ name = "InternalDistantLastSwap"
 
 [[lean_lib]]
 name = "InternalTranspositionInduction"
+
+[[lean_lib]]
+name = "InternalDefinableQuotient"
