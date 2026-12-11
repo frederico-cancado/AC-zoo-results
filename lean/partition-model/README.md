@@ -12,6 +12,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [InternalPowerSets.lean](InternalPowerSets.lean) proves strict Cantor growth and preserves injections and bijections by taking internal powersets. [InternalPowerIteration.lean](InternalPowerIteration.lean) implements the iteration in the model's own omega. [InternalPowerRootBounds.lean](InternalPowerRootBounds.lean) derives the fixed-target depth bound and terminal-root theorem from first-order ZF with finite bases as an antecedent.
 
+[`exists_leastFixedPoint`](InternalMonotoneFixedPoint.lean) constructs the least fixed point of a definable, total, monotone self-map of an internal powerset in any model of ZF. It uses internal Separation and Power Set; applying it to the manuscript's rejection operator remains open.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.

@@ -29,6 +29,7 @@ import InternalOrdinalPairBases
 import InternalPowerIteration
 import InternalPowerRootBounds
 import InternalPowerSets
+import InternalMonotoneFixedPoint
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -770,3 +771,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCharacterSlice.exists_productCharacterEigenfamilies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCharacterSlice.exists_productCharacterEigenfamilies
+
+/-- info: 'OAI.PartitionConsistency.InternalMonotoneFixedPoint.exists_leastFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMonotoneFixedPoint.exists_leastFixedPoint

@@ -405,3 +405,6 @@ name = "InternalIndependentSubsets"
 
 [[lean_lib]]
 name = "InternalCharacterSlice"
+
+[[lean_lib]]
+name = "InternalMonotoneFixedPoint"

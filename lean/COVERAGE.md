@@ -71,3 +71,7 @@ The following standalone files were checked in temporary copies on Lean 4.36.0. 
 ## Formal Papers preflight
 
 The 10 December 2026 recheck read the [current contribution guide at `7308d77`](https://github.com/google-deepmind/formal-papers/blob/7308d778fb017668cbed66cd6ebb2cd693f6d181/CONTRIBUTING.md). Its duplicate check applies to [the existing package at `1e81b72`](https://github.com/google-deepmind/formal-papers-2024/blob/1e81b725a9d6ad591f377edb9ec75d4f0bef2f54/arxiv/2407.14091/formalization.yaml), which formalizes v1 of Hao Huang and Yi Zhang's *On a d-degree Erdős–Ko–Rado Theorem*. The metadata continues to report zero admissions and lists `propext`, `Classical.choice`, and `Quot.sound`. The independent AC ZOO checkpoints belong on this archive's review branch.
+
+## Additional checked allocation infrastructure
+
+`InternalMonotoneFixedPoint.exists_leastFixedPoint` constructs a least fixed point for a definable, total, monotone self-map of an internal powerset in any model of ZF. The particular rejection operator and allocation theorem in the fixed-field argument are not yet formalized.
