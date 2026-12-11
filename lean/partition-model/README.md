@@ -30,6 +30,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_allocatedBlocks`](InternalBlockAllocation.lean) integrates the fixed point, offered points, ownership and Hartogs argument to construct an internal family of pairwise disjoint nonempty finite blocks, given `CharacterProposals` graphs and per-point priority well-orders satisfying its explicit hypotheses. The fixed-field product basis has not yet been shown to provide those hypotheses.
 
+[`exists_priority_of_finiteStages`](InternalFiniteStagePriority.lean) constructs the internal first-successful-stage map and priority well-order from an ordinal-indexed family of finite stages covering the eligible characters and a supplied linear tie-breaker. Constructing those finite stages from compressed eigenvectors remains open.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.
