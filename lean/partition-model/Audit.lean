@@ -838,3 +838,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiberOrdinalRanks.exists_fiberOrdinalRanks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiberOrdinalRanks.exists_fiberOrdinalRanks
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberOrdinalRanks.fiberOrdinalRank_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberOrdinalRanks.fiberOrdinalRank_strict
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberOrdinalRanks.no_finiteFiberMap_at_hartogs_of_finiteOrderTypes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberOrdinalRanks.no_finiteFiberMap_at_hartogs_of_finiteOrderTypes
