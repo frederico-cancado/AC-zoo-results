@@ -462,3 +462,6 @@ name = "InternalBlockIndependence"
 
 [[lean_lib]]
 name = "InternalBlockSupport"
+
+[[lean_lib]]
+name = "InternalZeroWordFold"
