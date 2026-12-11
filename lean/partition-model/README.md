@@ -84,3 +84,5 @@ On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 j
 `InternalEnumerationReordering.exists_matchingBijection` constructs an internal bijection between injective enumerations with the same range. `realize_wordReordering` checks the first-order encoding, and `wordReordering_of_sameRange` applies the construction to word codes. The subsequent implication from reordering to equal folds remains open.
 
 `InternalEnumerationReordering.wordReordering_refl`, `WordReordering.symm`, and `WordReordering.trans` show that internal word reordering is an equivalence relation on word codes, including words with repeated letters. These results do not establish that reorderings preserve group folds.
+
+`InternalFiniteIndexedFold.exists_finiteIndexedFold` constructs an enumerated fold for a finite internal index set, and `realize_finiteIndexedFold` verifies its first-order definition. `existsUnique_finiteIndexedFold_of_reordering` proves it is single-valued assuming folds are invariant under `WordReordering`; that invariance remains open and is not claimed by this theorem.

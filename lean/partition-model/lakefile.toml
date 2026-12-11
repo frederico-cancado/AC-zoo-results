@@ -480,3 +480,6 @@ name = "InternalSwapChain"
 
 [[lean_lib]]
 name = "InternalEnumerationReordering"
+
+[[lean_lib]]
+name = "InternalFiniteIndexedFold"
