@@ -49,6 +49,8 @@ import InternalBlockSupport
 import InternalZeroWordFold
 import InternalCommutativeFold
 import InternalAdjacentSwap
+import InternalFiniteChainInvariant
+import InternalSwapChain
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction

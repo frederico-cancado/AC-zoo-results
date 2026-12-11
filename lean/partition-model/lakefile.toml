@@ -471,3 +471,9 @@ name = "InternalCommutativeFold"
 
 [[lean_lib]]
 name = "InternalAdjacentSwap"
+
+[[lean_lib]]
+name = "InternalFiniteChainInvariant"
+
+[[lean_lib]]
+name = "InternalSwapChain"
