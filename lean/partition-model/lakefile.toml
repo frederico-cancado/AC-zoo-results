@@ -315,3 +315,9 @@ name = "InternalFiniteUnions"
 
 [[lean_lib]]
 name = "InternalFiniteSupportOperations"
+
+[[lean_lib]]
+name = "InternalPointwiseLaws"
+
+[[lean_lib]]
+name = "InternalPointwiseInverses"

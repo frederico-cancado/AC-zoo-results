@@ -68,6 +68,7 @@ import InternalVectorSupports
 import InternalCoordinateVectors
 import InternalPointwiseOperations
 import InternalFiniteSupportOperations
+import InternalPointwiseInverses
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -663,3 +664,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteSupportOperations.exists_finiteSupportOperation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteSupportOperations.exists_finiteSupportOperation
+
+/-- info: 'OAI.PartitionConsistency.InternalPointwiseLaws.pointwise_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointwiseLaws.pointwise_comm
+
+/-- info: 'OAI.PartitionConsistency.InternalPointwiseInverses.exists_finiteSupportGroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointwiseInverses.exists_finiteSupportGroup
