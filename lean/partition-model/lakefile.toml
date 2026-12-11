@@ -609,3 +609,9 @@ name = "InternalZeroInsertionChain"
 
 [[lean_lib]]
 name = "InternalZeroSuffix"
+
+[[lean_lib]]
+name = "InternalIndexedChainInvariant"
+
+[[lean_lib]]
+name = "InternalWordConcatenationRange"

@@ -1,3 +1,4 @@
+import InternalWordConcatenationRange
 import InternalZeroSuffix
 import InternalZeroInsertionChain
 import InternalCombinationReordering
@@ -1136,3 +1137,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalZeroSuffix.combinationFold_reordered_zeroSuffix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalZeroSuffix.combinationFold_reordered_zeroSuffix
+
+/-- info: 'OAI.PartitionConsistency.InternalIndexedChainInvariant.finiteChain_indexedInvariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndexedChainInvariant.finiteChain_indexedInvariant
+
+/-- info: 'OAI.PartitionConsistency.InternalWordConcatenationRange.wordConcatenation_occurs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordConcatenationRange.wordConcatenation_occurs
