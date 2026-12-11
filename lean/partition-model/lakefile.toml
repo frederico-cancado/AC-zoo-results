@@ -537,3 +537,6 @@ name = "InternalBlockRetraction"
 
 [[lean_lib]]
 name = "InternalBlockExpansionLinearity"
+
+[[lean_lib]]
+name = "InternalConditionalLinearSplitting"

@@ -1,3 +1,4 @@
+import InternalConditionalLinearSplitting
 import InternalBlockExpansionLinearity
 import InternalBlockRetraction
 import InternalBlockExpansion
@@ -972,3 +973,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBlockExpansionLinearity.blockExpansionMap_is_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBlockExpansionLinearity.blockExpansionMap_is_linear
+
+/-- info: 'OAI.PartitionConsistency.InternalConditionalLinearSplitting.exists_conditionalLinearSplitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConditionalLinearSplitting.exists_conditionalLinearSplitting
