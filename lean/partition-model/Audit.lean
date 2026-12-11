@@ -51,6 +51,7 @@ import InternalCommutativeFold
 import InternalAdjacentSwap
 import InternalFiniteChainInvariant
 import InternalSwapChain
+import InternalEnumerationReordering
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction

@@ -80,3 +80,5 @@ On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 j
 `InternalFiniteChainInvariant.finiteChain_invariant` propagates a first-order invariant along an internally finite function graph by induction in the ZF model. `InternalSwapChain.realize_swapChain` establishes the first-order meaning of a swap chain, and `wordFold_swapChain` proves equality of the folds at its endpoints. The existence of such a chain for arbitrary internally finite permutations is still unproved.
 
 `InternalCommutativeFold.wordFold_concat_comm` proves that exchanging two supplied internal finite word blocks preserves their fold in a commutative group. It does not by itself prove invariance under arbitrary internally finite permutations.
+
+`InternalEnumerationReordering.exists_matchingBijection` constructs an internal bijection between injective enumerations with the same range. `realize_wordReordering` checks the first-order encoding, and `wordReordering_of_sameRange` applies the construction to word codes. The subsequent implication from reordering to equal folds remains open.

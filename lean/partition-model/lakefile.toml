@@ -477,3 +477,6 @@ name = "InternalFiniteChainInvariant"
 
 [[lean_lib]]
 name = "InternalSwapChain"
+
+[[lean_lib]]
+name = "InternalEnumerationReordering"
