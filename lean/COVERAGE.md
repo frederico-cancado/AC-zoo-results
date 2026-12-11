@@ -114,4 +114,6 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 
 `InternalFiniteIndexedFold.finiteIndexedFold_zero_of_zeroValues` proves zero input values have zero fold. `weightedFiniteIndexedFold_nonzero_meetsSupport` and `weightedBlockFold_has_finiteSupport` derive locality and finite output support for supplied weighted block-fold graphs; they do not establish that those graphs exist, are linear, or are enumeration-independent.
 
-`InternalWeightedBlockOutput.weightedBlockValue_total` constructs a unique weighted block value from a supplied internal weighted function, finite blocks and the explicit hypothesis that word reorderings preserve folds. The output graph and the reordering-invariance hypothesis are not yet discharged.
+`InternalWeightedBlockOutput.weightedBlockValue_total` constructs a unique weighted block value from a supplied internal weighted function, finite blocks and the explicit hypothesis that word reorderings preserve folds. The reordering-invariance hypothesis is not yet discharged.
+
+`InternalWeightedBlockGraph.exists_weightedBlockOutput_of_reordering` constructs, for one supplied source function, the weighted pointwise function and the finite-support block-output graph, conditional on fold invariance under word reordering. Uniform assembly over source functions, linearity, the splitting identity, and the invariance itself remain open.

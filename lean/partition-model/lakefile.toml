@@ -486,3 +486,6 @@ name = "InternalFiniteIndexedFold"
 
 [[lean_lib]]
 name = "InternalWeightedBlockOutput"
+
+[[lean_lib]]
+name = "InternalWeightedBlockGraph"
