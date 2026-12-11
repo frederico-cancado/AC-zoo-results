@@ -124,6 +124,56 @@ theorem wordFold_concat_right_congr (model : Models E ZF)
   exact (unique out ⟨wordFold_result_mem E resultFold, leftStep⟩).trans
     (unique out' ⟨wordFold_result_mem E resultFold', rightStep⟩).symm
 
+/-- In a commutative internal group, exchanging two entire finite word blocks
+preserves the fold. This does not assume an adjacent-swap chain. -/
+theorem wordFold_concat_comm (model : Models E ZF)
+    {w carrier words square op zero left right lr rl leftValue rightValue out out' : M}
+    (hOmega : Realize E ![w] (omega 0))
+    (wordsSpec : Realize E ![words, w, carrier] (wordCodesSet 0 1 2))
+    (group : GroupTable E carrier square op zero)
+    (comm : ∀ x y xy yx, E x carrier → E y carrier →
+      StepValue E op x y xy → StepValue E op y x yx → xy = yx)
+    (leftIn : E left words) (rightIn : E right words)
+    (leftFold : WordFold E w carrier op carrier zero left leftValue)
+    (rightFold : WordFold E w carrier op carrier zero right rightValue)
+    (concatLR : WordConcatenation E w carrier words left right lr)
+    (concatRL : WordConcatenation E w carrier words right left rl)
+    (foldLR : WordFold E w carrier op carrier zero lr out)
+    (foldRL : WordFold E w carrier op carrier zero rl out') : out = out' := by
+  let identity : Formula 2 := Formula.equal 0 1
+  obtain ⟨idGraph, idFunction, idEdges⟩ := exists_functionGraph E model identity Fin.elim0 carrier (by
+    intro x _
+    exact ⟨x, rfl, fun y h => h.symm⟩)
+  have idSpec (x y : M) : EdgeSpec E idGraph x y ↔ E x carrier ∧ x = y := by
+    have meaning : Realize E (Fin.snoc (Fin.snoc Fin.elim0 x) y) identity ↔ x = y := by rfl
+    exact (realize_edge E ![idGraph, x, y] 0 1 2).symm.trans
+      ((idEdges x y).trans (and_congr_right fun _ => meaning))
+  have idMap : Realize E ![idGraph, carrier, carrier] (mapsTo 0 1 2) :=
+    (realize_mapsTo E ![idGraph, carrier, carrier] 0 1 2).mpr
+      ⟨idFunction, fun x y hx edge => ((idSpec x y).mp edge).2 ▸ hx⟩
+  have cart : Realize E ![square, carrier, carrier] (cartesian 0 1 2) :=
+    (realize_cartesian E ![square, carrier, carrier] 0 1 2).mpr
+      ((realize_cartesian E ![square, carrier] 0 1 1).mp group.2.1)
+  have action (state letter result : M) : StepValue E op state letter result ↔
+      E state carrier ∧ E letter carrier ∧ ∃ v, EdgeSpec E idGraph letter v ∧ StepValue E op state v result := by
+    constructor
+    · intro step
+      obtain ⟨pair, pairSpec, pairEdge⟩ := step
+      have map := (realize_mapsTo E ![op, square, carrier] 0 1 2).mp group.2.2.1
+      have pairIn := edge_mem_domain E map.1 pairEdge
+      obtain ⟨x, y, hx, hy, pair'⟩ := ((realize_cartesian E ![square, carrier, carrier] 0 1 2).mp cart pair).mp pairIn
+      obtain ⟨rfl, rfl⟩ := orderedPair_injective E pairSpec pair'
+      exact ⟨hx, hy, letter, (idSpec letter letter).mpr ⟨hy, rfl⟩, pair, pairSpec, pairEdge⟩
+    · rintro ⟨_, _, v, edge, step⟩
+      have eq := ((idSpec letter v).mp edge).2
+      exact eq ▸ step
+  have lrStep := wordFold_group_concat E model hOmega wordsSpec group idMap cart group.2.2.1 action
+    leftIn rightIn leftFold concatLR rightFold foldLR
+  have rlStep := wordFold_group_concat E model hOmega wordsSpec group idMap cart group.2.2.1 action
+    rightIn leftIn rightFold concatRL leftFold foldRL
+  exact comm leftValue rightValue out out' (wordFold_result_mem E leftFold)
+    (wordFold_result_mem E rightFold) lrStep rlStep
+
 /-- Swapping adjacent letters inside a word, with an arbitrary common suffix,
 preserves its fold in a commutative internal group. -/
 theorem wordFold_swap_with_suffix (model : Models E ZF)
@@ -155,5 +205,7 @@ theorem wordFold_swap_with_suffix (model : Models E ZF)
   subst resultBA
   exact wordFold_concat_right_congr E model hOmega wordsSpec group wordABIn wordBAIn suffixIn
     foldAB foldBA suffixFold concatAB concatBA totalABFold totalBAFold
+
+#print axioms wordFold_concat_comm
 
 end OAI.PartitionConsistency.InternalCommutativeFold

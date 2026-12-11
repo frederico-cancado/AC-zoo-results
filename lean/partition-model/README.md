@@ -78,3 +78,5 @@ On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 j
 `InternalAdjacentSwap.adjacentSwap` defines a first-order adjacent-swap relation; `realize_adjacentSwap` establishes its meaning, and `wordFold_adjacentSwap` proves that related words have equal commutative group folds. This is one swap, not yet invariance under arbitrary internally finite permutations.
 
 `InternalFiniteChainInvariant.finiteChain_invariant` propagates a first-order invariant along an internally finite function graph by induction in the ZF model. `InternalSwapChain.realize_swapChain` establishes the first-order meaning of a swap chain, and `wordFold_swapChain` proves equality of the folds at its endpoints. The existence of such a chain for arbitrary internally finite permutations is still unproved.
+
+`InternalCommutativeFold.wordFold_concat_comm` proves that exchanging two supplied internal finite word blocks preserves their fold in a commutative group. It does not by itself prove invariance under arbitrary internally finite permutations.
