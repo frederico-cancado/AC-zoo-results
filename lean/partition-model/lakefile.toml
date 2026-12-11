@@ -615,3 +615,6 @@ name = "InternalIndexedChainInvariant"
 
 [[lean_lib]]
 name = "InternalWordConcatenationRange"
+
+[[lean_lib]]
+name = "InternalWordInjectivity"
