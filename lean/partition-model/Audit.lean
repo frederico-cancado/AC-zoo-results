@@ -70,6 +70,7 @@ import InternalPointwiseOperations
 import InternalFiniteSupportOperations
 import InternalPointwiseInverses
 import InternalFunctionVectorSpace
+import InternalVectorSpaceExistence
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -681,3 +682,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFunctionVectorSpace.exists_finiteSupportVectorSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFunctionVectorSpace.exists_finiteSupportVectorSpace
+
+/-- info: 'OAI.PartitionConsistency.InternalVectorSpaceExistence.derives_finiteVectorSpacesExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalVectorSpaceExistence.derives_finiteVectorSpacesExist

@@ -330,3 +330,9 @@ name = "InternalScalarActionLaws"
 
 [[lean_lib]]
 name = "InternalFunctionVectorSpace"
+
+[[lean_lib]]
+name = "InternalAlgebraFormulas"
+
+[[lean_lib]]
+name = "InternalVectorSpaceExistence"
