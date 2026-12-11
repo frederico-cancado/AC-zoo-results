@@ -38,6 +38,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`wordFold_zeroLetters` and `weightedFold_nonzero_meetsSupport`](InternalZeroWordFold.lean) show that a finite word of zero terms folds to zero and that a nonzero weighted block fold must meet the source support. This applies to a supplied enumeration; independence of the enumeration, linearity and the splitting identity remain open.
 
+[`wordFold_swap_with_suffix`](InternalCommutativeFold.lean) proves that swapping adjacent letters in a common word context preserves the fold in an internal commutative group. Showing arbitrary finite enumerations are connected by such swaps remains open.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.

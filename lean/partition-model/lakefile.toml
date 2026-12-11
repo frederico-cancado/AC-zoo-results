@@ -465,3 +465,6 @@ name = "InternalBlockSupport"
 
 [[lean_lib]]
 name = "InternalZeroWordFold"
+
+[[lean_lib]]
+name = "InternalCommutativeFold"
