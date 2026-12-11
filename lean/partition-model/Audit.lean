@@ -1,3 +1,4 @@
+import InternalFunctionalDecomposition
 import InternalFunctionalKernel
 import InternalSubspaceCosets
 import InternalQuotientModuleLaws
@@ -1054,3 +1055,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFunctionalKernel.exists_functionalKernelQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFunctionalKernel.exists_functionalKernelQuotient
+
+/-- info: 'OAI.PartitionConsistency.InternalFunctionalDecomposition.scalarFunctional_extension_of_point_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFunctionalDecomposition.scalarFunctional_extension_of_point_separation
