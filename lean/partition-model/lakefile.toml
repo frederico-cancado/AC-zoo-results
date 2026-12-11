@@ -369,3 +369,15 @@ name = "InternalLinearMapFormulas"
 
 [[lean_lib]]
 name = "InternalProjectionExistence"
+
+[[lean_lib]]
+name = "InternalProjectionFamily"
+
+[[lean_lib]]
+name = "InternalCharacterMasks"
+
+[[lean_lib]]
+name = "InternalCharacterProduct"
+
+[[lean_lib]]
+name = "InternalCoordinateFamily"

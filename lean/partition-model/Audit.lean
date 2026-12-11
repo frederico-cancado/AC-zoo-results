@@ -76,6 +76,7 @@ import InternalProductBasis
 import InternalProductExistence
 import InternalProductProjections
 import InternalProjectionExistence
+import InternalCoordinateFamily
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -731,3 +732,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProjectionExistence.derives_productLinearProjectionsExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProjectionExistence.derives_productLinearProjectionsExist
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectionFamily.exists_projectionFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectionFamily.exists_projectionFamily
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterMasks.character_projection_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterMasks.character_projection_eigenvector
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateFamily.exists_characterProductWithUnits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateFamily.exists_characterProductWithUnits
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateFamily.coordinateFamily_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateFamily.coordinateFamily_eigenvector
