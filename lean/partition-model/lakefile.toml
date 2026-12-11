@@ -360,3 +360,12 @@ name = "InternalProductExistence"
 
 [[lean_lib]]
 name = "InternalProductProjections"
+
+[[lean_lib]]
+name = "InternalProjectionLinearity"
+
+[[lean_lib]]
+name = "InternalLinearMapFormulas"
+
+[[lean_lib]]
+name = "InternalProjectionExistence"

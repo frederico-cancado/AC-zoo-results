@@ -52,12 +52,14 @@ theorem exists_productGroup (model : Models E ZF)
 
 /-- Full products of a scalar algebra satisfying the stated module laws are
 internal vector-space tables. -/
-theorem exists_productVectorSpace (model : Models E ZF)
+theorem exists_productVectorSpaceWithSpecs (model : Models E ZF)
     {domain scalars scalarSquare add mul zero one : M}
     (scalar : ScalarLaws E scalars scalarSquare add mul zero one) :
     ∃ vectors square addOp z product action,
       VectorSpaceTable E scalars add mul zero one vectors square addOp z product action ∧
-      (∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2)) := by
+      (∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2)) ∧
+      PointwiseSpec E domain scalars vectors add addOp ∧
+      ActionSpec E domain scalars vectors mul action := by
   obtain ⟨vectors, square, addOp, z, addGroup, full, _, addSpec⟩ :=
     exists_productGroup E model (domain := domain) scalar.addGroup
   have scalarCart : Realize E ![scalarSquare, scalars, scalars] (cartesian 0 1 2) :=
@@ -70,7 +72,7 @@ theorem exists_productVectorSpace (model : Models E ZF)
     exists_functionAction E model scalarCart scalar.mulMap full
   have actionSpec : ActionSpec E domain scalars vectors mul action :=
     ⟨fun f hf => (full f).mp hf, actionValues⟩
-  refine ⟨vectors, square, addOp, z, product, action, ?_, full⟩
+  refine ⟨vectors, square, addOp, z, product, action, ?_, full, addSpec, actionSpec⟩
   refine ⟨addGroup, ?_, cart, maps, ?_, ?_, ?_, ?_⟩
   · exact fun f g l r hf hg hl hr =>
       pointwise_comm E model addCart addGroup.2.2.1 addSpec scalar.addComm hf hg hl hr
@@ -84,5 +86,16 @@ theorem exists_productVectorSpace (model : Models E ZF)
   · exact fun a b ab f af bf l r ha hb hab hf hs haf hbf hl hr =>
       action_distributes_scalar_add E model cart maps addCart addGroup.2.2.1
         actionSpec addSpec scalar.scalarDistrib ha hb hab hf hs haf hbf hl hr
+
+/-- Full function products carry the indicated internal vector-space tables. -/
+theorem exists_productVectorSpace (model : Models E ZF)
+    {domain scalars scalarSquare add mul zero one : M}
+    (scalar : ScalarLaws E scalars scalarSquare add mul zero one) :
+    ∃ vectors square addOp z product action,
+      VectorSpaceTable E scalars add mul zero one vectors square addOp z product action ∧
+      (∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2)) := by
+  obtain ⟨vectors, square, addOp, z, product, action, space, full, _, _⟩ :=
+    exists_productVectorSpaceWithSpecs E model (domain := domain) scalar
+  exact ⟨vectors, square, addOp, z, product, action, space, full⟩
 
 end OAI.PartitionConsistency.InternalProductVectorSpace

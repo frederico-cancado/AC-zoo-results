@@ -17,7 +17,7 @@ open InternalFunctionSpaces InternalPointwiseOperations InternalProductExistence
 
 variable {M : Type*} (E : M → M → Prop)
 
-private def projectValue : Formula 5 :=
+def projectValue : Formula 5 :=
   ((Formula.mem 3 1).conj (edge 0 3 4)).disj
     (((Formula.mem 3 1).neg).conj (Formula.equal 4 2))
 
@@ -63,7 +63,7 @@ theorem exists_projectionFunction (model : Models E ZF)
   · exact fMap.2 x y hx h.2
   · exact h.2.symm ▸ zeroIn
 
-private def projectionGraphValue : Formula 5 :=
+def projectionGraphValue : Formula 5 :=
   (functionOn 4 0).conj (.all (.all ((edge 4 5 6).iff
     ((Formula.mem 5 0).conj (rename ![3, 1, 2, 5, 6] projectValue)))))
 
