@@ -468,3 +468,6 @@ name = "InternalZeroWordFold"
 
 [[lean_lib]]
 name = "InternalCommutativeFold"
+
+[[lean_lib]]
+name = "InternalAdjacentSwap"
