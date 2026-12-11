@@ -531,3 +531,6 @@ name = "InternalFiniteFamilyUnion"
 
 [[lean_lib]]
 name = "InternalBlockExpansion"
+
+[[lean_lib]]
+name = "InternalBlockRetraction"
