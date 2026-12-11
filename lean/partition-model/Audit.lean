@@ -1,3 +1,4 @@
+import InternalCommonTagEnumeration
 import InternalCombinationCodeUnique
 import InternalBasisCoefficientGraph
 import InternalBasisNonzero
@@ -1082,3 +1083,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCombinationCodeUnique.exists_combinationGraphMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCombinationCodeUnique.exists_combinationGraphMap
+
+/-- info: 'OAI.PartitionConsistency.InternalCommonTagEnumeration.exists_commonTagEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCommonTagEnumeration.exists_commonTagEnumeration

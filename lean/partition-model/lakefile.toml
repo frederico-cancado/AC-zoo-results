@@ -591,3 +591,6 @@ name = "InternalBasisCoefficientGraph"
 
 [[lean_lib]]
 name = "InternalCombinationCodeUnique"
+
+[[lean_lib]]
+name = "InternalCommonTagEnumeration"
