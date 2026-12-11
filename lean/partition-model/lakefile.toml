@@ -600,3 +600,6 @@ name = "InternalPaddedCombination"
 
 [[lean_lib]]
 name = "InternalZeroInsertion"
+
+[[lean_lib]]
+name = "InternalCombinationReordering"

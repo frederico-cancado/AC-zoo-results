@@ -1,3 +1,4 @@
+import InternalCombinationReordering
 import InternalZeroInsertion
 import InternalPaddedCombination
 import InternalCommonTagEnumeration
@@ -1109,3 +1110,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalZeroInsertion.wordFold_reordered_append_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalZeroInsertion.wordFold_reordered_append_identity
+
+/-- info: 'OAI.PartitionConsistency.InternalCombinationReordering.exists_scaledLetterMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCombinationReordering.exists_scaledLetterMap
+
+/-- info: 'OAI.PartitionConsistency.InternalCombinationReordering.combinationFold_reordering_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCombinationReordering.combinationFold_reordering_invariant
