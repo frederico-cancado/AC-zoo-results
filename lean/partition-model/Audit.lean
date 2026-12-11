@@ -59,6 +59,8 @@ import InternalWeightedBlockMap
 import InternalWeightedBlockIndicators
 import InternalAlignedWordFolds
 import InternalAdditiveFunctional
+import InternalOneHotFold
+import InternalCoordinateBlockFold
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
