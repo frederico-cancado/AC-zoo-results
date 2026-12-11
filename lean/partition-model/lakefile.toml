@@ -594,3 +594,6 @@ name = "InternalCombinationCodeUnique"
 
 [[lean_lib]]
 name = "InternalCommonTagEnumeration"
+
+[[lean_lib]]
+name = "InternalPaddedCombination"

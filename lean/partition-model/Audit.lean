@@ -1,3 +1,4 @@
+import InternalPaddedCombination
 import InternalCommonTagEnumeration
 import InternalCombinationCodeUnique
 import InternalBasisCoefficientGraph
@@ -1087,3 +1088,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCommonTagEnumeration.exists_commonTagEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCommonTagEnumeration.exists_commonTagEnumeration
+
+/-- info: 'OAI.PartitionConsistency.InternalPaddedCombination.exists_combination_of_coefficientGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPaddedCombination.exists_combination_of_coefficientGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalPaddedCombination.padded_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPaddedCombination.padded_coefficient_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalPaddedCombination.padded_coefficient_original' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPaddedCombination.padded_coefficient_original
