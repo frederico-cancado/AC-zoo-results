@@ -264,3 +264,6 @@ name = "InternalPowersetWellOrdering"
 
 [[lean_lib]]
 name = "InternalGeneratorMinimum"
+
+[[lean_lib]]
+name = "InternalHartogsTermination"

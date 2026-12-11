@@ -59,6 +59,7 @@ import InternalGroupWordEvaluation
 import InternalPointedCollapse
 import InternalFreeGroupExists
 import InternalLindenbaum
+import InternalHartogsTermination
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
 
@@ -529,3 +530,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalGeneratorMinimum.derives_leastGeneratorCardinal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalGeneratorMinimum.derives_leastGeneratorCardinal
+
+/-- info: 'OAI.PartitionConsistency.InternalHartogsTermination.exists_initialSegment_bijection_of_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHartogsTermination.exists_initialSegment_bijection_of_run
+
+/-- info: 'OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_hartogs_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_hartogs_run

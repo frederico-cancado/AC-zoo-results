@@ -24,6 +24,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`derives_leastGeneratorCardinal`](InternalGeneratorMinimum.lean) proves the homogeneous generator is the least non-well-orderable cardinal under the report’s choice hypotheses. [`wellorderable_of_ordinal_surjection`](InternalGeneratorMinimum.lean) establishes the auxiliary closure under surjective images of an ordinal in ZF.
 
+[`wellorderable_of_hartogs_run`](InternalHartogsTermination.lean) proves termination and extraction of an internal bijection from a supplied Hartogs-length enumeration satisfying freshness and exhaustion. The construction of this run from the fixed-field section hypothesis remains open.
+
 [`exists_transitiveClosure`](InternalTransitiveClosures.lean) builds a transitive closure by internal omega iteration. [`collapses_agree`](InternalPointedCollapse.lean) proves that two membership realizations of the same code agree. [`exists_pointedCode` and `pointedCode_separates`](InternalPointedCodes.lean) construct and distinguish pointed codes for well-orderable closures. [`derives_ordinalPowersetWellOrdering_implies_AC`](InternalPowersetWellOrdering.lean) verifies the pure-set conclusion of Section 4 of the fixed-field paper using a Foundation-minimal counterexample.
 
 Run from this directory with Git and Elan installed. The package pins Lean 4.34.1 and the same Mathlib revision as the original formalization.
@@ -41,4 +43,4 @@ lake build Audit
 
 Use a short checkout path on Windows. The older toolchain's cache extractor can hit the Windows path-length limit on nested Mathlib artifacts. The upstream files and their license are fetched into the ignored build directory.
 
-On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 jobs. The audit with the free universal property and its ZF derivation completed with 9,073 jobs. The audit through Hartogs, Lindenbaum, and well-orderability of ordinal powersets implying AC completed with 9,081 jobs. The audit including the least-generator-cardinal theorem completed with 9,082 jobs.
+On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 jobs. The audit with the free universal property and its ZF derivation completed with 9,073 jobs. The audit through Hartogs, Lindenbaum, and well-orderability of ordinal powersets implying AC completed with 9,081 jobs. The audit including the least-generator-cardinal theorem completed with 9,082 jobs. The audit with Hartogs termination completed with 9,083 jobs.
