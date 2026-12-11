@@ -1,3 +1,4 @@
+import InternalCombinationCodeUnique
 import InternalBasisCoefficientGraph
 import InternalBasisNonzero
 import InternalFunctionalDecomposition
@@ -1073,3 +1074,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisCoefficientGraph.basis_fold_zero_iff_coefficientAssignment_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisCoefficientGraph.basis_fold_zero_iff_coefficientAssignment_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalCombinationCodeUnique.existsUnique_combinationGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCombinationCodeUnique.existsUnique_combinationGraph

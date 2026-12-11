@@ -588,3 +588,6 @@ name = "InternalBasisNonzero"
 
 [[lean_lib]]
 name = "InternalBasisCoefficientGraph"
+
+[[lean_lib]]
+name = "InternalCombinationCodeUnique"
