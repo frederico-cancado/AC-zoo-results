@@ -64,6 +64,7 @@ import InternalEnumerationSelector
 import InternalPartialEnumeration
 import InternalCodedSections
 import InternalFiberSupports
+import InternalVectorSupports
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -627,3 +628,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiberSupports.exists_fiberSupportGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiberSupports.exists_fiberSupportGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalVectorSupports.exists_fiberSupports_of_vectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalVectorSupports.exists_fiberSupports_of_vectors

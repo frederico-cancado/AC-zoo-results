@@ -297,3 +297,6 @@ name = "InternalCodedFiniteSupports"
 
 [[lean_lib]]
 name = "InternalFiberSupports"
+
+[[lean_lib]]
+name = "InternalVectorSupports"
