@@ -432,3 +432,6 @@ name = "InternalFiberPrefixes"
 
 [[lean_lib]]
 name = "InternalFiberOrdinalRanks"
+
+[[lean_lib]]
+name = "InternalFiniteOrdinalTypes"
