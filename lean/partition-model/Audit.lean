@@ -1,3 +1,4 @@
+import InternalBasisCoefficientGraph
 import InternalBasisNonzero
 import InternalFunctionalDecomposition
 import InternalFunctionalKernel
@@ -1064,3 +1065,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisNonzero.basis_nonzero_has_invertible_term' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisNonzero.basis_nonzero_has_invertible_term
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoefficientGraph.combination_has_coefficientAssignment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoefficientGraph.combination_has_coefficientAssignment
