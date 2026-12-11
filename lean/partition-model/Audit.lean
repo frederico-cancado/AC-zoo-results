@@ -1,3 +1,4 @@
+import InternalBlockExpansionLinearity
 import InternalBlockRetraction
 import InternalBlockExpansion
 import InternalFiniteFamilyUnion
@@ -967,3 +968,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBlockRetraction.blockMaps_compose_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBlockRetraction.blockMaps_compose_identity
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockExpansionLinearity.blockExpansionMap_is_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockExpansionLinearity.blockExpansionMap_is_linear

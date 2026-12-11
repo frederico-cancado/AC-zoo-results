@@ -534,3 +534,6 @@ name = "InternalBlockExpansion"
 
 [[lean_lib]]
 name = "InternalBlockRetraction"
+
+[[lean_lib]]
+name = "InternalBlockExpansionLinearity"
