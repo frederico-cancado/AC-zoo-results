@@ -538,3 +538,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_hartogs_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_hartogs_run
+
+/-- info: 'OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_history_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_history_run

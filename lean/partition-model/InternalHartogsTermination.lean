@@ -101,4 +101,29 @@ theorem wellorderable_of_hartogs_run (model : Models E ZF) {target bound marker 
   obtain ⟨g, gi, _, _⟩ := exists_inverse_bijection E model inj surj
   exact (InternalEmbeddingOrdinals.realize_wellorderable E ![target] 0).mpr ⟨cutoff, ord, g, gi⟩
 
+/-- A supplied history graph records the target values chosen before each
+index. Freshness and coverage can then be verified using only the current
+history and value, as in the recursion from a section. -/
+theorem wellorderable_of_history_run (model : Models E ZF) {target bound marker graph history : M}
+    (hartogs : Realize E ![bound] (ordinal 0) ∧
+      ∀ o, E o bound ↔ Realize E ![o] (ordinal 0) ∧ Injects E o target)
+    (graphOn : Realize E ![graph, bound] (functionOn 0 1))
+    (historyOn : Realize E ![history, bound] (functionOn 0 1))
+    (historySpec : ∀ i h, E i bound → EdgeSpec E history i h → ∀ y,
+      E y h ↔ E y target ∧ ∃ j, E j i ∧ EdgeSpec E graph j y)
+    (values : ∀ i y, E i bound → EdgeSpec E graph i y → E y target ∨ y = marker)
+    (freshAt : ∀ i h y, E i bound → EdgeSpec E history i h → EdgeSpec E graph i y →
+      E y target → ¬ E y h)
+    (stopAt : ∀ i h, E i bound → EdgeSpec E history i h → EdgeSpec E graph i marker →
+      ∀ y, E y target → E y h) :
+    Realize E ![target] (wellorderable 0) := by
+  have histories := ((realize_functionOn E ![history, bound] 0 1).mp historyOn).2
+  apply wellorderable_of_hartogs_run E model hartogs graphOn values
+  · intro i j y hi hj before hy first second
+    obtain ⟨h, edge, _⟩ := histories j hj
+    exact freshAt j h y hj edge second hy ((historySpec j h hj edge y).mpr ⟨hy, i, before, first⟩)
+  · intro i hi stop y hy
+    obtain ⟨h, edge, _⟩ := histories i hi
+    exact ((historySpec i h hi edge y).mp (stopAt i h hi edge stop y hy)).2
+
 end OAI.PartitionConsistency.InternalHartogsTermination
