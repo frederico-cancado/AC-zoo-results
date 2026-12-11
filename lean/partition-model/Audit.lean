@@ -1,3 +1,6 @@
+import InternalTranspositionInduction
+import InternalDistantLastSwap
+import InternalLastTwoTransposition
 import InternalWordTransposition
 import InternalReorderingInduction
 import InternalAlignedReordering
@@ -1005,3 +1008,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalWordTransposition.swapValue_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalWordTransposition.swapValue_conjugation
+
+/-- info: 'OAI.PartitionConsistency.InternalTranspositionInduction.wordFold_reordering_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalTranspositionInduction.wordFold_reordering_invariant
+
+/-- info: 'OAI.PartitionConsistency.InternalTranspositionInduction.wordFold_transposition_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalTranspositionInduction.wordFold_transposition_invariant

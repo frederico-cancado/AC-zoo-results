@@ -180,6 +180,16 @@ theorem transposition_conjugation {a b c x : M}
         simp [transposedIndex, Ne.symm ac, Ne.symm bc]
       · simp [transposedIndex, xa, xb, xc]
 
+theorem transposedIndex_involutive (a b x : M) : transposedIndex a b (transposedIndex a b x) = x := by
+  have first : SwapValue a b x (transposedIndex a b x) := swapValue_iff_transposedIndex.mpr rfl
+  exact swapValue_iff_transposedIndex.mp (swapValue_symm first) |>.symm
+
+theorem transposition_braid {a b c x : M} (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) :
+    transposedIndex a c (transposedIndex a b x) = transposedIndex a b (transposedIndex b c x) := by
+  have h := congrArg (transposedIndex a b) (transposition_conjugation (x := x) ab ac bc)
+  rw [transposedIndex_involutive] at h
+  exact h
+
 theorem swapValue_conjugation {a b c x y z t : M}
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
     (xy : SwapValue a b x y) (yz : SwapValue a c y z) (zt : SwapValue a b z t) :

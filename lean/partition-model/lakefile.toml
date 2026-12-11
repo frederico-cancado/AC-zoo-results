@@ -552,3 +552,12 @@ name = "InternalReorderingInduction"
 
 [[lean_lib]]
 name = "InternalWordTransposition"
+
+[[lean_lib]]
+name = "InternalLastTwoTransposition"
+
+[[lean_lib]]
+name = "InternalDistantLastSwap"
+
+[[lean_lib]]
+name = "InternalTranspositionInduction"

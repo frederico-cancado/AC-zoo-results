@@ -1,6 +1,7 @@
 import InternalCoordinateBlockFold
 import InternalBlockExpansionLinearity
 import InternalBlockRetraction
+import InternalTranspositionInduction
 
 /-! A conditional internal linear splitting from a supplied functional. -/
 
@@ -11,12 +12,12 @@ open InternalWordFold InternalGroupTable InternalFunctionSpaces InternalFields I
 open InternalScalarActionLaws InternalEnumerationReordering InternalBlockIndicators
 open InternalCoordinateBlockFold InternalAdditiveFunctional InternalWeightedBlockMap
 open InternalWeightedBlockAdditivity InternalBlockExpansion InternalBlockExpansionLinearity InternalBlockRetraction
+open InternalTranspositionInduction
 
 variable {M : Type*} (E : M → M → Prop)
 
 /-- An additive functional taking block indicators to one yields two linear
-internal maps whose composite is the identity, assuming scalar fold
-invariance under finite word reordering. -/
+internal maps whose composite is the identity. -/
 theorem exists_conditionalLinearSplitting (model : Models E ZF)
     {w domain indices blocks scalars scalarSquare add mul zero one vectors vectorSquare vectorAdd zeroVector
       units hom big small bigSquare smallSquare bigAdd smallAdd bigZero smallZero
@@ -50,14 +51,13 @@ theorem exists_conditionalLinearSplitting (model : Models E ZF)
         ((target = c ∧ a = one) ∨ (target ≠ c ∧ a = zero)))
     (functional : AdditiveFunctional E vectors scalars vectorAdd add hom)
     (indicatorOne : ∀ i block indicator, E i indices → EdgeSpec E blocks i block →
-      IndicatorSpec E domain zero one block indicator → EdgeSpec E hom indicator one)
-    (invariant : ∀ x y a b, WordReordering E w scalars x y →
-      WordFold E w scalars add scalars zero x a → WordFold E w scalars add scalars zero y b → a = b) :
+      IndicatorSpec E domain zero one block indicator → EdgeSpec E hom indicator one) :
     ∃ expand retract,
       LinearBetween E scalars small big smallAdd bigAdd smallAction bigAction expand ∧
       LinearBetween E scalars big small bigAdd smallAdd bigAction smallAction retract ∧
       ∀ source expanded result, E source small → EdgeSpec E expand source expanded →
         EdgeSpec E retract expanded result → result = source := by
+  have invariant := wordFold_reordering_invariant E model omegaSpec field.scalarLaws.addGroup field.scalarLaws.addComm
   obtain ⟨weights, weightsMap, _, normalized⟩ := exists_globalWeights_with_normalizedBlocks E model omegaSpec
     field.scalarLaws.addGroup field.scalarLaws.oneIn vectorGroup full pointwise blocksFinite blocksSubset unitsMap
     unitValues functional indicatorOne
