@@ -32,6 +32,7 @@ import InternalPowerSets
 import InternalMonotoneFixedPoint
 import InternalRejectionFixedPoint
 import InternalWinningOffers
+import InternalTerminalProposal
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -793,3 +794,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalWinningOffers.winners_same_character' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalWinningOffers.winners_same_character
+
+/-- info: 'OAI.PartitionConsistency.InternalTerminalProposal.exists_first_unrejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalTerminalProposal.exists_first_unrejected
+
+/-- info: 'OAI.PartitionConsistency.InternalTerminalProposal.terminal_block_of_unrejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalTerminalProposal.terminal_block_of_unrejected

@@ -156,4 +156,49 @@ theorem winners_same_character {n : ℕ}
   · exact bestX y offY prior
   · exact bestY x offX prior
 
+/-- Once a character has a least unrejected proposal, every element won by
+any proposal of that character lies in its terminal block. The hypotheses
+express the leastness and total order of that character's proposals; they are
+not yet derived here from the ordinal-indexed construction. -/
+theorem winning_of_character_in_terminal_block {n : ℕ}
+    (earlier block : Formula (n + 2)) (better : Formula (n + 3))
+    (v : Fin n → M) (s r terminal : M) (sameCharacter : M → M → Prop)
+    (fixed : ∀ x, E x r ↔ E x s ∧
+      ∀ c, Realize E (Fin.snoc (Fin.snoc v x) c) block →
+        ∃ y, (E y s ∧ ∀ z, Realize E (Fin.snoc (Fin.snoc v y) z) earlier → E z r) ∧
+          Realize E (Fin.snoc (Fin.snoc (Fin.snoc v x) c) y) better)
+    (terminalNotRejected : ¬ E terminal r)
+    (earlierRejected : ∀ y, sameCharacter y terminal →
+      Realize E (Fin.snoc (Fin.snoc v terminal) y) earlier → E y r)
+    (compares : ∀ y, sameCharacter y terminal →
+      Realize E (Fin.snoc (Fin.snoc v terminal) y) earlier ∨ y = terminal ∨
+      Realize E (Fin.snoc (Fin.snoc v y) terminal) earlier)
+    (y c : M) (same : sameCharacter y terminal)
+    (win : Realize E (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc v s) r) y) c)
+      (winning earlier block better)) :
+    Realize E (Fin.snoc (Fin.snoc v terminal) c) block := by
+  obtain ⟨offered, member, best⟩ := (realize_winning E earlier block better v s r y c).mp win
+  rcases compares y same with before | equal | after
+  · have rejected := earlierRejected y same before
+    obtain ⟨other, otherOffered, betterOther⟩ := ((fixed y).mp rejected).2 c member
+    exact (best other otherOffered betterOther).elim
+  · exact equal ▸ member
+  · exact (terminalNotRejected (offered.2 terminal after)).elim
+
+/-- A character whose proposals are all rejected has no winning offer. -/
+theorem no_winner_of_all_rejected {n : ℕ}
+    (earlier block : Formula (n + 2)) (better : Formula (n + 3))
+    (v : Fin n → M) (s r : M)
+    (fixed : ∀ x, E x r ↔ E x s ∧
+      ∀ c, Realize E (Fin.snoc (Fin.snoc v x) c) block →
+        ∃ y, (E y s ∧ ∀ z, Realize E (Fin.snoc (Fin.snoc v y) z) earlier → E z r) ∧
+          Realize E (Fin.snoc (Fin.snoc (Fin.snoc v x) c) y) better)
+    (x c : M) (rejected : E x r) :
+    ¬ Realize E (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc v s) r) x) c)
+      (winning earlier block better) := by
+  intro win
+  obtain ⟨_, member, best⟩ := (realize_winning E earlier block better v s r x c).mp win
+  obtain ⟨other, offered, prior⟩ := ((fixed x).mp rejected).2 c member
+  exact best other offered prior
+
 end OAI.PartitionConsistency.InternalWinningOffers

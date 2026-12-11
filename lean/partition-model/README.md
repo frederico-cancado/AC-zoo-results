@@ -16,6 +16,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_winningBlockGraph`](InternalWinningOffers.lean) constructs the internal graph of winning elements per proposal. [`exists_winner_of_offered_not_rejected`](InternalWinningOffers.lean) proves that an offered proposal outside a rejection fixed point wins an element; [`winners_same_character`](InternalWinningOffers.lean) proves uniqueness of the winning character under a supplied priority-comparison condition. The existence of an unrejected proposal for every character and the priority-comparison hypotheses remain to be established.
 
+[`terminal_block_of_unrejected`](InternalTerminalProposal.lean) applies the internal ordinal order to find the first unrejected proposal and proves it wins an element and contains all of the character's winning elements, for an ordinal-indexed proposal graph satisfying the stated correspondence with the earlier-proposal relation. It assumes that some proposal is unrejected.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.

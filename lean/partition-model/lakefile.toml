@@ -414,3 +414,6 @@ name = "InternalRejectionFixedPoint"
 
 [[lean_lib]]
 name = "InternalWinningOffers"
+
+[[lean_lib]]
+name = "InternalTerminalProposal"
