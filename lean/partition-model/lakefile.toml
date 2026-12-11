@@ -618,3 +618,6 @@ name = "InternalWordConcatenationRange"
 
 [[lean_lib]]
 name = "InternalWordInjectivity"
+
+[[lean_lib]]
+name = "InternalWordPadding"

@@ -1,3 +1,4 @@
+import InternalWordPadding
 import InternalWordInjectivity
 import InternalWordConcatenationRange
 import InternalZeroSuffix
@@ -1154,3 +1155,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalWordInjectivity.wordConcatenation_reordering_of_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalWordInjectivity.wordConcatenation_reordering_of_range
+
+/-- info: 'OAI.PartitionConsistency.InternalWordPadding.exists_wordDifference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordPadding.exists_wordDifference
+
+/-- info: 'OAI.PartitionConsistency.InternalWordPadding.combinationFold_padding_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordPadding.combinationFold_padding_invariant
