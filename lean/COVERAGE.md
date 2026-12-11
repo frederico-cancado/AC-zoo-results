@@ -75,3 +75,5 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 ## Additional checked allocation infrastructure
 
 `InternalMonotoneFixedPoint.exists_leastFixedPoint` constructs a least fixed point for a definable, total, monotone self-map of an internal powerset in any model of ZF. `InternalRejectionFixedPoint.exists_leastRejectionFixedPoint` applies this to the manuscript's offers and rejection rule, parameterized by definable earlier-proposal, block-membership and priority relations. Constructing the proposal blocks and proving the final allocation remain open.
+
+`InternalWinningOffers.exists_winningBlockGraph` constructs the internal graph of winning elements per proposal. `exists_winner_of_offered_not_rejected` gives a winner for an offered proposal outside the fixed point, and `winners_same_character` gives uniqueness of the winning character under a supplied comparison condition. These do not yet show every character has an unrejected proposal.

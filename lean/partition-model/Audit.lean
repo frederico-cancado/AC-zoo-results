@@ -31,6 +31,7 @@ import InternalPowerRootBounds
 import InternalPowerSets
 import InternalMonotoneFixedPoint
 import InternalRejectionFixedPoint
+import InternalWinningOffers
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -780,3 +781,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalRejectionFixedPoint.exists_leastRejectionFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalRejectionFixedPoint.exists_leastRejectionFixedPoint
+
+/-- info: 'OAI.PartitionConsistency.InternalWinningOffers.exists_winningBlockGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWinningOffers.exists_winningBlockGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalWinningOffers.exists_winner_of_offered_not_rejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWinningOffers.exists_winner_of_offered_not_rejected
+
+/-- info: 'OAI.PartitionConsistency.InternalWinningOffers.winners_same_character' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWinningOffers.winners_same_character

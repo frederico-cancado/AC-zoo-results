@@ -411,3 +411,6 @@ name = "InternalMonotoneFixedPoint"
 
 [[lean_lib]]
 name = "InternalRejectionFixedPoint"
+
+[[lean_lib]]
+name = "InternalWinningOffers"
