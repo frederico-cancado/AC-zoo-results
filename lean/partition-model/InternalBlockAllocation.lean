@@ -58,7 +58,7 @@ theorem exists_allocatedBlocks {n : ℕ} (model : Models E ZF)
       ∃ eligible priority, PriorityAt E earlier block better v s r projection c eligible priority) :
     ∃ allocation, Realize E ![allocation, characters] (functionOn 0 1) ∧
       (∀ a set, E a characters → EdgeSpec E allocation a set →
-        Realize E ![set] finiteFormula ∧ ∃ c, E c set) ∧
+        Realize E ![set] finiteFormula ∧ (∃ c, E c set) ∧ ∀ c, E c set → E c carrier) ∧
       ∀ a b as bs c, E a characters → E b characters →
         EdgeSpec E allocation a as → EdgeSpec E allocation b bs → E c as → E c bs → a = b := by
   have ordTheta := ((realize_hartogsFor E ![target, theta] 0 1).mp hartogs).1
@@ -137,9 +137,11 @@ theorem exists_allocatedBlocks {n : ℕ} (model : Models E ZF)
   refine ⟨allocation, allocGraph, ?_, ?_⟩
   · intro a set ha edge
     obtain ⟨holdings, finite, contains⟩ := finiteHoldings a ha
-    refine ⟨finite_of_subset E model finite (fun c hc => contains c (((allocSpec a set).mp edge).2 c |>.mp hc |>.2)), ?_⟩
-    obtain ⟨c, cp, own⟩ := inhabited a ha
-    exact ⟨c, (((allocSpec a set).mp edge).2 c).mpr ⟨cp, own⟩⟩
+    refine ⟨finite_of_subset E model finite (fun c hc => contains c (((allocSpec a set).mp edge).2 c |>.mp hc |>.2)), ?_, ?_⟩
+    · obtain ⟨c, cp, own⟩ := inhabited a ha
+      exact ⟨c, (((allocSpec a set).mp edge).2 c).mpr ⟨cp, own⟩⟩
+    · intro c hc
+      exact ((pointSpec c).mp ((((allocSpec a set).mp edge).2 c).mp hc).1).1
   · intro a b as bs c ha hb ea eb ca cb
     have ownA := (((allocSpec a as).mp ea).2 c |>.mp ca).2
     have ownB := (((allocSpec b bs).mp eb).2 c |>.mp cb).2

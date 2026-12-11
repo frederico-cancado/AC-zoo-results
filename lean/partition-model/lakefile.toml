@@ -450,3 +450,6 @@ name = "InternalBlockAllocation"
 
 [[lean_lib]]
 name = "InternalFiniteStagePriority"
+
+[[lean_lib]]
+name = "InternalBlockIndicators"

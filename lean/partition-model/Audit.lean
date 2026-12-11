@@ -43,6 +43,7 @@ import InternalOwnerHoldings
 import InternalOfferedPoints
 import InternalBlockAllocation
 import InternalFiniteStagePriority
+import InternalBlockIndicators
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -896,3 +897,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteStagePriority.exists_priority_of_finiteStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteStagePriority.exists_priority_of_finiteStages
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockIndicators.exists_blockIndicatorInjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockIndicators.exists_blockIndicatorInjection

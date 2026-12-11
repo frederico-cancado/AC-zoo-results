@@ -28,9 +28,11 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_finiteHoldings` and `exists_unrejected_of_ownerCoverage`](InternalOwnerHoldings.lean) prove finite holdings for a supplied character and show that owner coverage and finite holdings force an unrejected proposal, under their stated graph and block assumptions. [`exists_offeredPoints` and `blocks_offered_of_all_rejected`](InternalOfferedPoints.lean) construct the offered-point set and verify its coverage of a fully rejected ordinal list. The needed proposal graphs, priority orders and their compatibility conditions remain to be constructed from the basis.
 
-[`exists_allocatedBlocks`](InternalBlockAllocation.lean) integrates the fixed point, offered points, ownership and Hartogs argument to construct an internal family of pairwise disjoint nonempty finite blocks, given `CharacterProposals` graphs and per-point priority well-orders satisfying its explicit hypotheses. The fixed-field product basis has not yet been shown to provide those hypotheses.
+[`exists_allocatedBlocks`](InternalBlockAllocation.lean) integrates the fixed point, offered points, ownership and Hartogs argument to construct an internal family of pairwise disjoint nonempty finite blocks contained in the supplied carrier, given `CharacterProposals` graphs and per-point priority well-orders satisfying its explicit hypotheses. The fixed-field product basis has not yet been shown to provide those hypotheses.
 
 [`exists_priority_of_finiteStages`](InternalFiniteStagePriority.lean) constructs the internal first-successful-stage map and priority well-order from an ordinal-indexed family of finite stages covering the eligible characters and a supplied linear tie-breaker. Constructing those finite stages from compressed eigenvectors remains open.
+
+[`exists_blockIndicatorInjection`](InternalBlockIndicators.lean) constructs an injective internal family of finitely supported 0–1 indicators from disjoint nonempty finite blocks. It does not yet prove that this family is linearly independent or construct the retraction needed for the fixed-field argument.
 
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
