@@ -71,6 +71,7 @@ import InternalFiniteSupportOperations
 import InternalPointwiseInverses
 import InternalFunctionVectorSpace
 import InternalVectorSpaceExistence
+import InternalFixedFieldBasis
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -686,3 +687,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalVectorSpaceExistence.derives_finiteVectorSpacesExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalVectorSpaceExistence.derives_finiteVectorSpacesExist
+
+/-- info: 'OAI.PartitionConsistency.InternalFields.derives_fieldVectorSpacesExist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFields.derives_fieldVectorSpacesExist
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearBasis.exists_combinationSetup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearBasis.exists_combinationSetup
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedFieldBasis.basis_for_finiteFunctions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldBasis.basis_for_finiteFunctions
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedFieldBasis.realize_fixedFieldBasisImpliesAC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldBasis.realize_fixedFieldBasisImpliesAC

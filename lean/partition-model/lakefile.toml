@@ -336,3 +336,15 @@ name = "InternalAlgebraFormulas"
 
 [[lean_lib]]
 name = "InternalVectorSpaceExistence"
+
+[[lean_lib]]
+name = "InternalFields"
+
+[[lean_lib]]
+name = "InternalLinearCombinationStep"
+
+[[lean_lib]]
+name = "InternalLinearBasis"
+
+[[lean_lib]]
+name = "InternalFixedFieldBasis"
