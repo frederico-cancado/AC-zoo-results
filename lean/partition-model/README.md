@@ -34,6 +34,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_blockIndicatorInjection`](InternalBlockIndicators.lean) constructs an injective internal family of finitely supported 0–1 indicators from disjoint nonempty finite blocks. [`exists_blockTags`](InternalBlockTags.lean) uses finite choice to tag the blocks in an internal finite list, and [`block_indicators_independent`](InternalBlockIndependence.lean) proves finite-list linear independence of the indicator image in the internal full function product. The splitting retraction remains open.
 
+[`finiteSupport_of_blockLocal` and `exists_blockLocalMap`](InternalBlockSupport.lean) show that a supplied definable coefficient rule supported on blocks meeting the source's finite support assembles into an internal map between finite-support spaces. The weighted-sum rule, linearity and splitting identity are not yet proved.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.

@@ -459,3 +459,6 @@ name = "InternalBlockTags"
 
 [[lean_lib]]
 name = "InternalBlockIndependence"
+
+[[lean_lib]]
+name = "InternalBlockSupport"

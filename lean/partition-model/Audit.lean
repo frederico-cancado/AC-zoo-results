@@ -45,6 +45,7 @@ import InternalBlockAllocation
 import InternalFiniteStagePriority
 import InternalBlockIndicators
 import InternalBlockIndependence
+import InternalBlockSupport
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -910,3 +911,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBlockIndependence.block_indicators_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBlockIndependence.block_indicators_independent
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockSupport.finiteSupport_of_blockLocal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockSupport.finiteSupport_of_blockLocal
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockSupport.exists_blockLocalMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockSupport.exists_blockLocalMap
