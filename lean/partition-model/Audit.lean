@@ -36,6 +36,7 @@ import InternalTerminalProposal
 import InternalFiniteOwnerSets
 import InternalOwnerGraph
 import InternalFiniteFiberRanks
+import InternalFiberOrdinalRanks
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -825,3 +826,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteFiberRanks.no_fiberRanks_at_hartogs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteFiberRanks.no_fiberRanks_at_hartogs
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberPrefixes.prefix_finite_of_finiteFiber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberPrefixes.prefix_finite_of_finiteFiber
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberPrefixes.prefix_strict_of_same_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberPrefixes.prefix_strict_of_same_label
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberOrdinalRanks.exists_fiberOrdinalRanks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberOrdinalRanks.exists_fiberOrdinalRanks

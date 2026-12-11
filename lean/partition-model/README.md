@@ -22,6 +22,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_fiberRankInjection` and `no_fiberRanks_at_hartogs`](InternalFiniteFiberRanks.lean) assemble an internal injection into a label-and-rank product from a definable rank strictly increasing within each label fiber and derive the Hartogs contradiction. They assume the rank formula and its totality, bound and strictness; obtaining those ranks from the finite owner-set fibers remains open.
 
+[`exists_fiberPrefixGraph`, `prefix_finite_of_finiteFiber`, and `prefix_strict_of_same_label`](InternalFiberPrefixes.lean) construct earlier segments of label fibers, prove their finiteness under finite-fiber hypotheses, and prove strict containment along each fiber. [`exists_fiberOrdinalRanks`](InternalFiberOrdinalRanks.lean) collects the unique ordinal order types of these segments into an internal graph. Proving these order types are natural numbers and strictly increase along a fiber remains open.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.

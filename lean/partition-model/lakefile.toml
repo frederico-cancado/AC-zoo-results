@@ -426,3 +426,9 @@ name = "InternalOwnerGraph"
 
 [[lean_lib]]
 name = "InternalFiniteFiberRanks"
+
+[[lean_lib]]
+name = "InternalFiberPrefixes"
+
+[[lean_lib]]
+name = "InternalFiberOrdinalRanks"
