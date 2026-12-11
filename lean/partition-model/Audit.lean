@@ -1,3 +1,4 @@
+import InternalAlignedReordering
 import InternalFiniteTranspositions
 import InternalConditionalLinearSplitting
 import InternalBlockExpansionLinearity
@@ -982,3 +983,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteTranspositions.wordReordering_same_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteTranspositions.wordReordering_same_length
+
+/-- info: 'OAI.PartitionConsistency.InternalAlignedReordering.exists_last_aligned_reordering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalAlignedReordering.exists_last_aligned_reordering
+
+/-- info: 'OAI.PartitionConsistency.InternalAlignedReordering.aligned_appends_cancel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalAlignedReordering.aligned_appends_cancel

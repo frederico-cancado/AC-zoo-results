@@ -543,3 +543,6 @@ name = "InternalConditionalLinearSplitting"
 
 [[lean_lib]]
 name = "InternalFiniteTranspositions"
+
+[[lean_lib]]
+name = "InternalAlignedReordering"
