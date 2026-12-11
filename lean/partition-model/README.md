@@ -82,3 +82,5 @@ On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 j
 `InternalCommutativeFold.wordFold_concat_comm` proves that exchanging two supplied internal finite word blocks preserves their fold in a commutative group. It does not by itself prove invariance under arbitrary internally finite permutations.
 
 `InternalEnumerationReordering.exists_matchingBijection` constructs an internal bijection between injective enumerations with the same range. `realize_wordReordering` checks the first-order encoding, and `wordReordering_of_sameRange` applies the construction to word codes. The subsequent implication from reordering to equal folds remains open.
+
+`InternalEnumerationReordering.wordReordering_refl`, `WordReordering.symm`, and `WordReordering.trans` show that internal word reordering is an equivalence relation on word codes, including words with repeated letters. These results do not establish that reorderings preserve group folds.
