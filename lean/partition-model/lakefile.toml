@@ -276,3 +276,9 @@ name = "InternalEnumerationSelector"
 
 [[lean_lib]]
 name = "InternalPartialEnumeration"
+
+[[lean_lib]]
+name = "InternalEnumerationCoding"
+
+[[lean_lib]]
+name = "InternalCodedSections"

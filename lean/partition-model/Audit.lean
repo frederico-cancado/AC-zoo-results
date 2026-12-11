@@ -62,6 +62,7 @@ import InternalLindenbaum
 import InternalHartogsTermination
 import InternalEnumerationSelector
 import InternalPartialEnumeration
+import InternalCodedSections
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -589,3 +590,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPartialEnumeration.wellorderable_of_forgetSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPartialEnumeration.wellorderable_of_forgetSection
+
+/-- info: 'OAI.PartitionConsistency.InternalEnumerationCoding.code_separates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEnumerationCoding.code_separates
+
+/-- info: 'OAI.PartitionConsistency.InternalEnumerationCoding.exists_ordinalPowersetCoding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEnumerationCoding.exists_ordinalPowersetCoding
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedSections.ordinalPowersetsWellorderable_of_sections' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedSections.ordinalPowersetsWellorderable_of_sections
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedSections.derives_codedSections_implies_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedSections.derives_codedSections_implies_AC
