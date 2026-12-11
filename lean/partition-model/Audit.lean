@@ -1078,3 +1078,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCombinationCodeUnique.existsUnique_combinationGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCombinationCodeUnique.existsUnique_combinationGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalCombinationCodeUnique.exists_combinationGraphMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCombinationCodeUnique.exists_combinationGraphMap

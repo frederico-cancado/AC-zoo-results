@@ -106,6 +106,26 @@ def CombinationGraph (w scalars basis zero alphabet code graph : M) : Prop :=
       EdgeSpec E tags i v ∧ EdgeSpec E word i letter ∧ OrderedPairSpec E letter a v) ∧
     CoefficientAssignment E tags coefficients zero basis graph
 
+/-- Formula defining the coefficient graph of one encoded combination. -/
+def combinationGraph : Formula 7 :=
+  let terms : Formula 11 := .all ((mem 11 8).imp (.ex (.ex (.ex
+    ((edge 7 11 12).conj ((edge 9 11 13).conj ((edge 10 11 14).conj (orderedPair 14 12 13))))))))
+  let body : Formula 11 := (mem 8 0).conj ((mapsTo 7 8 1).conj
+    ((injection 9 8 2).conj ((mapsTo 10 8 4).conj ((orderedPair 5 8 10).conj
+      (terms.conj (rename ![9, 7, 3, 2, 6] coefficientAssignment))))))
+  .ex (.ex (.ex (.ex body)))
+
+theorem realize_combinationGraph (w scalars basis zero alphabet code graph : M) :
+    Realize E ![w, scalars, basis, zero, alphabet, code, graph] combinationGraph ↔
+      CombinationGraph E w scalars basis zero alphabet code graph := by
+  have env (coefficients n tags word : M) :
+      Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ![w, scalars, basis, zero, alphabet, code, graph]
+        coefficients) n) tags) word ∘ ![9, 7, 3, 2, 6] = ![tags, coefficients, zero, basis, graph] := by
+    funext i; fin_cases i <;> rfl
+  simp only [combinationGraph, CombinationGraph, Realize, realize_mapsTo, realize_injection,
+    realize_orderedPair, realize_edge, realize_rename, env, realize_coefficientAssignment]
+  simp [Fin.snoc, Fin.castLT, Fin.castPred]
+
 /-- An encoded combination has at most one coefficient graph. This is
 uniqueness for one code, not uniqueness across different expansions. -/
 theorem combinationGraph_unique (model : Models E ZF)
@@ -134,6 +154,43 @@ theorem existsUnique_combinationGraph (model : Models E ZF)
   refine ⟨graph, ⟨⟨coefficients, n, tags, word, hn, cm, tm, wm, pair, terms, assignment⟩, maps, finite⟩, ?_⟩
   intro other h
   exact combinationGraph_unique E model h.1 ⟨coefficients, n, tags, word, hn, cm, tm, wm, pair, terms, assignment⟩
+
+/-- Replacement builds the internal map assigning coefficient graphs to a
+supplied set of valid combination codes. -/
+theorem exists_combinationGraphMap (model : Models E ZF)
+    {w scalars basis zero alphabet codes : M}
+    (omegaSpec : Realize E ![w] (omega 0)) (zeroIn : E zero scalars)
+    (valid : ∀ code, E code codes → ∃ coefficients,
+      Combination E w scalars basis alphabet code coefficients) :
+    ∃ graphMap, Realize E ![graphMap, codes] (functionOn 0 1) ∧
+      ∀ code graph, EdgeSpec E graphMap code graph ↔
+        E code codes ∧ CombinationGraph E w scalars basis zero alphabet code graph := by
+  have env (code graph : M) : Fin.snoc (Fin.snoc ![w, scalars, basis, zero, alphabet] code) graph =
+      ![w, scalars, basis, zero, alphabet, code, graph] := by
+    funext i; fin_cases i <;> rfl
+  have total (code : M) (hc : E code codes) : ∃! graph,
+      Realize E (Fin.snoc (Fin.snoc ![w, scalars, basis, zero, alphabet] code) graph) combinationGraph := by
+    obtain ⟨coefficients, combination⟩ := valid code hc
+    obtain ⟨graph, ⟨spec, _, _⟩, _⟩ :=
+      existsUnique_combinationGraph E model omegaSpec zeroIn combination
+    refine ⟨graph, ?_, ?_⟩
+    · change Realize E (Fin.snoc (Fin.snoc ![w, scalars, basis, zero, alphabet] code) graph) combinationGraph
+      rw [env]
+      exact (realize_combinationGraph E w scalars basis zero alphabet code graph).mpr spec
+    intro other h
+    rw [env] at h
+    exact combinationGraph_unique E model
+      ((realize_combinationGraph E w scalars basis zero alphabet code other).mp h) spec
+  obtain ⟨graphMap, map, edges⟩ :=
+    exists_functionGraph E model combinationGraph ![w, scalars, basis, zero, alphabet] codes total
+  refine ⟨graphMap, map, ?_⟩
+  intro code graph
+  have edge := edges code graph
+  rw [env] at edge
+  exact (realize_edge E ![graphMap, code, graph] 0 1 2).symm.trans
+    (edge.trans (and_congr_right fun _ => realize_combinationGraph E w scalars basis zero alphabet code graph))
+
+#print axioms exists_combinationGraphMap
 
 #print axioms existsUnique_combinationGraph
 
