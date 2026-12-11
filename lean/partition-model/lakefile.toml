@@ -525,3 +525,6 @@ name = "InternalAlignedFoldAddition"
 
 [[lean_lib]]
 name = "InternalWeightedBlockAdditivity"
+
+[[lean_lib]]
+name = "InternalFiniteFamilyUnion"

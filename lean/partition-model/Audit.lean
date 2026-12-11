@@ -1,3 +1,4 @@
+import InternalFiniteFamilyUnion
 import HomogeneousInputs
 import InternalAntichains
 import InternalCantorBernstein
@@ -952,3 +953,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCommutativeFold.wordFold_swap_with_suffix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCommutativeFold.wordFold_swap_with_suffix
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteFamilyUnion.finite_union_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteFamilyUnion.finite_union_of_finite_family
