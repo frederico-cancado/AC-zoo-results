@@ -105,4 +105,6 @@ On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 j
 
 `InternalConditionalBlockSplitting.exists_conditionalBlockGeneratorMap` combines global normalized weights, the internal weighted map, and block indicators, and verifies that each indicator maps to its coordinate vector. It assumes an additive functional taking all block indicators to one and scalar fold invariance under reordering. It does not establish linearity or a retraction, and does not derive those assumptions from the basis hypothesis.
 
-`InternalFiniteFoldScaling.exists_scalarMultiplier` constructs multiplication by a fixed scalar as an internal additive functional, and `finiteIndexedFold_scale` proves that scaling every term scales the finite-indexed fold. Neither theorem assumes reordering invariance; homogeneity of the full weighted block map remains to be connected.
+`InternalFiniteFoldScaling.exists_scalarMultiplier` constructs multiplication by a fixed scalar as an internal additive functional, and `finiteIndexedFold_scale` proves that scaling every term scales the finite-indexed fold. Neither of those two theorems assumes reordering invariance.
+
+`InternalFiniteFoldScaling.finiteIndexedFold_scale_of_pointwise` compares separately presented pointwise-scaled folds, assuming reordering invariance. `InternalWeightedBlockHomogeneity.weightedOutput_preserves_smul` uses it to prove scalar homogeneity of the weighted block output under that same assumption. Additivity, general reordering invariance, and the full linear splitting remain open.

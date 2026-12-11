@@ -7,7 +7,7 @@ namespace OAI.PartitionConsistency.InternalFiniteFoldScaling
 
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordFold InternalGroupTable InternalFunctionVectorSpace InternalAdditiveFunctional
-open InternalFiniteIndexedFold InternalZeroWordFold
+open InternalFiniteIndexedFold InternalZeroWordFold InternalEnumerationReordering InternalPointwiseOperations
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -80,6 +80,56 @@ theorem finiteIndexedFold_scale (model : Models E ZF)
   · rintro ⟨hc, v, ev, step⟩
     have vIn := ((realize_mapsTo E ![values, indexSet, scalars] 0 1 2).mp valuesMap).2 c v hc ev
     exact ⟨hc, v, ev, (multiplierEdges v a).mpr ⟨vIn, step⟩⟩
+
+/-- If two finite-indexed value functions differ by pointwise scaling,
+their fold results differ by the same scaling, assuming folds are invariant
+under reordering. -/
+theorem finiteIndexedFold_scale_of_pointwise (model : Models E ZF)
+    {w scalars square add mul zero one indexSet values scaledValues sum scaledSum scalar : M}
+    (omegaSpec : Realize E ![w] (omega 0)) (laws : ScalarLaws E scalars square add mul zero one)
+    (scalarIn : E scalar scalars)
+    (valuesMap : Realize E ![values, indexSet, scalars] (mapsTo 0 1 2))
+    (scaledMap : Realize E ![scaledValues, indexSet, scalars] (mapsTo 0 1 2))
+    (pointwise : ∀ c x y, E c indexSet → EdgeSpec E values c x → EdgeSpec E scaledValues c y →
+      StepValue E mul scalar x y)
+    (fold : FiniteIndexedFold E w scalars add zero indexSet values sum)
+    (scaledFold : FiniteIndexedFold E w scalars add zero indexSet scaledValues scaledSum)
+    (invariant : ∀ x y a b, WordReordering E w scalars x y →
+      WordFold E w scalars add scalars zero x a → WordFold E w scalars add scalars zero y b → a = b) :
+    StepValue E mul scalar sum scaledSum := by
+  have sumIn : E sum scalars := by
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, sumFold⟩ := fold
+    exact wordFold_result_mem E sumFold
+  have cart : Realize E ![square, scalars, scalars] (cartesian 0 1 2) :=
+    (realize_cartesian E ![square, scalars, scalars] 0 1 2).mpr
+      ((realize_cartesian E ![square, scalars] 0 1 1).mp laws.addGroup.2.1)
+  obtain ⟨canonicalSum, ⟨_, canonicalStep⟩, _⟩ := existsUnique_stepValue E model cart laws.mulMap scalarIn sumIn
+  obtain ⟨canonical, canonicalMap, canonicalEdges, canonicalFold⟩ :=
+    finiteIndexedFold_scale E model omegaSpec laws scalarIn valuesMap fold canonicalStep
+  have vm := (realize_mapsTo E ![values, indexSet, scalars] 0 1 2).mp valuesMap
+  have sm := (realize_mapsTo E ![scaledValues, indexSet, scalars] 0 1 2).mp scaledMap
+  have cm := (realize_mapsTo E ![canonical, indexSet, scalars] 0 1 2).mp canonicalMap
+  have same : canonical = scaledValues := graph_eq_of_edges E model cm.1 sm.1 (by
+    intro c y
+    constructor
+    · intro edge
+      obtain ⟨hc, x, ex, scale⟩ := (canonicalEdges c y).mp edge
+      obtain ⟨actual, actualEdge, _⟩ := ((realize_functionOn E ![scaledValues, indexSet] 0 1).mp sm.1).2 c hc
+      have actualIn := sm.2 c actual hc actualEdge
+      have yIn := cm.2 c y hc edge
+      have xIn := vm.2 c x hc ex
+      obtain ⟨_, _, unique⟩ := existsUnique_stepValue E model cart laws.mulMap scalarIn xIn
+      have eq := (unique y ⟨yIn, scale⟩).trans (unique actual ⟨actualIn, pointwise c x actual hc ex actualEdge⟩).symm
+      exact eq.symm ▸ actualEdge
+    · intro edge
+      have hc := InternalWordInduction.edge_mem_domain E sm.1 edge
+      obtain ⟨x, ex, _⟩ := ((realize_functionOn E ![values, indexSet] 0 1).mp vm.1).2 c hc
+      exact (canonicalEdges c y).mpr ⟨hc, x, ex, pointwise c x y hc ex edge⟩)
+  subst canonical
+  have eq := finiteIndexedFold_unique_of_reordering E model invariant canonicalFold scaledFold
+  exact eq ▸ canonicalStep
+
+#print axioms finiteIndexedFold_scale_of_pointwise
 
 #print axioms exists_scalarMultiplier
 #print axioms finiteIndexedFold_scale

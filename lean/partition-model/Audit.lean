@@ -63,6 +63,7 @@ import InternalOneHotFold
 import InternalCoordinateBlockFold
 import InternalConditionalBlockSplitting
 import InternalFiniteFoldScaling
+import InternalWeightedBlockHomogeneity
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
