@@ -423,3 +423,6 @@ name = "InternalFiniteOwnerSets"
 
 [[lean_lib]]
 name = "InternalOwnerGraph"
+
+[[lean_lib]]
+name = "InternalFiniteFiberRanks"

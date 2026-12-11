@@ -35,6 +35,7 @@ import InternalWinningOffers
 import InternalTerminalProposal
 import InternalFiniteOwnerSets
 import InternalOwnerGraph
+import InternalFiniteFiberRanks
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -816,3 +817,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOwnerGraph.exists_ownerGraph_from_wellorders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOwnerGraph.exists_ownerGraph_from_wellorders
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteFiberRanks.exists_fiberRankInjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteFiberRanks.exists_fiberRankInjection
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteFiberRanks.no_fiberRanks_at_hartogs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteFiberRanks.no_fiberRanks_at_hartogs
