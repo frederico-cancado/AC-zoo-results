@@ -573,3 +573,9 @@ name = "InternalQuotientGroup"
 
 [[lean_lib]]
 name = "InternalQuotientModuleLaws"
+
+[[lean_lib]]
+name = "InternalSubspaceCosets"
+
+[[lean_lib]]
+name = "InternalFunctionalKernel"

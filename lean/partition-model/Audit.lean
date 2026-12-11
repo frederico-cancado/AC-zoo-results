@@ -1,3 +1,5 @@
+import InternalFunctionalKernel
+import InternalSubspaceCosets
 import InternalQuotientModuleLaws
 import InternalQuotientGroup
 import InternalQuotientAction
@@ -1044,3 +1046,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalQuotientModuleLaws.exists_quotientVectorSpace_of_compatibleSurjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalQuotientModuleLaws.exists_quotientVectorSpace_of_compatibleSurjection
+
+/-- info: 'OAI.PartitionConsistency.InternalSubspaceCosets.exists_subspaceQuotientVectorSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSubspaceCosets.exists_subspaceQuotientVectorSpace
+
+/-- info: 'OAI.PartitionConsistency.InternalFunctionalKernel.exists_functionalKernelQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFunctionalKernel.exists_functionalKernelQuotient
