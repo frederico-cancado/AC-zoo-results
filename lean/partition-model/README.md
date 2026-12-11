@@ -86,3 +86,5 @@ On 10 December 2026 the pinned handoff audit at `5eed360` completed with 9,063 j
 `InternalEnumerationReordering.wordReordering_refl`, `WordReordering.symm`, and `WordReordering.trans` show that internal word reordering is an equivalence relation on word codes, including words with repeated letters. These results do not establish that reorderings preserve group folds.
 
 `InternalFiniteIndexedFold.exists_finiteIndexedFold` constructs an enumerated fold for a finite internal index set, and `realize_finiteIndexedFold` verifies its first-order definition. `existsUnique_finiteIndexedFold_of_reordering` proves it is single-valued assuming folds are invariant under `WordReordering`; that invariance remains open and is not claimed by this theorem.
+
+`InternalFiniteIndexedFold.finiteIndexedFold_zero_of_zeroValues` proves zero input values have zero fold. `weightedFiniteIndexedFold_nonzero_meetsSupport` and `weightedBlockFold_has_finiteSupport` derive locality and finite output support for supplied weighted block-fold graphs; they do not establish that those graphs exist, are linear, or are enumeration-independent.
