@@ -444,3 +444,6 @@ name = "InternalOwnerHoldings"
 
 [[lean_lib]]
 name = "InternalOfferedPoints"
+
+[[lean_lib]]
+name = "InternalBlockAllocation"

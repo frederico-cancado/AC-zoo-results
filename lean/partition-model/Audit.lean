@@ -41,6 +41,7 @@ import InternalFiniteOrdinalTypes
 import InternalOwnerHartogs
 import InternalOwnerHoldings
 import InternalOfferedPoints
+import InternalBlockAllocation
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -886,3 +887,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOfferedPoints.blocks_offered_of_all_rejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOfferedPoints.blocks_offered_of_all_rejected
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockAllocation.exists_allocatedBlocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockAllocation.exists_allocatedBlocks
