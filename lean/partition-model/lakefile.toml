@@ -435,3 +435,6 @@ name = "InternalFiberOrdinalRanks"
 
 [[lean_lib]]
 name = "InternalFiniteOrdinalTypes"
+
+[[lean_lib]]
+name = "InternalOwnerHartogs"
