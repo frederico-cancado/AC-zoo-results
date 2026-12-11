@@ -650,3 +650,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPointwiseOperations.exists_pointwiseFunction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPointwiseOperations.exists_pointwiseFunction
+
+/-- info: 'OAI.PartitionConsistency.InternalPointwiseOperations.exists_pointwiseOperation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointwiseOperations.exists_pointwiseOperation
