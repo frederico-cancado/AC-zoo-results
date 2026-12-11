@@ -321,3 +321,12 @@ name = "InternalPointwiseLaws"
 
 [[lean_lib]]
 name = "InternalPointwiseInverses"
+
+[[lean_lib]]
+name = "InternalScalarActions"
+
+[[lean_lib]]
+name = "InternalScalarActionLaws"
+
+[[lean_lib]]
+name = "InternalFunctionVectorSpace"
