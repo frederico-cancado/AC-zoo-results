@@ -417,3 +417,6 @@ name = "InternalWinningOffers"
 
 [[lean_lib]]
 name = "InternalTerminalProposal"
+
+[[lean_lib]]
+name = "InternalFiniteOwnerSets"

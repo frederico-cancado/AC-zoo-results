@@ -18,6 +18,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`terminal_block_of_unrejected`](InternalTerminalProposal.lean) applies the internal ordinal order to find the first unrejected proposal and proves it wins an element and contains all of the character's winning elements, for an ordinal-indexed proposal graph satisfying the stated correspondence with the earlier-proposal relation. It assumes that some proposal is unrejected.
 
+[`exists_finiteOwnerSetGraph`](InternalFiniteOwnerSets.lean) constructs the internal graph of finite nonempty owner sets for finite nonempty blocks given an internal owner function. [`finite_repeated_ownerSet_indices`](InternalFiniteOwnerSets.lean) proves that a nonempty owner set appears at only finitely many disjoint blocks when one of its owners has finite holdings. Constructing the owner function and using finite fibers to obtain the Hartogs contradiction remain open.
+
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 
 [InternalWordFold.lean](InternalWordFold.lean) constructs evaluation graphs, [InternalWordConcatenation.lean](InternalWordConcatenation.lean) applies them to append, and [InternalSignedWordReduction.lean](InternalSignedWordReduction.lean) constructs a signed alphabet, its involution, and the internal pop-or-push reduction function for each generator set. [InternalReducedWords.lean](InternalReducedWords.lean) proves that the output contains no adjacent inverse pair.

@@ -33,6 +33,7 @@ import InternalMonotoneFixedPoint
 import InternalRejectionFixedPoint
 import InternalWinningOffers
 import InternalTerminalProposal
+import InternalFiniteOwnerSets
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -802,3 +803,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalTerminalProposal.terminal_block_of_unrejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalTerminalProposal.terminal_block_of_unrejected
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteOwnerSets.exists_finiteOwnerSetGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteOwnerSets.exists_finiteOwnerSetGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteOwnerSets.finite_repeated_ownerSet_indices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteOwnerSets.finite_repeated_ownerSet_indices
