@@ -507,3 +507,6 @@ name = "InternalOneHotFold"
 
 [[lean_lib]]
 name = "InternalCoordinateBlockFold"
+
+[[lean_lib]]
+name = "InternalConditionalBlockSplitting"

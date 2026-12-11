@@ -61,6 +61,7 @@ import InternalAlignedWordFolds
 import InternalAdditiveFunctional
 import InternalOneHotFold
 import InternalCoordinateBlockFold
+import InternalConditionalBlockSplitting
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
