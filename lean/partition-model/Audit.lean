@@ -64,6 +64,8 @@ import InternalCoordinateBlockFold
 import InternalConditionalBlockSplitting
 import InternalFiniteFoldScaling
 import InternalWeightedBlockHomogeneity
+import InternalCommutativeMedial
+import InternalAlignedFoldAddition
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction

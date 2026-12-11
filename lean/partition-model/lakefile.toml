@@ -516,3 +516,9 @@ name = "InternalFiniteFoldScaling"
 
 [[lean_lib]]
 name = "InternalWeightedBlockHomogeneity"
+
+[[lean_lib]]
+name = "InternalCommutativeMedial"
+
+[[lean_lib]]
+name = "InternalAlignedFoldAddition"
