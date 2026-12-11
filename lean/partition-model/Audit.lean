@@ -1069,3 +1069,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisCoefficientGraph.combination_has_coefficientAssignment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisCoefficientGraph.combination_has_coefficientAssignment
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoefficientGraph.basis_fold_zero_iff_coefficientAssignment_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoefficientGraph.basis_fold_zero_iff_coefficientAssignment_zero

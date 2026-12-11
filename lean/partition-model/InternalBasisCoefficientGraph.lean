@@ -116,6 +116,41 @@ theorem combination_has_coefficientAssignment (model : Models E ZF)
     exists_coefficientAssignment E model omegaSpec hn zeroIn tagsInj coeffMap
   exact ⟨n, tags, word, graph, hn, coeffMap, tagsInj, wordMap, pair, terms, maps, finite, assignment⟩
 
+/-- For a basis expansion, its coefficient assignment is the zero graph
+exactly when the expansion has value zero. The tagged list, coefficient
+map, and graph are supplied explicitly. -/
+theorem basis_fold_zero_iff_coefficientAssignment_zero (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      basis alphabet evalProduct eval code coefficients result n tags graph : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : InternalFunctionVectorSpace.VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
+    (combination : Combination E w scalars basis alphabet code coefficients)
+    (fold : WordFold E w alphabet eval vectors zero code result)
+    (coeffMap : Realize E ![coefficients, n, scalars] (mapsTo 0 1 2))
+    (tagsMap : Realize E ![tags, n, basis] (mapsTo 0 1 2))
+    (assignment : CoefficientAssignment E tags coefficients scalarZero basis graph) :
+    result = zero ↔ ∀ vector value, EdgeSpec E graph vector value → value = scalarZero := by
+  have cm := (realize_mapsTo E ![coefficients, n, scalars] 0 1 2).mp coeffMap
+  have tm := (realize_mapsTo E ![tags, n, basis] 0 1 2).mp tagsMap
+  constructor
+  · intro eq vector value graphEdge
+    subst result
+    rcases ((assignment.2 vector value).mp graphEdge).2 with ⟨i, _, coefficient⟩ | ⟨_, eq⟩
+    · exact basisSpec.2.2 code coefficients combination fold i value coefficient
+    · exact eq
+  · intro graphZero
+    apply InternalBasisNonzero.combination_allZero_value E model omegaSpec field space setup combination fold
+    intro i value coefficient
+    have hi : E i n := edge_mem_domain E cm.1 coefficient
+    obtain ⟨vector, tag, _⟩ := ((realize_functionOn E ![tags, n] 0 1).mp tm.1).2 i hi
+    have vectorIn := tm.2 i vector hi tag
+    exact graphZero vector value ((assignment.2 vector value).mpr ⟨vectorIn, .inl ⟨i, tag, coefficient⟩⟩)
+
+#print axioms basis_fold_zero_iff_coefficientAssignment_zero
+
 #print axioms combination_has_coefficientAssignment
 #print axioms exists_coefficientAssignment
 
