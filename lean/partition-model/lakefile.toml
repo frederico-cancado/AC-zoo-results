@@ -621,3 +621,6 @@ name = "InternalWordInjectivity"
 
 [[lean_lib]]
 name = "InternalWordPadding"
+
+[[lean_lib]]
+name = "InternalBasisPaddingInvariant"
