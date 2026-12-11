@@ -492,3 +492,6 @@ name = "InternalWeightedBlockGraph"
 
 [[lean_lib]]
 name = "InternalWeightedBlockMap"
+
+[[lean_lib]]
+name = "InternalWeightedBlockIndicators"
