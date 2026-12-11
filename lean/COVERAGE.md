@@ -116,4 +116,6 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 
 `InternalWeightedBlockOutput.weightedBlockValue_total` constructs a unique weighted block value from a supplied internal weighted function, finite blocks and the explicit hypothesis that word reorderings preserve folds. The reordering-invariance hypothesis is not yet discharged.
 
-`InternalWeightedBlockGraph.exists_weightedBlockOutput_of_reordering` constructs, for one supplied source function, the weighted pointwise function and the finite-support block-output graph, conditional on fold invariance under word reordering. Uniform assembly over source functions, linearity, the splitting identity, and the invariance itself remain open.
+`InternalWeightedBlockGraph.exists_weightedBlockOutput_of_reordering` constructs, for one supplied source function, the weighted pointwise function and the finite-support block-output graph, conditional on fold invariance under word reordering. Linearity, the splitting identity, and the invariance itself remain open.
+
+`InternalWeightedBlockMap.exists_weightedBlockMap_of_reordering` uses the first-order `weightedOutput` rule and Replacement to assemble one internal map between finitely supported function spaces. The construction assumes fold invariance under word reordering; that assumption, linearity, and the splitting identity remain unproved.

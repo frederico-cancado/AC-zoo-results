@@ -83,6 +83,7 @@ theorem exists_weightedBlockOutput_of_reordering (model : Models E ZF)
     (invariant : ∀ x y a b, WordReordering E w scalars x y →
       WordFold E w scalars add scalars zero x a → WordFold E w scalars add scalars zero y b → a = b) :
     ∃ weighted result resultSupport,
+      Realize E ![weighted, domain, scalars] (mapsTo 0 1 2) ∧
       Realize E ![result, indices, scalars] (mapsTo 0 1 2) ∧
       Realize E ![resultSupport] finiteFormula ∧ SupportSpec E indices zero result resultSupport ∧
       (∀ c a, EdgeSpec E weighted c a ↔ E c domain ∧ ∃ weight coefficient,
@@ -111,7 +112,7 @@ theorem exists_weightedBlockOutput_of_reordering (model : Models E ZF)
   obtain ⟨result, resultSupport, resultMap, rsFinite, rsSpec, edge⟩ :=
     exists_weightedBlockGraph_of_reordering E model p params omegaSpec field weightedMap weightMap terms
       sourceSupport finiteSupport blocksGraph blocksFinite blocksSubset disjoint invariant meaning
-  refine ⟨weighted, result, resultSupport, resultMap, rsFinite, rsSpec, weightedEdges, ?_⟩
+  refine ⟨weighted, result, resultSupport, weightedMap, resultMap, rsFinite, rsSpec, weightedEdges, ?_⟩
   intro i a
   rw [edge i a, env]
 

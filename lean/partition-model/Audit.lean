@@ -55,6 +55,7 @@ import InternalEnumerationReordering
 import InternalFiniteIndexedFold
 import InternalWeightedBlockOutput
 import InternalWeightedBlockGraph
+import InternalWeightedBlockMap
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction

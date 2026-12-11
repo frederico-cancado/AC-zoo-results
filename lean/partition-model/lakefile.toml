@@ -489,3 +489,6 @@ name = "InternalWeightedBlockOutput"
 
 [[lean_lib]]
 name = "InternalWeightedBlockGraph"
+
+[[lean_lib]]
+name = "InternalWeightedBlockMap"
