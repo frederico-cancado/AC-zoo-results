@@ -453,3 +453,9 @@ name = "InternalFiniteStagePriority"
 
 [[lean_lib]]
 name = "InternalBlockIndicators"
+
+[[lean_lib]]
+name = "InternalBlockTags"
+
+[[lean_lib]]
+name = "InternalBlockIndependence"

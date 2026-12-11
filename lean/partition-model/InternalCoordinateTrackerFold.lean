@@ -34,8 +34,8 @@ theorem tracker_computes_coordinateFold (model : Models E ZF)
     (coefMap : Realize E ![coefficients, n, scalars] (mapsTo 0 1 2))
     (targetIn : E target domain)
     (unitValues : ∀ coordinate unit, EdgeSpec E units coordinate unit →
-      ∀ x y, EdgeSpec E unit x y ↔ E x domain ∧
-        ((x = coordinate ∧ y = one) ∨ (x ≠ coordinate ∧ y = zero)))
+      ∀ y, EdgeSpec E unit target y ↔ E target domain ∧
+        ((target = coordinate ∧ y = one) ∨ (target ≠ coordinate ∧ y = zero)))
     (wordTerms : ∀ i, E i n → ∃ coefficient coordinate unit letter,
       EdgeSpec E coefficients i coefficient ∧ EdgeSpec E tags i coordinate ∧
       EdgeSpec E units coordinate unit ∧ EdgeSpec E word i letter ∧
@@ -97,7 +97,7 @@ theorem tracker_computes_coordinateFold (model : Models E ZF)
         have newEq := (newUnique new newEdge).trans (newUnique coefficient changes.2).symm
         subst old
         subst new
-        have unitAt : EdgeSpec E unit target one := (unitValues target unit unitEdge target one).mpr
+        have unitAt : EdgeSpec E unit target one := (unitValues target unit unitEdge one).mpr
           ⟨targetIn, .inl ⟨rfl,rfl⟩⟩
         obtain ⟨scaled, ⟨scaledIn, scale⟩, _⟩ :=
           existsUnique_stepValue E model scalarCart field.scalarLaws.mulMap coefIn field.scalarLaws.oneIn
@@ -111,7 +111,7 @@ theorem tracker_computes_coordinateFold (model : Models E ZF)
         have same := tracker_miss E tagInj coefMap trackerSpec prefixSub hi succ tagEdge eq oldEdge newEdge
         subst new
         have targetNe : target ≠ coordinate := fun h => eq h.symm
-        have unitAt : EdgeSpec E unit target zero := (unitValues coordinate unit unitEdge target zero).mpr
+        have unitAt : EdgeSpec E unit target zero := (unitValues coordinate unit unitEdge zero).mpr
           ⟨targetIn, .inr ⟨targetNe,rfl⟩⟩
         exact (scalarEvalSpec old letter old).mpr ⟨oldIn, letterIn, coefficient, unit, zero, zero,
           letterPair, unitAt, field.scalarLaws.zeroAbsorbs coefficient coefIn,

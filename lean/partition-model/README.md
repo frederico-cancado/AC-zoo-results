@@ -32,7 +32,7 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_priority_of_finiteStages`](InternalFiniteStagePriority.lean) constructs the internal first-successful-stage map and priority well-order from an ordinal-indexed family of finite stages covering the eligible characters and a supplied linear tie-breaker. Constructing those finite stages from compressed eigenvectors remains open.
 
-[`exists_blockIndicatorInjection`](InternalBlockIndicators.lean) constructs an injective internal family of finitely supported 0–1 indicators from disjoint nonempty finite blocks. It does not yet prove that this family is linearly independent or construct the retraction needed for the fixed-field argument.
+[`exists_blockIndicatorInjection`](InternalBlockIndicators.lean) constructs an injective internal family of finitely supported 0–1 indicators from disjoint nonempty finite blocks. [`exists_blockTags`](InternalBlockTags.lean) uses finite choice to tag the blocks in an internal finite list, and [`block_indicators_independent`](InternalBlockIndependence.lean) proves finite-list linear independence of the indicator image in the internal full function product. The splitting retraction remains open.
 
 [InternalCardinalDependentChoice.lean](InternalCardinalDependentChoice.lean) derives the first-order cardinal consequences from ZF, including internal Cantor–Bernstein, finitely many minimal cardinal classes represented in a family, and the well-foundedness and dependent-choice characterizations.
 

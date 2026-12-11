@@ -74,7 +74,8 @@ theorem coordinate_units_independent (model : Models E ZF)
       field.scalarLaws.mulMap setup.1
   obtain ⟨k, hk, succK⟩ := ((realize_omega E ![w] 0).mp hOmega).1.2 n hn
   have scalarFold := tracker_computes_coordinateFold E model hOmega hn succK field scalarCart scalarValues
-    wordMap codePair tagInj coefMap targetIn unitValues wordTerms targetIndexIn targetTag coefficientEdge
+    wordMap codePair tagInj coefMap targetIn (fun coord unit edge => unitValues coord unit edge target)
+    wordTerms targetIndexIn targetTag coefficientEdge
   have coordinateValue := coordinate_wordFold_simulation E model hOmega targetIn full scalarCart
     field.scalarLaws.addGroup.2.2.1 field.scalarLaws.mulMap actionCart actionMap addSpec actionSpec setup
     scalarProductCart scalarEvalMap scalarValues evaluationValues zeroIn zeroValues zeroFold scalarFold
