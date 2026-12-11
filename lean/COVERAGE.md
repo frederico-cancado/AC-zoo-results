@@ -74,4 +74,4 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 
 ## Additional checked allocation infrastructure
 
-`InternalMonotoneFixedPoint.exists_leastFixedPoint` constructs a least fixed point for a definable, total, monotone self-map of an internal powerset in any model of ZF. The particular rejection operator and allocation theorem in the fixed-field argument are not yet formalized.
+`InternalMonotoneFixedPoint.exists_leastFixedPoint` constructs a least fixed point for a definable, total, monotone self-map of an internal powerset in any model of ZF. `InternalRejectionFixedPoint.exists_leastRejectionFixedPoint` applies this to the manuscript's offers and rejection rule, parameterized by definable earlier-proposal, block-membership and priority relations. Constructing the proposal blocks and proving the final allocation remain open.

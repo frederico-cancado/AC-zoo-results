@@ -30,6 +30,7 @@ import InternalPowerIteration
 import InternalPowerRootBounds
 import InternalPowerSets
 import InternalMonotoneFixedPoint
+import InternalRejectionFixedPoint
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -775,3 +776,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalMonotoneFixedPoint.exists_leastFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalMonotoneFixedPoint.exists_leastFixedPoint
+
+/-- info: 'OAI.PartitionConsistency.InternalRejectionFixedPoint.exists_leastRejectionFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRejectionFixedPoint.exists_leastRejectionFixedPoint

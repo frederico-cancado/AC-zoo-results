@@ -408,3 +408,6 @@ name = "InternalCharacterSlice"
 
 [[lean_lib]]
 name = "InternalMonotoneFixedPoint"
+
+[[lean_lib]]
+name = "InternalRejectionFixedPoint"
