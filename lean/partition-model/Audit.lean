@@ -60,6 +60,8 @@ import InternalPointedCollapse
 import InternalFreeGroupExists
 import InternalLindenbaum
 import InternalHartogsTermination
+import InternalEnumerationSelector
+import InternalPartialEnumeration
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -559,3 +561,31 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOrdinalRecursion.exists_ordinalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOrdinalRecursion.exists_ordinalRecursion
+
+/-- info: 'OAI.PartitionConsistency.InternalEnumerationSelector.wellorderable_of_selector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEnumerationSelector.wellorderable_of_selector
+
+/-- info: 'OAI.PartitionConsistency.InternalEnumerationSelector.derives_ordinalPowersetSelectors_implies_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEnumerationSelector.derives_ordinalPowersetSelectors_implies_AC
+
+/-- info: 'OAI.PartitionConsistency.InternalPartialEnumeration.exists_properHistories' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPartialEnumeration.exists_properHistories
+
+/-- info: 'OAI.PartitionConsistency.InternalPartialEnumeration.exists_eligiblePairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPartialEnumeration.exists_eligiblePairs
+
+/-- info: 'OAI.PartitionConsistency.InternalPartialEnumeration.exists_forgetSurjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPartialEnumeration.exists_forgetSurjection
+
+/-- info: 'OAI.PartitionConsistency.InternalPartialEnumeration.exists_selector_of_section' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPartialEnumeration.exists_selector_of_section
+
+/-- info: 'OAI.PartitionConsistency.InternalPartialEnumeration.wellorderable_of_forgetSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPartialEnumeration.wellorderable_of_forgetSection

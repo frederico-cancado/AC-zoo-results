@@ -270,3 +270,9 @@ name = "InternalHartogsTermination"
 
 [[lean_lib]]
 name = "InternalOrdinalRecursion"
+
+[[lean_lib]]
+name = "InternalEnumerationSelector"
+
+[[lean_lib]]
+name = "InternalPartialEnumeration"

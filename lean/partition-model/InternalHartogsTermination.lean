@@ -18,9 +18,9 @@ open InternalHartogs InternalCardinalMinima
 
 variable {M : Type*} (E : M → M → Prop)
 
-/-- A run has fresh target values until it stops. At every stop its earlier
-values cover the target. -/
-theorem exists_initialSegment_bijection_of_run (model : Models E ZF)
+/-- A run has fresh target values until it stops. At its first stop the
+earlier values cover the target. -/
+theorem exists_initialSegment_bijection_of_first_stop (model : Models E ZF)
     {target bound marker graph : M}
     (boundOrdinal : Realize E ![bound] (ordinal 0))
     (noEmbedding : ¬ Injects E bound target)
@@ -29,6 +29,7 @@ theorem exists_initialSegment_bijection_of_run (model : Models E ZF)
     (fresh : ∀ i j y, E i bound → E j bound → E i j → E y target →
       EdgeSpec E graph i y → ¬ EdgeSpec E graph j y)
     (exhausted : ∀ i, E i bound → EdgeSpec E graph i marker →
+      (∀ j y, E j i → EdgeSpec E graph j y → E y target) →
       ∀ y, E y target → ∃ j, E j i ∧ EdgeSpec E graph j y) :
     ∃ cutoff restricted,
       E cutoff bound ∧ Realize E ![cutoff] (ordinal 0) ∧
@@ -79,8 +80,48 @@ theorem exists_initialSegment_bijection_of_run (model : Models E ZF)
     exact distinct i j y (sub i hi) (sub j hj) hy ((edges i y).mp ei).2 ((edges j y).mp ej).2
   · apply (realize_surjection E ![restricted, cutoff, target] 0 1 2).mpr
     refine ⟨maps, fun y hy => ?_⟩
-    obtain ⟨i, hi, edge⟩ := exhausted cutoff inBound stop y hy
+    have previous (j v : M) (hj : E j cutoff) (edge : EdgeSpec E graph j v) : E v target :=
+      ((realize_mapsTo E ![restricted, cutoff, target] 0 1 2).mp maps).2 j v hj
+        ((edges j v).mpr ⟨hj, edge⟩)
+    obtain ⟨i, hi, edge⟩ := exhausted cutoff inBound stop previous y hy
     exact ⟨i, hi, (edges i y).mpr ⟨hi, edge⟩⟩
+
+/-- In particular, the extraction applies when every stop records exhaustion. -/
+theorem exists_initialSegment_bijection_of_run (model : Models E ZF)
+    {target bound marker graph : M}
+    (boundOrdinal : Realize E ![bound] (ordinal 0))
+    (noEmbedding : ¬ Injects E bound target)
+    (graphOn : Realize E ![graph, bound] (functionOn 0 1))
+    (values : ∀ i y, E i bound → EdgeSpec E graph i y → E y target ∨ y = marker)
+    (fresh : ∀ i j y, E i bound → E j bound → E i j → E y target →
+      EdgeSpec E graph i y → ¬ EdgeSpec E graph j y)
+    (exhausted : ∀ i, E i bound → EdgeSpec E graph i marker →
+      ∀ y, E y target → ∃ j, E j i ∧ EdgeSpec E graph j y) :
+    ∃ cutoff restricted,
+      E cutoff bound ∧ Realize E ![cutoff] (ordinal 0) ∧
+      Realize E ![restricted, cutoff, target] (injection 0 1 2) ∧
+      Realize E ![restricted, cutoff, target] (surjection 0 1 2) :=
+  exists_initialSegment_bijection_of_first_stop E model boundOrdinal noEmbedding graphOn values fresh
+    (fun i hi stop _ => exhausted i hi stop)
+
+/-- The first-stop formulation allows later values to stay at the marker. -/
+theorem wellorderable_of_hartogs_first_stop (model : Models E ZF) {target bound marker graph : M}
+    (hartogs : Realize E ![bound] (ordinal 0) ∧
+      ∀ o, E o bound ↔ Realize E ![o] (ordinal 0) ∧ Injects E o target)
+    (graphOn : Realize E ![graph, bound] (functionOn 0 1))
+    (values : ∀ i y, E i bound → EdgeSpec E graph i y → E y target ∨ y = marker)
+    (fresh : ∀ i j y, E i bound → E j bound → E i j → E y target →
+      EdgeSpec E graph i y → ¬ EdgeSpec E graph j y)
+    (exhausted : ∀ i, E i bound → EdgeSpec E graph i marker →
+      (∀ j y, E j i → EdgeSpec E graph j y → E y target) →
+      ∀ y, E y target → ∃ j, E j i ∧ EdgeSpec E graph j y) :
+    Realize E ![target] (wellorderable 0) := by
+  have noEmbedding : ¬ Injects E bound target := fun h =>
+    mem_irrefl E model bound ((hartogs.2 bound).mpr ⟨hartogs.1, h⟩)
+  obtain ⟨cutoff, f, _, ord, inj, surj⟩ :=
+    exists_initialSegment_bijection_of_first_stop E model hartogs.1 noEmbedding graphOn values fresh exhausted
+  obtain ⟨g, gi, _, _⟩ := exists_inverse_bijection E model inj surj
+  exact (InternalEmbeddingOrdinals.realize_wellorderable E ![target] 0).mpr ⟨cutoff, ord, g, gi⟩
 
 /-- A Hartogs-indexed run with the stated freshness and exhaustion
 properties yields a well-order of the target. -/
