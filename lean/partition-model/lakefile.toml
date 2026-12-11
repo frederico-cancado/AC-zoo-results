@@ -420,3 +420,6 @@ name = "InternalTerminalProposal"
 
 [[lean_lib]]
 name = "InternalFiniteOwnerSets"
+
+[[lean_lib]]
+name = "InternalOwnerGraph"
