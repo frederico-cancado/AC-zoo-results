@@ -53,6 +53,7 @@ import InternalFiniteChainInvariant
 import InternalSwapChain
 import InternalEnumerationReordering
 import InternalFiniteIndexedFold
+import InternalWeightedBlockOutput
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction

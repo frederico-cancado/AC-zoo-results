@@ -483,3 +483,6 @@ name = "InternalEnumerationReordering"
 
 [[lean_lib]]
 name = "InternalFiniteIndexedFold"
+
+[[lean_lib]]
+name = "InternalWeightedBlockOutput"
