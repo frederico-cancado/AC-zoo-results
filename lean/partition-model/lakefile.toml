@@ -522,3 +522,6 @@ name = "InternalCommutativeMedial"
 
 [[lean_lib]]
 name = "InternalAlignedFoldAddition"
+
+[[lean_lib]]
+name = "InternalWeightedBlockAdditivity"
