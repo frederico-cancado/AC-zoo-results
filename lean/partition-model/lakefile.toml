@@ -438,3 +438,9 @@ name = "InternalFiniteOrdinalTypes"
 
 [[lean_lib]]
 name = "InternalOwnerHartogs"
+
+[[lean_lib]]
+name = "InternalOwnerHoldings"
+
+[[lean_lib]]
+name = "InternalOfferedPoints"

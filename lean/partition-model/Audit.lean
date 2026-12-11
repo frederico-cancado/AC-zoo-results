@@ -39,6 +39,8 @@ import InternalFiniteFiberRanks
 import InternalFiberOrdinalRanks
 import InternalFiniteOrdinalTypes
 import InternalOwnerHartogs
+import InternalOwnerHoldings
+import InternalOfferedPoints
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
@@ -868,3 +870,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOwnerHartogs.no_disjoint_blocks_at_finiteSubsetHartogs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOwnerHartogs.no_disjoint_blocks_at_finiteSubsetHartogs
+
+/-- info: 'OAI.PartitionConsistency.InternalOwnerHoldings.exists_finiteHoldings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOwnerHoldings.exists_finiteHoldings
+
+/-- info: 'OAI.PartitionConsistency.InternalOwnerHoldings.exists_unrejected_of_ownerCoverage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOwnerHoldings.exists_unrejected_of_ownerCoverage
+
+/-- info: 'OAI.PartitionConsistency.InternalOfferedPoints.exists_offeredPoints' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOfferedPoints.exists_offeredPoints
+
+/-- info: 'OAI.PartitionConsistency.InternalOfferedPoints.blocks_offered_of_all_rejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOfferedPoints.blocks_offered_of_all_rejected
