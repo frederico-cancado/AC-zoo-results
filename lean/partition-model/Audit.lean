@@ -63,6 +63,7 @@ import InternalHartogsTermination
 import InternalEnumerationSelector
 import InternalPartialEnumeration
 import InternalCodedSections
+import InternalFiberSupports
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -606,3 +607,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCodedSections.derives_codedSections_implies_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCodedSections.derives_codedSections_implies_AC
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteLinearOrder.finite_set_has_unique_least' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteLinearOrder.finite_set_has_unique_least
+
+/-- info: 'OAI.PartitionConsistency.InternalSubsetLexOrder.exists_order_of_subsetEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSubsetLexOrder.exists_order_of_subsetEmbedding
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteSupportSections.section_of_finiteSupports' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportSections.section_of_finiteSupports
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedFiniteSupports.derives_codedFiniteSupports_implies_AC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedFiniteSupports.derives_codedFiniteSupports_implies_AC
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberSupports.exists_fiberSupportGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberSupports.exists_fiberSupportGraph

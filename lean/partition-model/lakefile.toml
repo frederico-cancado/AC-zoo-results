@@ -282,3 +282,18 @@ name = "InternalEnumerationCoding"
 
 [[lean_lib]]
 name = "InternalCodedSections"
+
+[[lean_lib]]
+name = "InternalFiniteLinearOrder"
+
+[[lean_lib]]
+name = "InternalSubsetLexOrder"
+
+[[lean_lib]]
+name = "InternalFiniteSupportSections"
+
+[[lean_lib]]
+name = "InternalCodedFiniteSupports"
+
+[[lean_lib]]
+name = "InternalFiberSupports"
