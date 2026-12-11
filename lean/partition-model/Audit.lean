@@ -74,6 +74,7 @@ import InternalVectorSpaceExistence
 import InternalFixedFieldBasis
 import InternalProductBasis
 import InternalProductExistence
+import InternalProductProjections
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -713,3 +714,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProductBasis.basis_for_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProductBasis.basis_for_product
+
+/-- info: 'OAI.PartitionConsistency.InternalProductProjections.exists_projectionGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductProjections.exists_projectionGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalProductProjections.projections_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductProjections.projections_commute

@@ -357,3 +357,6 @@ name = "InternalProductBasis"
 
 [[lean_lib]]
 name = "InternalProductExistence"
+
+[[lean_lib]]
+name = "InternalProductProjections"
