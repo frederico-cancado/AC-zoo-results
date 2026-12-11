@@ -65,6 +65,8 @@ import InternalPartialEnumeration
 import InternalCodedSections
 import InternalFiberSupports
 import InternalVectorSupports
+import InternalCoordinateVectors
+import InternalPointwiseOperations
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
@@ -632,3 +634,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalVectorSupports.exists_fiberSupports_of_vectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalVectorSupports.exists_fiberSupports_of_vectors
+
+/-- info: 'OAI.PartitionConsistency.InternalFunctionSpaces.exists_functionSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFunctionSpaces.exists_functionSpace
+
+/-- info: 'OAI.PartitionConsistency.InternalFunctionSpaces.exists_finitelySupportedSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFunctionSpaces.exists_finitelySupportedSpace
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateVectors.exists_coordinateVector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateVectors.exists_coordinateVector
+
+/-- info: 'OAI.PartitionConsistency.InternalPointwiseOperations.exists_pointwiseFunction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointwiseOperations.exists_pointwiseFunction

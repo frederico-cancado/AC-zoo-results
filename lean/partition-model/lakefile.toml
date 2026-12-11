@@ -300,3 +300,12 @@ name = "InternalFiberSupports"
 
 [[lean_lib]]
 name = "InternalVectorSupports"
+
+[[lean_lib]]
+name = "InternalFunctionSpaces"
+
+[[lean_lib]]
+name = "InternalCoordinateVectors"
+
+[[lean_lib]]
+name = "InternalPointwiseOperations"
