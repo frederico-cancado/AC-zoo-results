@@ -549,3 +549,6 @@ name = "InternalAlignedReordering"
 
 [[lean_lib]]
 name = "InternalReorderingInduction"
+
+[[lean_lib]]
+name = "InternalWordTransposition"
