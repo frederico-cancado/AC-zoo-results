@@ -1,3 +1,5 @@
+import InternalQuotientGroup
+import InternalQuotientAction
 import InternalDefinableQuotient
 import InternalTranspositionInduction
 import InternalDistantLastSwap
@@ -1025,3 +1027,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalDefinableQuotient.exists_descendedBinaryOperation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalDefinableQuotient.exists_descendedBinaryOperation
+
+/-- info: 'OAI.PartitionConsistency.InternalQuotientAction.exists_descendedAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalQuotientAction.exists_descendedAction
+
+/-- info: 'OAI.PartitionConsistency.InternalQuotientGroup.exists_quotientGroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalQuotientGroup.exists_quotientGroup
+
+/-- info: 'OAI.PartitionConsistency.InternalQuotientGroup.quotientGroup_commutative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalQuotientGroup.quotientGroup_commutative

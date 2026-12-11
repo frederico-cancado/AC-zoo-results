@@ -564,3 +564,9 @@ name = "InternalTranspositionInduction"
 
 [[lean_lib]]
 name = "InternalDefinableQuotient"
+
+[[lean_lib]]
+name = "InternalQuotientAction"
+
+[[lean_lib]]
+name = "InternalQuotientGroup"
