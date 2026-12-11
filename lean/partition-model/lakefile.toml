@@ -510,3 +510,6 @@ name = "InternalCoordinateBlockFold"
 
 [[lean_lib]]
 name = "InternalConditionalBlockSplitting"
+
+[[lean_lib]]
+name = "InternalFiniteFoldScaling"

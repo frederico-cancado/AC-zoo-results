@@ -62,6 +62,7 @@ import InternalAdditiveFunctional
 import InternalOneHotFold
 import InternalCoordinateBlockFold
 import InternalConditionalBlockSplitting
+import InternalFiniteFoldScaling
 import InternalReducedWords
 import InternalSetOperations
 import InternalSignedWordReduction
