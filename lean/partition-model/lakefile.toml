@@ -267,3 +267,6 @@ name = "InternalGeneratorMinimum"
 
 [[lean_lib]]
 name = "InternalHartogsTermination"
+
+[[lean_lib]]
+name = "InternalOrdinalRecursion"

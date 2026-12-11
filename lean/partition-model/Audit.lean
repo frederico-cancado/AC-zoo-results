@@ -60,6 +60,7 @@ import InternalPointedCollapse
 import InternalFreeGroupExists
 import InternalLindenbaum
 import InternalHartogsTermination
+import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
 
@@ -542,3 +543,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_history_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalHartogsTermination.wellorderable_of_history_run
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalRecursion.runs_agree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalRecursion.runs_agree
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalRecursion.assemble_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalRecursion.assemble_run
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalRecursion.extend_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalRecursion.extend_run
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalRecursion.exists_ordinalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalRecursion.exists_ordinalRecursion
