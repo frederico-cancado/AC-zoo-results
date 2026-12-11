@@ -606,3 +606,6 @@ name = "InternalCombinationReordering"
 
 [[lean_lib]]
 name = "InternalZeroInsertionChain"
+
+[[lean_lib]]
+name = "InternalZeroSuffix"
