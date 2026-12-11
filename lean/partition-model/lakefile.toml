@@ -546,3 +546,6 @@ name = "InternalFiniteTranspositions"
 
 [[lean_lib]]
 name = "InternalAlignedReordering"
+
+[[lean_lib]]
+name = "InternalReorderingInduction"

@@ -1,3 +1,4 @@
+import InternalReorderingInduction
 import InternalAlignedReordering
 import InternalFiniteTranspositions
 import InternalConditionalLinearSplitting
@@ -991,3 +992,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalAlignedReordering.aligned_appends_cancel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalAlignedReordering.aligned_appends_cancel
+
+/-- info: 'OAI.PartitionConsistency.InternalReorderingInduction.wordFold_reordering_of_lastSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalReorderingInduction.wordFold_reordering_of_lastSwap

@@ -106,6 +106,7 @@ theorem exists_last_aligned_reordering (model : Models E ZF)
       Realize E ![g', ns, alphabet] (mapsTo 0 1 2) ∧
       Realize E ![q, ns, ns] (injection 0 1 2) ∧
       Realize E ![q, ns, ns] (surjection 0 1 2) ∧ EdgeSpec E q n n ∧
+      (∀ i k value, EdgeSpec E q i k → EdgeSpec E f i value → EdgeSpec E g' k value) ∧
       WordReordering E w alphabet left right' ∧ WordReordering E w alphabet right right' ∧
       ∀ i value, EdgeSpec E g' i value ↔ E i ns ∧
         ∃ k, SwapValue j n i k ∧ EdgeSpec E g k value := by
@@ -137,9 +138,7 @@ theorem exists_last_aligned_reordering (model : Models E ZF)
   have qLast : EdgeSpec E q n n := (qEdges n n).mpr
     ⟨lastIn, j, pLast, (swapEdges j n).mpr ⟨jIn, .inl ⟨rfl, rfl⟩⟩⟩
   obtain ⟨right', rightPair'⟩ := orderedPair_exists E model ns g'
-  have reordering : WordReordering E w alphabet left right' := by
-    refine ⟨ns, ns, f, g', q, hn, hn, leftPair, rightPair', leftMap, g'Map, qInj, qSurj, ?_⟩
-    intro i k value hq hf
+  have qMatching (i k value : M) (hq : EdgeSpec E q i k) (hf : EdgeSpec E f i value) : EdgeSpec E g' k value := by
     obtain ⟨_, x, px, sx⟩ := (qEdges i k).mp hq
     have hG := matching i x value px hf
     have xIn := (swapEdges x k).mp sx |>.1
@@ -147,6 +146,8 @@ theorem exists_last_aligned_reordering (model : Models E ZF)
     have back : EdgeSpec E swap k x := (swapEdges k x).mpr
       ⟨kIn, swapValue_symm ((swapEdges x k).mp sx).2⟩
     exact (g'Edges k value).mpr ⟨kIn, x, back, hG⟩
+  have reordering : WordReordering E w alphabet left right' :=
+    ⟨ns, ns, f, g', q, hn, hn, leftPair, rightPair', leftMap, g'Map, qInj, qSurj, qMatching⟩
   have swapped : WordReordering E w alphabet right right' := by
     refine ⟨ns, ns, g, g', swap, hn, hn, rightPair, rightPair', rightMap, g'Map, swapInj, swapSurj, ?_⟩
     intro i k value hs hg
@@ -154,7 +155,7 @@ theorem exists_last_aligned_reordering (model : Models E ZF)
     have kIn := sm.2 i k iIn hs
     have back := (swapEdges k i).mpr ⟨kIn, swapValue_symm ((swapEdges i k).mp hs).2⟩
     exact (g'Edges k value).mpr ⟨kIn, i, back, hg⟩
-  refine ⟨right', g', q, j, jIn, rightPair', g'Map, qInj, qSurj, qLast, reordering, swapped, ?_⟩
+  refine ⟨right', g', q, j, jIn, rightPair', g'Map, qInj, qSurj, qLast, qMatching, reordering, swapped, ?_⟩
   intro i value
   rw [g'Edges i value]
   constructor
