@@ -570,3 +570,6 @@ name = "InternalQuotientAction"
 
 [[lean_lib]]
 name = "InternalQuotientGroup"
+
+[[lean_lib]]
+name = "InternalQuotientModuleLaws"

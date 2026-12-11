@@ -1,3 +1,4 @@
+import InternalQuotientModuleLaws
 import InternalQuotientGroup
 import InternalQuotientAction
 import InternalDefinableQuotient
@@ -1039,3 +1040,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalQuotientGroup.quotientGroup_commutative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalQuotientGroup.quotientGroup_commutative
+
+/-- info: 'OAI.PartitionConsistency.InternalQuotientModuleLaws.exists_quotientVectorSpace_of_compatibleSurjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalQuotientModuleLaws.exists_quotientVectorSpace_of_compatibleSurjection
