@@ -1203,3 +1203,9 @@ name = "InternalVectorValuedDirectSum"
 
 [[lean_lib]]
 name = "InternalDirectSumSubspace"
+
+[[lean_lib]]
+name = "InternalDiagonalCoefficientGraph"
+
+[[lean_lib]]
+name = "InternalDiagonalSumMap"
