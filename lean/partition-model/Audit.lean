@@ -1,3 +1,4 @@
+import InternalProductOfInjections
 import InternalEncodedSortedHistories
 import InternalFiniteHistoryCoding
 import InternalLinearSortedSupportInjection
@@ -3894,3 +3895,35 @@ info: 'OAI.PartitionConsistency.InternalEncodedSortedHistories.exists_encodedSor
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalEncodedSortedHistories.exists_encodedSortedHistoryInjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalProductOfInjections.exists_productOfInjections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProductOfInjections.exists_productOfInjections
+
+/--
+info: 'OAI.PartitionConsistency.InternalProductOfInjections.finiteSupports_product_coded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProductOfInjections.finiteSupports_product_coded
+
+/--
+info: 'OAI.PartitionConsistency.InternalProductOfInjections.embeds_finiteSupports_product_coded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProductOfInjections.embeds_finiteSupports_product_coded
+
+/--
+info: 'OAI.PartitionConsistency.InternalProductOfInjections.canonicalRows_coded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProductOfInjections.canonicalRows_coded
