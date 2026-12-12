@@ -30,6 +30,10 @@ The resulting object-language derivation is from ZF, without an AC axiom among i
 
 [`InternalConcreteBasisBridge.exists_set_representing_basis`](partition-model/InternalConcreteBasisBridge.lean) shows that, for any encoded field and vector-space tables in the concrete `ZFSet.{0}` model, a set in that universe contains exactly the vectors of some external Lean basis of the interpreted module. [`internal_omega_mem_standard`](partition-model/InternalConcreteBasisBridge.lean) proves that each member of any internally specified omega in this concrete model is a standard natural numeral; [`mem_omega_iff_standard`](partition-model/InternalConcreteBasisBridge.lean) proves the corresponding fact for `ZFSet.omega`. These results use the Lean metatheory, and the basis-set construction uses classical choice. They do not yet prove that the represented set satisfies `BasisSpec`, or establish the universal basis hypothesis inside the model or in ZF.
 
+## Finite function graph correspondence
+
+For standard `n` in the concrete `ZFSet.{0}` model, [`numeralEquiv`](partition-model/InternalConcreteBasisBridge.lean) identifies the elements of the encoded numeral with `Fin n`. [`decode_encode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) and [`encode_decode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) prove that finite functions into a model set and their internal operation graphs round-trip. [`encodeFiniteGraph_injection_iff`](partition-model/InternalConcreteBasisBridge.lean) matches internal injectivity with ordinary injectivity. These named declarations are in the guarded audit. They establish finite-function coding, not yet the equivalence of finite word folds, spans, independence, or the full internal basis predicate.
+
 ## Proof correspondence and remaining checks
 
 The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:

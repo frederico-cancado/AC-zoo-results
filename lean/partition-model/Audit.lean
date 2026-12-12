@@ -4204,3 +4204,59 @@ info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.internal_omega_mem_s
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.internal_omega_mem_standard
+
+/-- info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_mem_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_mem_iff
+
+/-- info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_injective
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.numeralEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.numeralEquiv
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.decodeFiniteGraph_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.decodeFiniteGraph_injective
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.encodeFiniteGraph_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.encodeFiniteGraph_injection
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.decode_encode_finiteGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.decode_encode_finiteGraph
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.encode_decode_finiteGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.encode_decode_finiteGraph
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.encodeFiniteGraph_injection_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.encodeFiniteGraph_injection_iff

@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The pinned guarded `lake build Audit` passed with 9,463 jobs after adding finite-function correspondence in [`InternalConcreteBasisBridge`](lean/partition-model/InternalConcreteBasisBridge.lean): `numeralEquiv`, `decode_encode_finiteGraph`, `encode_decode_finiteGraph`, and `encodeFiniteGraph_injection_iff`. For the concrete model these relate internal finite graph maps to ordinary `Fin n` functions, including injectivity. Finite word-fold evaluation, spanning, independence, the full basis predicate, the converse in ZF, and full archive coverage remain open.
+
 - The pinned guarded `lake build Audit` passed with 9,463 jobs after adding [`InternalConcreteBasisBridge.exists_set_representing_basis`](lean/partition-model/InternalConcreteBasisBridge.lean), which represents an external Lean basis by a set in the concrete `ZFSet.{0}` model. `internal_omega_mem_standard` shows that every member of its internally specified omega is a standard numeral. The internal finite-word `BasisSpec` correspondence, universal basis premise, converse in ZF, and full archive coverage remain open.
 
 - The pinned guarded `lake build Audit` passed with 9,462 jobs after adding [`InternalVectorBridge.moduleStructure`](lean/partition-model/InternalVectorBridge.lean). It interprets any internal vector-space table as a Lean module over the external field, and `group_add_spec`, `group_zero_val`, and `module_smul_spec` match its operations to the encoded graphs. This is a classical metatheoretic construction; it does not prove basis correspondence or the converse in ZF, especially for models with nonstandard internal finite lengths.

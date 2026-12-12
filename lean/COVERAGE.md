@@ -10,6 +10,8 @@
 
 [`InternalConcreteBasisBridge.exists_set_representing_basis`](partition-model/InternalConcreteBasisBridge.lean) represents the vectors of an external Lean basis by a set in the concrete `ZFSet.{0}` model, for any encoded field and vector-space tables. [`internal_omega_mem_standard`](partition-model/InternalConcreteBasisBridge.lean) shows that members of the concrete model's internally specified omega are standard numerals. These metatheoretic results do not yet show that the set satisfies the internal `BasisSpec` predicate or prove `AC ⇒ B(F)` in ZF.
 
+[`InternalConcreteBasisBridge.numeralEquiv`](partition-model/InternalConcreteBasisBridge.lean) identifies a concrete numeral's elements with `Fin n`. [`decode_encode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) and [`encode_decode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) prove both finite-function graph round trips, and [`encodeFiniteGraph_injection_iff`](partition-model/InternalConcreteBasisBridge.lean) matches internal and ordinary injectivity. The fold, span, independence, and full basis correspondence remain open.
+
 Source baseline for this register is AC-zoo-results commit [`74eb32d`](https://github.com/frederico-cancado/AC-zoo-results/tree/74eb32d5a90f63ab8896a0d6ad2cd91f6c50abaa). The [Weak Choice Atlas](https://github.com/frederico-cancado/weak-choice-atlas) is the companion catalogue. Its research entries cite these manuscripts and its standard entries cite the literature. A catalogue entry or data check does not establish a Lean proof.
 
 ## Source-block results and historical checkpoints
