@@ -1,3 +1,4 @@
+import InternalJointMapInjection
 import InternalLeadingCoordinateMap
 import InternalCanonicalRowSupportMap
 import InternalIndexedSpanReplacement
@@ -3826,3 +3827,19 @@ info: 'OAI.PartitionConsistency.InternalLeadingCoordinateMap.canonical_rows_sepa
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalLeadingCoordinateMap.canonical_rows_separated_by_support_and_leading
+
+/--
+info: 'OAI.PartitionConsistency.InternalJointMapInjection.exists_jointMapInjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalJointMapInjection.exists_jointMapInjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalJointMapInjection.canonical_rows_inject_into_supports_times_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalJointMapInjection.canonical_rows_inject_into_supports_times_domain

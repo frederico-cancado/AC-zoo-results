@@ -1359,3 +1359,6 @@ name = "InternalCanonicalRowSupportMap"
 
 [[lean_lib]]
 name = "InternalLeadingCoordinateMap"
+
+[[lean_lib]]
+name = "InternalJointMapInjection"
