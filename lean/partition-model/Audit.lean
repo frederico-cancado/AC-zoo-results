@@ -1,3 +1,4 @@
+import InternalCompressedFamilyEigen
 import InternalBitCharacterIndependence
 import InternalFiniteSeparatorIteration
 import InternalIdentityLinear
@@ -1767,3 +1768,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBitCharacterIndependence.independent_of_distinct_bitCharacters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBitCharacterIndependence.independent_of_distinct_bitCharacters
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedOperatorFamily.exists_compressedOperatorFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedOperatorFamily.exists_compressedOperatorFamily
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedFamilyEigen.compressedWitness_family_eigen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedFamilyEigen.compressedWitness_family_eigen

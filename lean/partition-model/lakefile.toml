@@ -846,3 +846,9 @@ name = "InternalFiniteSeparatorIteration"
 
 [[lean_lib]]
 name = "InternalBitCharacterIndependence"
+
+[[lean_lib]]
+name = "InternalCompressedOperatorFamily"
+
+[[lean_lib]]
+name = "InternalCompressedFamilyEigen"
