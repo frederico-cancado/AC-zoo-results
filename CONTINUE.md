@@ -189,3 +189,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalConstructedBlockSplitting.exists_constructedBlockSplitting` constructs the two internal finite-support vector spaces and their linear splitting from an internal field, the fixed-field basis hypothesis, and a supplied graph of disjoint nonempty finite blocks. No function-space operation tables or normalized functional are assumed. This does not establish the full fixed-field choice implication or complete the archive audit.
 
 `InternalAllocatedBlockSplitting.allocation_has_constructed_splitting` composes the internal allocation theorem with the constructed block splitting under the fixed-field basis hypothesis. It still assumes the supplied ordinal proposal graphs and per-point priority orders; constructing those from a basis and deriving choice remain open.
+
+`InternalBasisSupportMap.exists_basisSupportMap` constructs a single internal graph assigning each vector its finite set of nonzero basis coordinates, and proves the support of a nonzero vector is nonempty. This prepares, but does not construct, the finite proposal blocks used in the allocation argument.

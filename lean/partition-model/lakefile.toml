@@ -702,3 +702,6 @@ name = "InternalConstructedBlockSplitting"
 
 [[lean_lib]]
 name = "InternalAllocatedBlockSplitting"
+
+[[lean_lib]]
+name = "InternalBasisSupportMap"
