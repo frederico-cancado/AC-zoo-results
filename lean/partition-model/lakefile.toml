@@ -693,3 +693,9 @@ name = "InternalBlockNormalizedFunctional"
 
 [[lean_lib]]
 name = "InternalBasisBlockSplitting"
+
+[[lean_lib]]
+name = "InternalFunctionVectorSpaceSpecs"
+
+[[lean_lib]]
+name = "InternalConstructedBlockSplitting"

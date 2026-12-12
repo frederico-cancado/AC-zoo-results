@@ -1,3 +1,5 @@
+import InternalConstructedBlockSplitting
+import InternalFunctionVectorSpaceSpecs
 import InternalBasisBlockSplitting
 import InternalBlockNormalizedFunctional
 import InternalIndependentFunctionalExtension
@@ -1422,3 +1424,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisBlockSplitting.exists_linearSplitting_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisBlockSplitting.exists_linearSplitting_of_bases
+
+/-- info: 'OAI.PartitionConsistency.InternalFunctionVectorSpaceSpecs.exists_finiteSupportVectorSpaceWithSpecs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFunctionVectorSpaceSpecs.exists_finiteSupportVectorSpaceWithSpecs
+
+/-- info: 'OAI.PartitionConsistency.InternalFunctionVectorSpaceSpecs.exists_productVectorSpaceWithZeroSpec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFunctionVectorSpaceSpecs.exists_productVectorSpaceWithZeroSpec
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedBlockSplitting.exists_constructedBlockSplitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedBlockSplitting.exists_constructedBlockSplitting
