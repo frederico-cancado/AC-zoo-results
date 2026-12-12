@@ -265,3 +265,7 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalFiniteSingletonMap.exists_finiteSingletonMap` constructs the internal point-to-singleton map into the finite subsets of a set. It supplies the singleton starting sets used by point-based word reachability.
 
 `InternalPointFiniteReachability.exists_pointFiniteReachability` constructs the graph assigning each point and finite word family the output of the uniform reachability graph at that point's singleton; every output is finite and lies in the state set. The characteristic and eligibility properties required by the allocation argument remain open.
+
+`InternalPointReachabilitySystem.exists_pointReachabilitySystem` packages all internal graphs, the exact transition and word-fold relations, and finite point-based reachable sets into one system constructed from an internal finitely branching transition graph. The finite-dimensional character bound and the eligibility and proposal construction remain open.
+
+`InternalBasisReachability.exists_basisReachability` assembles the canonical basis support graph, the finite transition family of an internal operator family, and the point-based finite-word reachability system. It assumes an internal basis and operator family; it does not yet prove the character bounds or allocation prerequisites.

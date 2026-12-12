@@ -729,3 +729,9 @@ name = "InternalFiniteSingletonMap"
 
 [[lean_lib]]
 name = "InternalPointFiniteReachability"
+
+[[lean_lib]]
+name = "InternalPointReachabilitySystem"
+
+[[lean_lib]]
+name = "InternalBasisReachability"

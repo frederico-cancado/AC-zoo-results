@@ -1,3 +1,5 @@
+import InternalBasisReachability
+import InternalPointReachabilitySystem
 import InternalPointFiniteReachability
 import InternalFiniteSingletonMap
 import InternalUniformFiniteReachability
@@ -1498,3 +1500,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPointFiniteReachability.exists_pointFiniteReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPointFiniteReachability.exists_pointFiniteReachability
+
+/-- info: 'OAI.PartitionConsistency.InternalPointReachabilitySystem.exists_pointReachabilitySystem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointReachabilitySystem.exists_pointReachabilitySystem
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisReachability.exists_basisReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisReachability.exists_basisReachability
