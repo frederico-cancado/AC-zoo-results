@@ -1269,3 +1269,6 @@ name = "InternalLinearKernelCosets"
 
 [[lean_lib]]
 name = "InternalKernelComplementFibers"
+
+[[lean_lib]]
+name = "InternalKernelRetractionFiberSupports"

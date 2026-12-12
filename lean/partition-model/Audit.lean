@@ -39,6 +39,7 @@ import InternalFiberSumMap
 import InternalFiberSumLinearity
 import InternalFiberSumCoordinates
 import InternalKernelComplementFibers
+import InternalKernelRetractionFiberSupports
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3286,3 +3287,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalKernelComplementFibers.exists_complement_constant_on_fibers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalKernelComplementFibers.exists_complement_constant_on_fibers
+
+/-- info: 'OAI.PartitionConsistency.InternalKernelRetractionFiberSupports.kernelRetraction_gives_fiberSupports' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalKernelRetractionFiberSupports.kernelRetraction_gives_fiberSupports
+
+/-- info: 'OAI.PartitionConsistency.InternalKernelRetractionFiberSupports.kernelRetraction_gives_codedSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalKernelRetractionFiberSupports.kernelRetraction_gives_codedSection
