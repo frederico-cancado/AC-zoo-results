@@ -1,3 +1,4 @@
+import InternalIndependentSpanReduction
 import InternalInjectiveLinearImage
 import InternalCoordinateSpanShrink
 import InternalCoordinatePivotElimination
@@ -1869,3 +1870,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalInjectiveLinearImage.independent_image_after_pivotElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalInjectiveLinearImage.independent_image_after_pivotElimination
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentPivotDisjoint.independent_generator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentPivotDisjoint.independent_generator_ne_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinatePivotElimination.exists_spanCoordinateElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinatePivotElimination.exists_spanCoordinateElimination
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateSpanShrink.exists_spanCoordinateShrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateSpanShrink.exists_spanCoordinateShrink
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentSpanReduction.independent_span_reduce_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentSpanReduction.independent_span_reduce_one

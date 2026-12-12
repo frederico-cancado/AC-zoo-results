@@ -888,3 +888,6 @@ name = "InternalPivotEliminationInjective"
 
 [[lean_lib]]
 name = "InternalInjectiveLinearImage"
+
+[[lean_lib]]
+name = "InternalIndependentSpanReduction"

@@ -11,7 +11,7 @@ namespace OAI.PartitionConsistency.InternalIndependentPivotDisjoint
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordFold InternalFunctionVectorSpace InternalLinearBasis InternalIndependentSubsets InternalLinearSpan
 open InternalBasisCoordinates InternalIndependentSpanCoordinates InternalIndependentCoefficientLaws
-open InternalGeneratorCombination InternalBasisSpanSupport InternalBasisNonzero
+open InternalGeneratorCombination InternalBasisSpanSupport InternalBasisNonzero InternalBasisCoefficientGraph
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -53,6 +53,29 @@ theorem independent_pivot_multiple_in_other_span (model : Models E ZF)
   have scalarZeroEq := aEq.symm.trans aZero
   exact ⟨scalarZeroEq, zeroScalar_action E model field space (independent.1 pivot pivotIn) (scalarZeroEq ▸ scale)⟩
 
+/-- Every member of an internal independent family is nonzero. -/
+theorem independent_generator_ne_zero (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      generating alphabet evalProduct eval pivot : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (independent : Independent E w scalars vectors generating scalarZero zero alphabet eval)
+    (pivotIn : E pivot generating) : pivot ≠ zero := by
+  intro equal
+  obtain ⟨graph, ⟨code, graphSpec, fold⟩, _, values, _⟩ :=
+    generator_has_oneHotCoefficients E model omegaSpec field space setup independent.1 pivotIn
+  have graphEdge := (values pivot one).mpr ⟨pivotIn, .inl ⟨rfl, rfl⟩⟩
+  obtain ⟨coefficients, n, tags, word, hn, coeffMap, tagsInj, wordMap, pair, terms, assignment⟩ := graphSpec
+  have combination : Combination E w scalars generating alphabet code coefficients :=
+    ⟨n, tags, word, hn, coeffMap, tagsInj, wordMap, pair, terms⟩
+  rcases ((assignment.2 pivot one).mp graphEdge).2 with ⟨i, _, coefficient⟩ | ⟨_, impossible⟩
+  · have zeroFold : WordFold E w alphabet eval vectors zero code zero := equal ▸ fold
+    exact field.distinct (independent.2 code coefficients combination zeroFold i one coefficient).symm
+  · exact field.distinct impossible.symm
+
 #print axioms independent_pivot_multiple_in_other_span
+#print axioms independent_generator_ne_zero
 
 end OAI.PartitionConsistency.InternalIndependentPivotDisjoint
