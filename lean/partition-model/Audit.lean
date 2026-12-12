@@ -1,3 +1,4 @@
+import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
 import InternalSourceBlockWordFamilies
@@ -2276,3 +2277,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSourceBlockEligibility.exists_eligible_sourceCharacterBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSourceBlockEligibility.exists_eligible_sourceCharacterBlock
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformSourceBlocks.exists_uniformSourceBlocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformSourceBlocks.exists_uniformSourceBlocks
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformSourceBlocks.sourceBlock_eq_of_adjacency' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformSourceBlocks.sourceBlock_eq_of_adjacency
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformSourceBlocks.uniformBlock_eligible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformSourceBlocks.uniformBlock_eligible

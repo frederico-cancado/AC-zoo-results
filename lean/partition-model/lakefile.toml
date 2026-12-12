@@ -1029,3 +1029,6 @@ name = "InternalSourceCharacterBlock"
 
 [[lean_lib]]
 name = "InternalSourceBlockEligibility"
+
+[[lean_lib]]
+name = "InternalUniformSourceBlocks"

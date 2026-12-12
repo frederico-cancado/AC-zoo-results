@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_uniformSourceBlocks` and `uniformBlock_eligible` passed with 9,338 jobs on the documented pins. The uniform graph is indexed by a supplied set of supports; disjoint proposal families and the final choice implication remain open.
+
 - The partition-model `lake build Audit` including `exists_eligible_sourceCharacterBlock` passed with 9,337 jobs on the documented pins. This proves eligibility for the constructed finite source block under the theorem’s displayed assumptions; uniform disjoint proposal families and the final choice implication remain open.
 
 - The partition-model `lake build Audit` including the no-incoming compression with a supplied spanned remainder passed with 9,332 jobs on the documented pins.

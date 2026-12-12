@@ -8,11 +8,11 @@ open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains Intern
 
 variable {M : Type*} (E : M → M → Prop)
 
-private def supportEdgeMember : Formula 3 :=
+def supportEdgeMember : Formula 3 :=
   .ex (.ex (.ex (.ex (.ex ((orderedPair 2 3 4).conj ((Formula.mem 5 0).conj
     ((orderedPair 6 5 3).conj ((edge 1 6 7).conj (Formula.mem 4 7)))))))))
 
-private theorem realize_supportEdgeMember (labels transitions pair : M) :
+theorem realize_supportEdgeMember (labels transitions pair : M) :
     Realize E (Fin.snoc ![labels, transitions] pair) supportEdgeMember ↔
       ∃ x y label input out, OrderedPairSpec E pair x y ∧ E label labels ∧
         OrderedPairSpec E input label x ∧ EdgeSpec E transitions input out ∧ E y out := by
