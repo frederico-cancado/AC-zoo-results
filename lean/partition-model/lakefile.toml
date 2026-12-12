@@ -627,3 +627,9 @@ name = "InternalBasisPaddingInvariant"
 
 [[lean_lib]]
 name = "InternalAlignedCombinationAddition"
+
+[[lean_lib]]
+name = "InternalIndexedCombination"
+
+[[lean_lib]]
+name = "InternalCoefficientDifference"

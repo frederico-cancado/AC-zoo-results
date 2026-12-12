@@ -1,3 +1,4 @@
+import InternalCoefficientDifference
 import InternalAlignedCombinationAddition
 import InternalBasisPaddingInvariant
 import InternalWordPadding
@@ -1181,3 +1182,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalAlignedCombinationAddition.combinationFold_add_aligned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalAlignedCombinationAddition.combinationFold_add_aligned
+
+/-- info: 'OAI.PartitionConsistency.InternalIndexedCombination.exists_indexedCombination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndexedCombination.exists_indexedCombination
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientDifference.exists_coefficientDifference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientDifference.exists_coefficientDifference
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientDifference.alignedCombination_coefficients_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientDifference.alignedCombination_coefficients_unique
