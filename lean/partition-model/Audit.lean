@@ -1,3 +1,4 @@
+import InternalProposalTailUnique
 import InternalCanonicalBasisProjection
 import InternalFixedOrderMinimal
 import InternalFirstDependentFormula
@@ -266,6 +267,30 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalTailUnique.normalizedProposalTail_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalTailUnique.normalizedProposalTail_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalTailUnique.proposalWitness_block_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalTailUnique.proposalWitness_block_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalTailUnique.existsUnique_fixedOrder_eligibleProposal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalTailUnique.existsUnique_fixedOrder_eligibleProposal
 
 /--
 info: 'OAI.PartitionConsistency.InternalFixedOrderMinimal.pastProjection_and_choice_unique' depends on axioms: [propext,

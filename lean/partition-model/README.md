@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+[`InternalProposalTailUnique.existsUnique_fixedOrder_eligibleProposal`](InternalProposalTailUnique.lean) proves a unique finite nonempty eligible proposal for a valid history under its displayed hypotheses, including ordinal nonembedding. Its `ProposalWitness` is a Lean-level predicate; encoding it as a first-order stage, handling arbitrary histories and completing the recursion remain open.
+
 [`InternalFixedOrderMinimal.pastProjection_and_choice_unique`](InternalFixedOrderMinimal.lean) proves that the earlier-block union, its coordinate projection, the projected family and the fixed-order dependent-set choice agree across witnesses. The corresponding formulas are recorded in `exists_fixedOrder_normalized_freshEligibleBlock`. This does not yet establish uniqueness of all normalized-vector and block data, the complete stage formula, the ordinal nonembedding, or the recursion.
 
 [`InternalCanonicalBasisProjection.existsUnique_coordinateProjection`](InternalCanonicalBasisProjection.lean) gives a first-order unique coordinate mask for a fixed coefficient map. [`exists_unique_pastProjectionData`](InternalCanonicalBasisProjection.lean) proves that the earlier-block union, its projection and the resulting indexed family have jointly unique first-order descriptions under the stated hypotheses. The connection to the fixed-order normalized-block theorem and the full proposal recursion remains open.
