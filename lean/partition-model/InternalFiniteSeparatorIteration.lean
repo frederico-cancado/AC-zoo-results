@@ -2,6 +2,7 @@ import InternalLinearSeparator
 import InternalIdentityLinear
 import InternalLinearMapFormulas
 import InternalFiniteRanges
+import InternalLinearIsolator
 
 /-! Iterating stable separators over an internal finite list. -/
 
@@ -10,6 +11,7 @@ namespace OAI.PartitionConsistency.InternalFiniteSeparatorIteration
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordInduction InternalWordFold InternalFunctionVectorSpace InternalFields InternalProjectionLinearity
 open InternalLinearSeparator InternalIdentityLinear InternalLinearMapFormulas InternalFiniteRanges
+open InternalLinearIsolator InternalIndependentSubsets
 open InternalOmegaInduction InternalOmegaBounds InternalOrdinalOrder InternalOrdinalBounds
 
 variable {M : Type*} (E : M → M → Prop)
@@ -115,6 +117,35 @@ theorem finite_stable_separators_isolator (model : Models E ZF)
         exact sameValue.symm ▸ combinedCurrent)
   exact (atPrefix n).mp (all n hn) (.inr rfl)
 
+/-- Stable separators for each pair in every internal finite list imply that
+the family is internally linearly independent. -/
+theorem independent_of_stable_pairwise_separators (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      generating alphabet evalProduct eval : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : InternalLinearBasis.CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (sub : ∀ v, E v generating → E v vectors)
+    (nonzero : ∀ v, E v generating → v ≠ zero)
+    (separators : ∀ n tags targetIndex target, E n w →
+      Realize E ![tags, n, generating] (injection 0 1 2) → E targetIndex n → EdgeSpec E tags targetIndex target →
+      ∀ i v, E i n → EdgeSpec E tags i v → v ≠ target →
+        ∃ operator, LinearMapSpec E scalars vectors add action operator ∧ EdgeSpec E operator target target ∧
+          EdgeSpec E operator v zero ∧ ∀ j u, E j n → EdgeSpec E tags j u →
+            EdgeSpec E operator u u ∨ EdgeSpec E operator u zero) :
+    Independent E w scalars vectors generating scalarZero zero alphabet eval := by
+  apply independent_of_finite_isolators E model omegaSpec field space setup sub nonzero
+  intro n tags targetIndex target hn tagsInj targetIndexIn targetTag
+  have tagsMap := ((realize_injection E ![tags, n, generating] 0 1 2).mp tagsInj).1
+  have tagsInfo := (realize_mapsTo E ![tags, n, generating] 0 1 2).mp tagsMap
+  have targetIn := sub target (tagsInfo.2 targetIndex target targetIndexIn targetTag)
+  obtain ⟨operator, linear, fixed, kills⟩ :=
+    finite_stable_separators_isolator E model omegaSpec hn field space tagsMap sub targetIn
+      (separators n tags targetIndex target hn tagsInj targetIndexIn targetTag)
+  exact ⟨operator, linear, fixed, kills⟩
+
 #print axioms finite_stable_separators_isolator
+#print axioms independent_of_stable_pairwise_separators
 
 end OAI.PartitionConsistency.InternalFiniteSeparatorIteration

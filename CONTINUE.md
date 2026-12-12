@@ -279,3 +279,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalIdentityLinear.exists_identityLinearMap` constructs the internal identity endomorphism with its exact graph and linearity. It supplies the base case for the planned finite iteration of separators, which remains open.
 
 `InternalFiniteSeparatorIteration.finite_stable_separators_isolator` uses first-order induction in the arbitrary ZF model to combine stable pairwise separators into a single operator fixing the target and killing all distinct entries in an internally finite list, including nonstandard finite lengths. Its explicit separator and stability hypotheses must still be proved for compressed joint-character witnesses before invoking the internal independence theorem.
+
+`InternalFiniteSeparatorIteration.independent_of_stable_pairwise_separators` combines finite iteration and coefficient isolation to derive internal linear independence, under its explicit stable pairwise-separation assumption. Verifying that assumption for compressed joint-character witnesses and proving the finite-dimensional bound remain open.
