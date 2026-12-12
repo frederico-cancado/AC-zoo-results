@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `existsUnique_coordinateProjection` and `exists_unique_pastProjectionData` passed with 9,354 jobs on the documented pins. The past-block union, coordinate projection and projected family now have jointly unique first-order descriptions under the stated hypotheses. Their connection to the fixed-order normalized-block theorem, the full stage and recursion, and ordinal nonembedding remain open.
+
 - The partition-model `lake build Audit` including `exists_fixedOrder_minimalPastDependence`, `exists_fixedOrder_normalized_freshEigenvector`, and `exists_fixedOrder_normalized_freshEligibleBlock` passed with 9,353 jobs on the documented pins. A supplied fixed size-first order determines the dependent restriction used to construct the normalized fresh vector and eligible block under the displayed hypotheses. A unique complete stage, ordinal nonembedding, and recursion remain open.
 
 - The partition-model `lake build Audit` including `existsUnique_firstOrDefault` and `existsUnique_firstDependent_of_indexedDependence` passed with 9,352 jobs on the documented pins. A fixed well-order and the projected indexed family now determine a first-order unique dependent restriction, with a total fallback when there is no candidate. The complete stage formula, ordinal nonembedding, and recursion remain open.

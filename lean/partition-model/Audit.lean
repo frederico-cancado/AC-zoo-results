@@ -1,3 +1,4 @@
+import InternalCanonicalBasisProjection
 import InternalFixedOrderMinimal
 import InternalFirstDependentFormula
 import InternalNormalizedProposalStep
@@ -265,6 +266,30 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalBasisProjection.coordinateProjection_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalBasisProjection.coordinateProjection_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalBasisProjection.existsUnique_coordinateProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalBasisProjection.existsUnique_coordinateProjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalBasisProjection.exists_unique_pastProjectionData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalBasisProjection.exists_unique_pastProjectionData
 
 /--
 info: 'OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_minimalPastDependence' depends on axioms: [propext,
