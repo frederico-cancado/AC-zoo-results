@@ -813,3 +813,9 @@ name = "InternalCompressedLinearOperator"
 
 [[lean_lib]]
 name = "InternalCompressedWitnessEigen"
+
+[[lean_lib]]
+name = "InternalLinearMapZero"
+
+[[lean_lib]]
+name = "InternalLinearMapFold"
