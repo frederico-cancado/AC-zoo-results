@@ -879,3 +879,12 @@ name = "InternalBasisSpanSupport"
 
 [[lean_lib]]
 name = "InternalCoordinateSpanShrink"
+
+[[lean_lib]]
+name = "InternalIndependentPivotDisjoint"
+
+[[lean_lib]]
+name = "InternalPivotEliminationInjective"
+
+[[lean_lib]]
+name = "InternalInjectiveLinearImage"

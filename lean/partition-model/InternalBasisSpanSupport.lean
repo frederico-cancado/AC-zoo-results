@@ -35,14 +35,14 @@ theorem basisSupported_spanned (model : Models E ZF)
 
 /-- A vector in the span of a basis subset has no nonzero coefficient
 outside that subset. -/
-theorem spanned_basis_supported (model : Models E ZF)
+theorem spanned_independent_supported (model : Models E ZF)
     {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
       basis alphabet evalProduct eval d vector graph : M}
     (omegaSpec : Realize E ![w] (omega 0))
     (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
     (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
     (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
-    (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
+    (independent : Independent E w scalars vectors basis scalarZero zero alphabet eval)
     (selectedSub : ∀ v, E v d → E v basis)
     (graphSpec : VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph)
     (spanned : Spanned E w scalars vectors d zero alphabet eval vector) :
@@ -60,14 +60,31 @@ theorem spanned_basis_supported (model : Models E ZF)
   have assignedSpec : CombinationGraph E w scalars basis scalarZero alphabet code assigned :=
     ⟨coefficients, n, tags, word, hn, coeffMap, tagsBasis, wordMap, pair, terms, assignment⟩
   obtain ⟨otherCode, otherSpec, otherFold⟩ := graphSpec
-  have same := basisCombinationGraph_unique E model omegaSpec field space setup basisSpec otherSpec assignedSpec otherFold fold
+  have same := basisCombinationGraph_unique_of_independent E model omegaSpec field space setup independent.1 independent.2 otherSpec assignedSpec otherFold fold
   subst assigned
   intro b a _ edge nonzero
   rcases ((assignment.2 b a).mp edge).2 with ⟨i, tag, _⟩ | ⟨_, zeroEq⟩
   · exact tagsMap.2 i b (edge_mem_domain E tagsMap.1 tag) tag
   · exact (nonzero zeroEq).elim
 
+/-- A vector in the span of a basis subset has no nonzero coefficient
+outside that subset. -/
+theorem spanned_basis_supported (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      basis alphabet evalProduct eval d vector graph : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
+    (selectedSub : ∀ v, E v d → E v basis)
+    (graphSpec : VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph)
+    (spanned : Spanned E w scalars vectors d zero alphabet eval vector) :
+    ∀ b a, E b basis → EdgeSpec E graph b a → a ≠ scalarZero → E b d :=
+  spanned_independent_supported E model omegaSpec field space setup ⟨basisSpec.1, basisSpec.2.2⟩ selectedSub graphSpec spanned
+
 #print axioms basisSupported_spanned
 #print axioms spanned_basis_supported
+#print axioms spanned_independent_supported
 
 end OAI.PartitionConsistency.InternalBasisSpanSupport

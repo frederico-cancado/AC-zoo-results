@@ -1,3 +1,4 @@
+import InternalInjectiveLinearImage
 import InternalCoordinateSpanShrink
 import InternalCoordinatePivotElimination
 import InternalRankOneLinearMap
@@ -1848,3 +1849,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoordinateSpanShrink.exists_compressedCoordinateSpanShrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoordinateSpanShrink.exists_compressedCoordinateSpanShrink
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisSpanSupport.spanned_independent_supported' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisSpanSupport.spanned_independent_supported
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentPivotDisjoint.independent_pivot_multiple_in_other_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentPivotDisjoint.independent_pivot_multiple_in_other_span
+
+/-- info: 'OAI.PartitionConsistency.InternalPivotEliminationInjective.pivotKernel_injective_on_otherSpan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPivotEliminationInjective.pivotKernel_injective_on_otherSpan
+
+/-- info: 'OAI.PartitionConsistency.InternalInjectiveLinearImage.independent_image_of_injective_on_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalInjectiveLinearImage.independent_image_of_injective_on_span
+
+/-- info: 'OAI.PartitionConsistency.InternalInjectiveLinearImage.independent_image_after_pivotElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalInjectiveLinearImage.independent_image_after_pivotElimination
