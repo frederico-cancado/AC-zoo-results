@@ -1062,3 +1062,6 @@ name = "InternalFiniteSubsetSizeOrder"
 
 [[lean_lib]]
 name = "InternalLeastDependentSubset"
+
+[[lean_lib]]
+name = "InternalMinimalDependentDeletion"

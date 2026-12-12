@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_minimal_pastBlockDependence` passed with 9,349 jobs on the documented pins. It obtains a dependent finite set with a uniquely defined first index and an independent one-point deletion, under the stated ordinal nonembedding; normalized coefficients and the full recursion remain open.
+
 - The partition-model `lake build Audit` including `exists_least_dependent_pastBlockSubset` passed with 9,348 jobs on the documented pins. It proves finite witness extraction and least-size selection relative to a fixed well-order under the stated ordinal nonembedding; the normalized coefficient relation and recursion remain open.
 
 - The partition-model `lake build Audit` including `exists_fresh_uniform_eligible_block` and `exists_nonempty_freshVectorCandidates` passed with 9,346 jobs on the documented pins. The results assume the displayed nonembedding and other hypotheses; the candidate set has not been given a unique definable selection for ordinal recursion.

@@ -30,6 +30,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_allocatedBlocks`](InternalBlockAllocation.lean) integrates the fixed point, offered points, ownership and Hartogs argument to construct an internal family of pairwise disjoint nonempty finite blocks contained in the supplied carrier, given `CharacterProposals` graphs and per-point priority well-orders satisfying its explicit hypotheses. The fixed-field product basis has not yet been shown to provide those hypotheses.
 
+[`exists_minimal_pastBlockDependence`](InternalMinimalDependentDeletion.lean) obtains a finite dependent index set, its uniquely defined first index, and an injective independent image after deleting that index, under the displayed nonembedding and other hypotheses. The normalized coefficient relation and recursion remain open.
+
 [`exists_least_dependent_pastBlockSubset`](InternalLeastDependentSubset.lean) constructs a size-first well-order and selects a least-size dependent finite index set for the past-block projection, under the displayed nonembedding and other assumptions. Its finite-witness proof covers both a collision and an injective map with dependent image. The normalized dependence relation, its definable selection, and the nonembedding remain open.
 
 [`exists_fresh_uniform_eligible_block`](InternalFreshEligibleBlocks.lean) obtains a fresh eligible block as a value of the uniform source-block map, subject to its displayed graph, eigenfamily, and nonembedding hypotheses. [`exists_nonempty_freshVectorCandidates`](InternalFreshVectorCandidates.lean) collects the possible fresh eigenvectors in a definable nonempty set. A unique normalized selection, the ordinal nonembedding, and the full recursion remain open.

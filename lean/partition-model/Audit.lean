@@ -1,3 +1,4 @@
+import InternalMinimalDependentDeletion
 import InternalLeastDependentSubset
 import InternalFreshVectorCandidates
 import InternalLinearKernelDependence
@@ -2432,3 +2433,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.exists_least_dependent_pastBlockSubset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.exists_least_dependent_pastBlockSubset
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.delete_member_decreases_size' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.delete_member_decreases_size
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.leastDependent_deletion_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.leastDependent_deletion_independent
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.indexedDependent_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.indexedDependent_nonempty
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.existsUnique_firstIndex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.existsUnique_firstIndex
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.leastDependent_has_firstIndex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.leastDependent_has_firstIndex
+
+/-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.exists_minimal_pastBlockDependence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.exists_minimal_pastBlockDependence
