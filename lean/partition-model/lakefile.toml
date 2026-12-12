@@ -780,3 +780,30 @@ name = "InternalSingletonCharacterBound"
 
 [[lean_lib]]
 name = "InternalOperatorFunctionalComposition"
+
+[[lean_lib]]
+name = "InternalFiniteSupportMask"
+
+[[lean_lib]]
+name = "InternalBasisCoordinateMask"
+
+[[lean_lib]]
+name = "InternalBasisMaskCoordinates"
+
+[[lean_lib]]
+name = "InternalBasisMaskIdempotent"
+
+[[lean_lib]]
+name = "InternalBasisMaskLinearHelpers"
+
+[[lean_lib]]
+name = "InternalBasisMaskAdditivity"
+
+[[lean_lib]]
+name = "InternalBasisMaskScaling"
+
+[[lean_lib]]
+name = "InternalBasisLinearProjection"
+
+[[lean_lib]]
+name = "InternalLinearMapComposition"

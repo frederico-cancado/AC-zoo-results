@@ -241,3 +241,19 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalSingletonCharacterBound.atMostOne_compressedCharacterSet_finite` combines the empty and singleton cases: if the compression subset contains at most one basis element, its compressed-character set is finite. The corresponding assertion for arbitrary internally finite subsets remains unproved.
 
 `InternalOperatorFunctionalComposition.exists_composedScalarFunctional` constructs the composition of an internal linear self-map and a scalar linear functional and proves it is linear. This supports coordinate-level operator calculations, but does not prove joint-eigenvector independence or the general character bound.
+
+`InternalFiniteSupportMask.exists_finiteSupportMask` constructs a coordinate mask as an internal self-map of the finitely supported function space. Its output coefficients equal the input on the selected coordinates and zero elsewhere; finite support is proved rather than assumed. Transporting this mask through the basis coefficient bijection remains to be assembled.
+
+`InternalBasisCoordinateMask.exists_basisCoordinateMask` transports the finite-support coordinate mask through the internal basis coefficient bijection, constructing a self-map of the original vector space with an exact coefficient-graph specification. Its linearity and the compressed-operator character bound remain to be proved.
+
+`InternalBasisMaskCoordinates.exists_basisMaskWithCoordinates` constructs the basis mask together with its direct pointwise coefficient law. It does not yet assert that the mask is linear.
+
+`InternalBasisMaskIdempotent.basisMask_idempotent` proves that applying the transported basis mask twice yields the same vector. Linearity of that mask and the compressed joint-character bound remain open.
+
+`InternalBasisMaskLinearHelpers.vectors_eq_of_coordinate_values` and `mask_coordinate_value` provide coordinatewise equality and mask-value rules for the remaining linearity proof.
+
+`InternalBasisMaskAdditivity.basisMask_preserves_add` and `InternalBasisMaskScaling.basisMask_preserves_scalar` prove additivity and scalar compatibility for the transported basis mask under its coordinate-law hypotheses. Together with `basisMask_idempotent` these establish its linear-projection properties; an assembled construction theorem remains to be added.
+
+`InternalBasisLinearProjection.exists_basisLinearProjection` constructs an idempotent linear self-map for any internal subset of a basis, with its exact coordinate law. This supplies the basis projection used in compression; the general finite-dimensional joint-character bound and choice implication remain open.
+
+`InternalLinearMapComposition.exists_composedLinearMap` constructs the composition of internal linear self-maps and proves it is linear. It supports constructing compressed operators; the general finite-dimensional character bound remains open.

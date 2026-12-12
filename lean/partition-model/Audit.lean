@@ -1,3 +1,12 @@
+import InternalLinearMapComposition
+import InternalBasisLinearProjection
+import InternalBasisMaskAdditivity
+import InternalBasisMaskScaling
+import InternalBasisMaskLinearHelpers
+import InternalBasisMaskIdempotent
+import InternalBasisMaskCoordinates
+import InternalBasisCoordinateMask
+import InternalFiniteSupportMask
 import InternalOperatorFunctionalComposition
 import InternalSingletonCharacterBound
 import InternalSingletonSpan
@@ -1623,3 +1632,47 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOperatorFunctionalComposition.exists_composedScalarFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOperatorFunctionalComposition.exists_composedScalarFunctional
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteSupportMask.exists_finiteSupportMask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportMask.exists_finiteSupportMask
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateMask.exists_basisCoordinateMask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateMask.exists_basisCoordinateMask
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskCoordinates.basisMask_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskCoordinates.basisMask_coordinates
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskCoordinates.exists_basisMaskWithCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskCoordinates.exists_basisMaskWithCoordinates
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskIdempotent.basisMask_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskIdempotent.basisMask_idempotent
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskLinearHelpers.vectors_eq_of_coordinate_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskLinearHelpers.vectors_eq_of_coordinate_values
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskLinearHelpers.mask_coordinate_value' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskLinearHelpers.mask_coordinate_value
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskAdditivity.basisMask_preserves_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskAdditivity.basisMask_preserves_add
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskScaling.basisMask_preserves_scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskScaling.basisMask_preserves_scalar
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisLinearProjection.exists_basisLinearProjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisLinearProjection.exists_basisLinearProjection
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearMapComposition.exists_composedLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearMapComposition.exists_composedLinearMap
