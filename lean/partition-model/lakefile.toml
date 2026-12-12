@@ -891,3 +891,9 @@ name = "InternalInjectiveLinearImage"
 
 [[lean_lib]]
 name = "InternalIndependentSpanReduction"
+
+[[lean_lib]]
+name = "InternalFiniteBijectionRemoval"
+
+[[lean_lib]]
+name = "InternalEmptySpan"

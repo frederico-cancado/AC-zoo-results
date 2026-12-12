@@ -1,3 +1,5 @@
+import InternalEmptySpan
+import InternalFiniteBijectionRemoval
 import InternalIndependentSpanReduction
 import InternalInjectiveLinearImage
 import InternalCoordinateSpanShrink
@@ -1886,3 +1888,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalIndependentSpanReduction.independent_span_reduce_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalIndependentSpanReduction.independent_span_reduce_one
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteBijectionRemoval.successor_bijection_remove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteBijectionRemoval.successor_bijection_remove
+
+/-- info: 'OAI.PartitionConsistency.InternalEmptySpan.spanned_empty_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEmptySpan.spanned_empty_eq_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalEmptySpan.independent_in_empty_span_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalEmptySpan.independent_in_empty_span_empty
