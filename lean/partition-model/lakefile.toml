@@ -831,3 +831,6 @@ name = "InternalSingleTaggedFold"
 
 [[lean_lib]]
 name = "InternalLinearIsolator"
+
+[[lean_lib]]
+name = "InternalLinearComplement"
