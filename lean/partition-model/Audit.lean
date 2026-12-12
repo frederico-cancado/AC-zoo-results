@@ -1,3 +1,4 @@
+import InternalPastBlockProjections
 import InternalProjectedLabelFibers
 import InternalSupportLabelRanks
 import InternalFiniteIndependentSpan
@@ -2336,3 +2337,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProjectedLabelFibers.no_indexed_independence_of_labelRank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProjectedLabelFibers.no_indexed_independence_of_labelRank_obstruction
+
+/-- info: 'OAI.PartitionConsistency.InternalPastBlockProjections.exists_pastBlockProjectedFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPastBlockProjections.exists_pastBlockProjectedFamily
+
+/-- info: 'OAI.PartitionConsistency.InternalPastBlockProjections.exists_dependent_pastBlockProjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPastBlockProjections.exists_dependent_pastBlockProjection

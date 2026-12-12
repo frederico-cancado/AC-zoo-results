@@ -1044,3 +1044,6 @@ name = "InternalFiniteIndependentSpan"
 
 [[lean_lib]]
 name = "InternalProjectedLabelFibers"
+
+[[lean_lib]]
+name = "InternalPastBlockProjections"

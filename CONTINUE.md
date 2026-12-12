@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_dependent_pastBlockProjection` passed with 9,343 jobs on the documented pins. The projection onto earlier blocks and its support coverage are constructed; the conclusion still assumes the ordinal nonembedding, and a finite normalized relation and proposal recursion remain open.
+
 - The partition-model `lake build Audit` including `no_indexed_independence_of_labelRank_obstruction` passed with 9,342 jobs on the documented pins. The conditional projected-family dependence argument is checked; the ordinal nonembedding, actual projection construction and coverage, and normalized recursion remain open.
 
 - The partition-model `lake build Audit` including uniform finite support labels, finite-fiber rank injections, and indexed finite-span independence passed with 9,341 jobs on the documented pins. Projected-fiber independence and support, the ordinal nonembedding, and the disjoint proposal recursion remain open.
