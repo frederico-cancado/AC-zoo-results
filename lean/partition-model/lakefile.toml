@@ -651,3 +651,12 @@ name = "InternalNormalizeFunctional"
 
 [[lean_lib]]
 name = "InternalLinearSpan"
+
+[[lean_lib]]
+name = "InternalIndependentSpanCoordinates"
+
+[[lean_lib]]
+name = "InternalFiniteCoefficientSum"
+
+[[lean_lib]]
+name = "InternalSpanCoefficientSum"

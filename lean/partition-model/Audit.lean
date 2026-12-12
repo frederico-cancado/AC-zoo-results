@@ -1,3 +1,4 @@
+import InternalSpanCoefficientSum
 import InternalLinearSpan
 import InternalNormalizeFunctional
 import InternalBasisCoordinateScaling
@@ -1284,3 +1285,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearSpan.exists_linearSpanSubspace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearSpan.exists_linearSpanSubspace
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientDifference.alignedCombination_coefficients_unique_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientDifference.alignedCombination_coefficients_unique_of_independent
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateUniqueness.basisCombinationGraph_unique_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateUniqueness.basisCombinationGraph_unique_of_independent
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentSpanCoordinates.exists_spanCoefficientMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentSpanCoordinates.exists_spanCoefficientMap
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCoefficientSum.existsUnique_coefficientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoefficientSum.existsUnique_coefficientSum
+
+/-- info: 'OAI.PartitionConsistency.InternalSpanCoefficientSum.exists_spanCoefficientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSpanCoefficientSum.exists_spanCoefficientSum

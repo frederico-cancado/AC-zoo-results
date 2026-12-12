@@ -15,14 +15,16 @@ variable {M : Type*} (E : M → M → Prop)
 
 /-- Two encoded basis expansions of the same vector determine the same
 coefficient graph on the whole basis. -/
-theorem basisCombinationGraph_unique (model : Models E ZF)
+theorem basisCombinationGraph_unique_of_independent (model : Models E ZF)
     {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
       basis alphabet evalProduct eval codeA codeB graphA graphB value : M}
     (omegaSpec : Realize E ![w] (omega 0))
     (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
     (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
     (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
-    (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
+    (basisSub : ∀ v, E v basis → E v vectors)
+    (independent : ∀ code coefficients, Combination E w scalars basis alphabet code coefficients →
+      WordFold E w alphabet eval vectors zero code zero → ∀ i c, EdgeSpec E coefficients i c → c = scalarZero)
     (graphSpecA : CombinationGraph E w scalars basis scalarZero alphabet codeA graphA)
     (graphSpecB : CombinationGraph E w scalars basis scalarZero alphabet codeB graphB)
     (foldA : WordFold E w alphabet eval vectors zero codeA value)
@@ -39,7 +41,7 @@ theorem basisCombinationGraph_unique (model : Models E ZF)
   obtain ⟨n, tags, paddedA, ca, ga, wa, paddedB, cb, gb, wb, hn, tagsInj,
     paddedCombA, paddedFoldA, paddedPairA, wordEdgesA, paddedCombB, paddedFoldB, paddedPairB, wordEdgesB,
     coeffEdgesA, coeffEdgesB, graphA', graphB', supportA, supportB⟩ :=
-    exists_commonTagCombinations E model omegaSpec field space setup basisSpec.1 combA combB foldA foldB
+    exists_commonTagCombinations E model omegaSpec field space setup basisSub combA combB foldA foldB
   have gaEq := combinationGraph_unique E model graphA' graphSpecACopy
   have gbEq := combinationGraph_unique E model graphB' graphSpecBCopy
   subst ga
@@ -52,7 +54,7 @@ theorem basisCombinationGraph_unique (model : Models E ZF)
   subst fa
   subst nb
   subst fb
-  have coeffEq := alignedCombination_coefficients_unique E model omegaSpec hn field space setup basisSpec tagsInj
+  have coeffEq := alignedCombination_coefficients_unique_of_independent E model omegaSpec hn field space setup basisSub independent tagsInj
     coeffMapA coeffMapB wordMapA wordMapB paddedPairA paddedPairB wordEdgesA wordEdgesB paddedFoldA paddedFoldB
   have tagInfo := (realize_mapsTo E ![tags, n, basis] 0 1 2).mp
     ((realize_injection E ![tags, n, basis] 0 1 2).mp tagsInj).1
@@ -104,6 +106,23 @@ theorem basisCombinationGraph_unique (model : Models E ZF)
         exact occurs (supportA v b eb ne)
       exact eqB.symm ▸ eqA ▸ eb
 
+
+theorem basisCombinationGraph_unique (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      basis alphabet evalProduct eval codeA codeB graphA graphB value : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
+    (graphSpecA : CombinationGraph E w scalars basis scalarZero alphabet codeA graphA)
+    (graphSpecB : CombinationGraph E w scalars basis scalarZero alphabet codeB graphB)
+    (foldA : WordFold E w alphabet eval vectors zero codeA value)
+    (foldB : WordFold E w alphabet eval vectors zero codeB value) : graphA = graphB := by
+  exact basisCombinationGraph_unique_of_independent E model omegaSpec field space setup basisSpec.1 basisSpec.2.2
+    graphSpecA graphSpecB foldA foldB
+
+#print axioms basisCombinationGraph_unique_of_independent
 #print axioms basisCombinationGraph_unique
 
 end OAI.PartitionConsistency.InternalBasisCoordinateUniqueness
