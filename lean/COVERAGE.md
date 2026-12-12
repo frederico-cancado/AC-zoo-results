@@ -271,3 +271,9 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalBasisReachability.exists_basisReachability` assembles the canonical basis support graph, the finite transition family of an internal operator family, and the point-based finite-word reachability system. It assumes an internal basis and operator family; it does not yet prove the character bounds or allocation prerequisites.
 
 `InternalCharacterReachability.exists_characterProductReachability` combines the fixed-field basis hypothesis, the constructed product and character projections, the independent eigenfamilies, and the finite-word basis-reachability system on that same product. The internal finite-dimensional character bound, eligibility, proposals, priority orders, and the final implication to choice remain open.
+
+`InternalFinitePowerSet.finite_powerSet` proves in arbitrary ZF models that the power set of an internally finite set is internally finite. The proof uses `finite_powerOfRange`, induction over the model's omega, and finite images and unions; it applies to internally nonstandard finite lengths. The character-bound and eligibility arguments remain open.
+
+`InternalFinitePowerGraph.exists_reachableSubsetFamilies` constructs one internal graph assigning each point and finite word family the finite power set of its reachable set. Every member of each such output is itself a finite subset of the state set. Finiteness of the compressed joint-character sets and the subsequent eligibility argument remain open.
+
+`InternalFinitePowerExistence.derives_finitePowerSetExists` derives the closed first-order sentence that every finite set has a finite power set from ZF, using completeness and the arbitrary-model result. This is a supporting ZF theorem, not the fixed-field choice implication.

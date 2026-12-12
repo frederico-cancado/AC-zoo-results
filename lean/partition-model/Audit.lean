@@ -1,3 +1,6 @@
+import InternalFinitePowerExistence
+import InternalFinitePowerGraph
+import InternalFinitePowerSet
 import InternalCharacterReachability
 import InternalBasisReachability
 import InternalPointReachabilitySystem
@@ -1513,3 +1516,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCharacterReachability.exists_characterProductReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCharacterReachability.exists_characterProductReachability
+
+/-- info: 'OAI.PartitionConsistency.InternalFinitePowerSet.finite_powerOfRange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFinitePowerSet.finite_powerOfRange
+
+/-- info: 'OAI.PartitionConsistency.InternalFinitePowerSet.finite_powerSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFinitePowerSet.finite_powerSet
+
+/-- info: 'OAI.PartitionConsistency.InternalFinitePowerGraph.exists_finitePowerImageGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFinitePowerGraph.exists_finitePowerImageGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFinitePowerGraph.exists_reachableSubsetFamilies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFinitePowerGraph.exists_reachableSubsetFamilies
+
+/-- info: 'OAI.PartitionConsistency.InternalFinitePowerExistence.derives_finitePowerSetExists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFinitePowerExistence.derives_finitePowerSetExists
