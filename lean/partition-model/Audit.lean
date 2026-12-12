@@ -1,3 +1,4 @@
+import InternalCompressedCharacterFinite
 import InternalEmptySpan
 import InternalFiniteBijectionRemoval
 import InternalIndependentSpanReduction
@@ -1900,3 +1901,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalEmptySpan.independent_in_empty_span_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalEmptySpan.independent_in_empty_span_empty
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentFormula.realize_independentFormula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentFormula.realize_independentFormula
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteRankFormula.realize_rankCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteRankFormula.realize_rankCounterexample
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteRank.finite_rank_no_successor_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteRank.finite_rank_no_successor_family
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedCharacterFinite.compressedCharacters_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedCharacterFinite.compressedCharacters_finite

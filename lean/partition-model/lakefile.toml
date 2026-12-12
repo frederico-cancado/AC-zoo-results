@@ -897,3 +897,15 @@ name = "InternalFiniteBijectionRemoval"
 
 [[lean_lib]]
 name = "InternalEmptySpan"
+
+[[lean_lib]]
+name = "InternalIndependentFormula"
+
+[[lean_lib]]
+name = "InternalFiniteRankFormula"
+
+[[lean_lib]]
+name = "InternalFiniteRank"
+
+[[lean_lib]]
+name = "InternalCompressedCharacterFinite"
