@@ -1,3 +1,4 @@
+import InternalIndexedSpanReplacement
 import InternalDisjointIndependentSpans
 import InternalConstructedOmegaProposals
 import InternalFiniteProducts
@@ -3759,3 +3760,27 @@ info: 'OAI.PartitionConsistency.InternalDisjointIndependentSpans.canonical_rows_
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalDisjointIndependentSpans.canonical_rows_distinct_supports_disjoint
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedSpanReplacement.span_mono_of_generators_spanned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedSpanReplacement.span_mono_of_generators_spanned
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedSpanReplacement.indexed_replacements_same_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedSpanReplacement.indexed_replacements_same_span
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedSpanReplacement.canonical_group_rows_same_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedSpanReplacement.canonical_group_rows_same_span

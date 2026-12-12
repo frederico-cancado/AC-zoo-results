@@ -1350,3 +1350,6 @@ name = "InternalCodedSubspaceBasisReduction"
 
 [[lean_lib]]
 name = "InternalDisjointIndependentSpans"
+
+[[lean_lib]]
+name = "InternalIndexedSpanReplacement"
