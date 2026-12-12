@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The pinned guarded `lake build Audit` passed with 9,461 jobs after adding [`InternalFieldBridge.fieldStructure`](lean/partition-model/InternalFieldBridge.lean). It constructs an ordinary Lean field on the external carrier of any internal field table in a model of ZF; `field_add_spec`, `field_mul_spec`, `field_zero_val` and `field_one_val` identify its operations and constants. The construction is metatheoretic and does not establish the vector-space or basis correspondence, the converse implication in ZF, or full archive coverage.
+
 - The pinned `lake build InternalF2Witness` and guarded `lake build Audit` passed, the latter with 9,460 jobs. [`two_field`](lean/partition-model/InternalF2Witness.lean) explicitly realizes a two-element field table in the concrete `ZFSet` membership model, and `two_field_has_finiteSupportSpace` gives the corresponding finitely supported space for every internal coordinate set. Both use only the standard Lean metatheoretic axioms in their guarded checks. This does not establish the universal basis premise, the converse of the manuscript's claim, or full archive coverage.
 
 - After refactoring [`empty_is_finite`](lean/partition-model/InternalAntichains.lean) to use explicit finite-variable environments, `lake build InternalAntichains` and `lake build Audit` both passed on the documented Lean 4.34.1 pins; the full guarded audit completed with 9,459 jobs. The theorem no longer needs its local 1,000,000-heartbeat override. Its statement and the scope of the archive results are unchanged.

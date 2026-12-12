@@ -18,6 +18,10 @@ The resulting object-language derivation is from ZF, without an AC axiom among i
 
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs an explicit two-element field table in the concrete `ZFSet` membership model, using Boolean XOR and conjunction. [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) applies the internal construction to give a finitely supported vector space for every internal coordinate set. Both declarations pass the guarded axiom audit with the standard Lean metatheoretic axioms. They do not establish the universal basis hypothesis, the converse implication, or a complete correspondence with the manuscript's informal structures.
 
+## Field-table interpretation
+
+[`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) constructs an ordinary Lean `Field` on the external carrier of any encoded `FieldTable` in a model of the formal ZF theory. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) identify its operations with the encoded graphs; `field_zero_val` and `field_one_val` identify its constants. This is one direction of field correspondence in the classical Lean metatheory. It does not interpret vector-space tables or bases, construct an internal basis from an external one, or prove the converse implication in ZF. The named construction and operation checks pass the guarded standard-axiom audit.
+
 ## Proof correspondence and remaining checks
 
 The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:
@@ -30,4 +34,4 @@ The compiled theorem is a strong formal result about the project's explicitly en
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete two-element witness, `lake build Audit` completed with 9,460 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the field-table bridge, `lake build Audit` completed with 9,461 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.

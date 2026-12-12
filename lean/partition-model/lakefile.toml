@@ -1398,3 +1398,6 @@ name = "InternalCodedInheritedBasis"
 
 [[lean_lib]]
 name = "InternalFixedFieldChoiceComplete"
+
+[[lean_lib]]
+name = "InternalFieldBridge"
