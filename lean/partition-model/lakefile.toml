@@ -1107,3 +1107,9 @@ name = "InternalUniformCharacterSlices"
 
 [[lean_lib]]
 name = "InternalUniformProposalRuns"
+
+[[lean_lib]]
+name = "InternalUniformCharacterEigenfamilies"
+
+[[lean_lib]]
+name = "InternalUniformProductProposals"

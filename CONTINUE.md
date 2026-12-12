@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_uniformCharacterEigenfamilies` and `exists_productUniformOmegaProposals` passed with 9,365 jobs on the documented pins. The uniform omega-length proposal construction now derives its per-character eigenfamily data from the displayed product, coordinate-unit and projection specifications. Constructing and connecting the remaining explicit graph hypotheses, extending to the full Hartogs ordinal, allocation and the full archive audit remain open.
+
 - The partition-model `lake build Audit` including `exists_uniformCharacterSlices`, `exists_uniformOrdinalRecursions`, and `exists_uniformOmegaGoodProposalRuns` passed with 9,363 jobs on the documented pins. The omega-length proposal runs are assembled in one internal graph and have the stated block properties, assuming the displayed per-slice eigenfamily and structural data. Connecting those data to the constructed product, the full Hartogs-length construction, allocation and full archive audit remain open.
 
 - The partition-model `lake build Audit` including `exists_omega_goodProposalRecursion` and `exists_dependentPast_of_either` passed with 9,360 jobs on the documented pins. The finite-dimensional argument is now connected to the proposal recursion, yielding an omega-indexed run of finite nonempty eligible blocks disjoint from earlier blocks in the manuscript's Hartogs setup, without a separate nonembedding assumption. Infinite stages, uniform character runs, final allocation and the full archive audit remain open.
