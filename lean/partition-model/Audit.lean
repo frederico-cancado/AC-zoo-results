@@ -1,3 +1,4 @@
+import InternalDisjointIndependentSpans
 import InternalConstructedOmegaProposals
 import InternalFiniteProducts
 import InternalCountableWellOrders
@@ -3742,3 +3743,19 @@ info: 'OAI.PartitionConsistency.InternalCanonicalSpanRows.canonicalSpanRows_basi
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalCanonicalSpanRows.canonicalSpanRows_basis_properties
+
+/--
+info: 'OAI.PartitionConsistency.InternalDisjointIndependentSpans.independent_disjoint_spans_intersect_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDisjointIndependentSpans.independent_disjoint_spans_intersect_zero
+
+/--
+info: 'OAI.PartitionConsistency.InternalDisjointIndependentSpans.canonical_rows_distinct_supports_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDisjointIndependentSpans.canonical_rows_distinct_supports_disjoint
