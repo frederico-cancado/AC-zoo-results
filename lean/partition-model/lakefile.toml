@@ -1221,3 +1221,9 @@ name = "InternalSingleValueSum"
 
 [[lean_lib]]
 name = "InternalDiagonalSingleValue"
+
+[[lean_lib]]
+name = "InternalUniformCoordinateVectors"
+
+[[lean_lib]]
+name = "InternalCoordinateTranspose"

@@ -30,6 +30,7 @@ import InternalDirectSumSubspace
 import InternalDiagonalSumMap
 import InternalDiagonalSumLinearity
 import InternalDiagonalSingleValue
+import InternalCoordinateTranspose
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3181,3 +3182,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalDiagonalSingleValue.diagonalSumMap_singleValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalDiagonalSingleValue.diagonalSumMap_singleValue
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformCoordinateVectors.exists_singleCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformCoordinateVectors.exists_singleCoordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformCoordinateVectors.exists_uniformCoordinateVectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformCoordinateVectors.exists_uniformCoordinateVectors
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateTranspose.exists_coordinateTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateTranspose.exists_coordinateTranspose
