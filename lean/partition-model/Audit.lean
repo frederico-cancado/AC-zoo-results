@@ -79,6 +79,7 @@ import InternalIndexedFoldInvariant
 import InternalNormalizedPivotRowExists
 import InternalNormalizedPivotRows
 import InternalSpanSupportBound
+import InternalCanonicalSpanRows
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3701,3 +3702,43 @@ info: 'OAI.PartitionConsistency.InternalSpanSupportBound.finiteSupportSpan_has_n
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSpanSupportBound.finiteSupportSpan_has_normalizedRows
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalSpanRows.realize_canonicalSpanRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalSpanRows.realize_canonicalSpanRows
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalSpanRows.canonicalSpanRows_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalSpanRows.canonicalSpanRows_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalSpanRows.existsUnique_canonicalSpanRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalSpanRows.existsUnique_canonicalSpanRows
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalSpanRows.exists_uniform_canonicalSpanRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalSpanRows.exists_uniform_canonicalSpanRows
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalSpanRows.canonicalSpanRows_basis_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalSpanRows.canonicalSpanRows_basis_properties
