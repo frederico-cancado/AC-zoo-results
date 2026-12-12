@@ -1,3 +1,4 @@
+import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
 import InternalFinitePastDependence
 import InternalHartogsInitial
@@ -272,6 +273,38 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalUniformProposalRuns.exists_uniformOmegaGoodProposalRuns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalUniformProposalRuns.exists_uniformOmegaGoodProposalRuns
+
+/--
+info: 'OAI.PartitionConsistency.InternalUniformProposalRuns.exists_uniformCharacterProposalRuns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalUniformProposalRuns.exists_uniformCharacterProposalRuns
+
+/--
+info: 'OAI.PartitionConsistency.InternalUniformCharacterSlices.exists_uniformCharacterSlices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalUniformCharacterSlices.exists_uniformCharacterSlices
+
+/--
+info: 'OAI.PartitionConsistency.InternalUniformOrdinalRecursion.exists_uniformOrdinalRecursions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalUniformOrdinalRecursion.exists_uniformOrdinalRecursions
 
 /--
 info: 'OAI.PartitionConsistency.InternalOmegaProposalRecursion.exists_omega_goodProposalRecursion' depends on axioms: [propext,

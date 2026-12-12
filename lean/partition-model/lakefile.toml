@@ -1098,3 +1098,12 @@ name = "InternalFinitePastDependence"
 
 [[lean_lib]]
 name = "InternalOmegaProposalRecursion"
+
+[[lean_lib]]
+name = "InternalUniformOrdinalRecursion"
+
+[[lean_lib]]
+name = "InternalUniformCharacterSlices"
+
+[[lean_lib]]
+name = "InternalUniformProposalRuns"
