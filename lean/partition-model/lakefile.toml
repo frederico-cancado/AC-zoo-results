@@ -810,3 +810,6 @@ name = "InternalLinearMapComposition"
 
 [[lean_lib]]
 name = "InternalCompressedLinearOperator"
+
+[[lean_lib]]
+name = "InternalCompressedWitnessEigen"

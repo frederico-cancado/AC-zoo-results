@@ -1,3 +1,4 @@
+import InternalCompressedWitnessEigen
 import InternalCompressedLinearOperator
 import InternalLinearMapComposition
 import InternalBasisLinearProjection
@@ -1681,3 +1682,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedLinearOperator.exists_compressedLinearOperator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedLinearOperator.exists_compressedLinearOperator
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedWitnessEigen.compressedWitness_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedWitnessEigen.compressedWitness_fixed
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedWitnessEigen.compressedWitness_killed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedWitnessEigen.compressedWitness_killed

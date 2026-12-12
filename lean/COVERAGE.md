@@ -315,3 +315,5 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalLinearMapComposition.exists_composedLinearMap` constructs the composition of internal linear self-maps and proves it is linear. It supports constructing compressed operators; the general finite-dimensional character bound remains open.
 
 `InternalCompressedLinearOperator.exists_compressedLinearOperator` constructs the linear operator obtained by following a supplied internal linear operator with the projection onto a selected basis subset, retaining the projection and composition laws. Independence of distinct joint-character witnesses and the general finite-dimensional character bound remain open.
+
+`InternalCompressedWitnessEigen.compressedWitness_fixed` and `compressedWitness_killed` prove that the compressed operator respectively fixes or kills a character witness according to its bit, under their stated coordinate and graph hypotheses. They do not yet prove joint-eigenvector independence or the finite-dimensional character bound.
