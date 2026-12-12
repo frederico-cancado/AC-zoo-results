@@ -1200,3 +1200,6 @@ name = "InternalHeterogeneousActionLaws"
 
 [[lean_lib]]
 name = "InternalVectorValuedDirectSum"
+
+[[lean_lib]]
+name = "InternalDirectSumSubspace"
