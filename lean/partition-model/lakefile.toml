@@ -1386,3 +1386,12 @@ name = "InternalIndependentSupportedCombination"
 
 [[lean_lib]]
 name = "InternalCodedReplacementFamily"
+
+[[lean_lib]]
+name = "InternalSubspaceWordFold"
+
+[[lean_lib]]
+name = "InternalCodedInheritedBasis"
+
+[[lean_lib]]
+name = "InternalFixedFieldChoiceComplete"

@@ -1,3 +1,4 @@
+import InternalFixedFieldChoiceComplete
 import InternalCodedReplacementFamily
 import InternalIndependentSupportedCombination
 import InternalCombinationSupportedSpan
@@ -4035,3 +4036,91 @@ info: 'OAI.PartitionConsistency.InternalCodedReplacementFamily.finiteSubspace_ha
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalCodedReplacementFamily.finiteSubspace_has_coded_ambientBasis
+
+/--
+info: 'OAI.PartitionConsistency.InternalSubspaceWordFold.wordFold_restrict_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSubspaceWordFold.wordFold_restrict_states
+
+/--
+info: 'OAI.PartitionConsistency.InternalSubspaceWordFold.wordFold_extend_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSubspaceWordFold.wordFold_extend_states
+
+/--
+info: 'OAI.PartitionConsistency.InternalSubspaceWordFold.combination_change_alphabet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSubspaceWordFold.combination_change_alphabet
+
+/--
+info: 'OAI.PartitionConsistency.InternalSubspaceWordFold.inheritedCombinationStep_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSubspaceWordFold.inheritedCombinationStep_forward
+
+/--
+info: 'OAI.PartitionConsistency.InternalSubspaceWordFold.inheritedCombinationStep_back' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSubspaceWordFold.inheritedCombinationStep_back
+
+/--
+info: 'OAI.PartitionConsistency.InternalSubspaceWordFold.combinationFold_ambient_iff_inherited' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSubspaceWordFold.combinationFold_ambient_iff_inherited
+
+/--
+info: 'OAI.PartitionConsistency.InternalCodedInheritedBasis.pointwiseFiniteSubspace_has_codedBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCodedInheritedBasis.pointwiseFiniteSubspace_has_codedBasis
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.codedSections_of_fixedFieldBases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.codedSections_of_fixedFieldBases
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.AC_of_fixedFieldBases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.AC_of_fixedFieldBases
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.realize_fixedFieldBasisImpliesAC_of_ZF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.realize_fixedFieldBasisImpliesAC_of_ZF
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.derives_fixedFieldBasisImpliesAC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.derives_fixedFieldBasisImpliesAC
