@@ -1173,3 +1173,9 @@ name = "InternalProductAssociativity"
 
 [[lean_lib]]
 name = "InternalPaddedCharacterCodes"
+
+[[lean_lib]]
+name = "InternalConstructedProductData"
+
+[[lean_lib]]
+name = "InternalProductBasisAllocation"

@@ -18,6 +18,8 @@ import InternalOrderedOwnerAllocation
 import InternalProposalAllocationLanguage
 import InternalProductAssociativity
 import InternalPaddedCharacterCodes
+import InternalConstructedProductData
+import InternalProductBasisAllocation
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3093,3 +3095,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPaddedCharacterCodes.bases_allocate_ordinalCharacters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPaddedCharacterCodes.bases_allocate_ordinalCharacters
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedProductData.bases_construct_uniformCharacterHartogs_withProductData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedProductData.bases_construct_uniformCharacterHartogs_withProductData
+
+/-- info: 'OAI.PartitionConsistency.InternalProductBasisAllocation.bases_productBasis_with_allocatedSplitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductBasisAllocation.bases_productBasis_with_allocatedSplitting
