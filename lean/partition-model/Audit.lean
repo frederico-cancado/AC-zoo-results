@@ -1,3 +1,4 @@
+import InternalLeadingCoordinateMap
 import InternalCanonicalRowSupportMap
 import InternalIndexedSpanReplacement
 import InternalDisjointIndependentSpans
@@ -3793,3 +3794,35 @@ info: 'OAI.PartitionConsistency.InternalCanonicalRowSupportMap.exists_canonicalR
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalCanonicalRowSupportMap.exists_canonicalRowSupportMap
+
+/--
+info: 'OAI.PartitionConsistency.InternalLeadingCoordinateMap.leadingCoordinate_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLeadingCoordinateMap.leadingCoordinate_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalLeadingCoordinateMap.exists_leadingCoordinateMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLeadingCoordinateMap.exists_leadingCoordinateMap
+
+/--
+info: 'OAI.PartitionConsistency.InternalLeadingCoordinateMap.canonical_rows_eq_of_same_leading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLeadingCoordinateMap.canonical_rows_eq_of_same_leading
+
+/--
+info: 'OAI.PartitionConsistency.InternalLeadingCoordinateMap.canonical_rows_separated_by_support_and_leading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLeadingCoordinateMap.canonical_rows_separated_by_support_and_leading

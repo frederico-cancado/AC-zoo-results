@@ -1356,3 +1356,6 @@ name = "InternalIndexedSpanReplacement"
 
 [[lean_lib]]
 name = "InternalCanonicalRowSupportMap"
+
+[[lean_lib]]
+name = "InternalLeadingCoordinateMap"
