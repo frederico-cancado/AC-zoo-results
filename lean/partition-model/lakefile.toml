@@ -1272,3 +1272,15 @@ name = "InternalKernelComplementFibers"
 
 [[lean_lib]]
 name = "InternalKernelRetractionFiberSupports"
+
+[[lean_lib]]
+name = "InternalSubspaceVectorSpace"
+
+[[lean_lib]]
+name = "InternalSubspaceRetraction"
+
+[[lean_lib]]
+name = "InternalSubspaceRetractTransport"
+
+[[lean_lib]]
+name = "InternalOrdinalBasisRetraction"

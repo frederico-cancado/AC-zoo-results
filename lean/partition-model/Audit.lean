@@ -33,6 +33,7 @@ import InternalDiagonalSingleValue
 import InternalCoordinateTranspose
 import InternalProductMapExtension
 import InternalRetractMapExtension
+import InternalOrdinalBasisRetraction
 import InternalLinearMapKernel
 import InternalFiberSumGraph
 import InternalFiberSumMap
@@ -3295,3 +3296,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalKernelRetractionFiberSupports.kernelRetraction_gives_codedSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalKernelRetractionFiberSupports.kernelRetraction_gives_codedSection
+
+/-- info: 'OAI.PartitionConsistency.InternalSubspaceVectorSpace.exists_subspaceVectorSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSubspaceVectorSpace.exists_subspaceVectorSpace
+
+/-- info: 'OAI.PartitionConsistency.InternalSubspaceRetraction.subspace_retraction_of_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSubspaceRetraction.subspace_retraction_of_extension
+
+/-- info: 'OAI.PartitionConsistency.InternalSubspaceRetractTransport.subspace_retraction_of_split_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSubspaceRetractTransport.subspace_retraction_of_split_extension
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalBasisRetraction.bases_retract_subspace_with_ordinalSubsetBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalBasisRetraction.bases_retract_subspace_with_ordinalSubsetBasis

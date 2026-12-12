@@ -100,6 +100,8 @@ theorem bases_characterSpace_has_extension_property (model : Models E ZF)
         small smallSquare smallAdd smallZero smallProduct smallAction ∧
       (∀ f, E f small ↔ Realize E ![f, characters, scalars] (mapsTo 0 1 2) ∧
         ∃ support, Realize E ![support] finiteFormula ∧ SupportSpec E characters scalarZero f support) ∧
+      PointwiseSpec E characters scalars small scalarAdd smallAdd ∧
+      ActionSpec E characters scalars small scalarMul smallAction ∧
       ∀ base baseSquare baseAdd baseZero baseProduct baseAction values hom,
         VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one
           base baseSquare baseAdd baseZero baseProduct baseAction →
@@ -110,9 +112,9 @@ theorem bases_characterSpace_has_extension_property (model : Models E ZF)
   obtain ⟨w, domain, products, productSquare, productAdd, productZero, productProduct, productAction,
     basis, alphabet, evalProduct, eval, small, smallSquare, smallAdd, smallZero, smallProduct, smallAction,
     embed, retract, hw, productSpace, setup, basisSpec, full, addSpec, actionSpec, smallSpace, finite,
-    embedLinear, retractLinear, retraction⟩ :=
+    smallAddSpec, smallActionSpec, embedLinear, retractLinear, retraction⟩ :=
     bases_characterSpace_retracts_from_product E model field bases ordinalIndices charactersSub
-  refine ⟨small, smallSquare, smallAdd, smallZero, smallProduct, smallAction, smallSpace, finite, ?_⟩
+  refine ⟨small, smallSquare, smallAdd, smallZero, smallProduct, smallAction, smallSpace, finite, smallAddSpec, smallActionSpec, ?_⟩
   intro base baseSquare baseAdd baseZero baseProduct baseAction values hom baseSpace sub homLinear
   exact bases_extend_linearMap_to_retract E model hw field bases baseSpace sub smallSpace productSpace
     full addSpec actionSpec homLinear embedLinear retractLinear retraction

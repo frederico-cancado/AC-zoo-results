@@ -30,6 +30,8 @@ theorem bases_characterSpace_retracts_from_product (model : Models E ZF)
       VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one small smallSquare smallAdd smallZero smallProduct smallAction ∧
       (∀ f, E f small ↔ Realize E ![f, characters, scalars] (mapsTo 0 1 2) ∧
         ∃ support, Realize E ![support] finiteFormula ∧ SupportSpec E characters scalarZero f support) ∧
+      PointwiseSpec E characters scalars small scalarAdd smallAdd ∧
+      ActionSpec E characters scalars small scalarMul smallAction ∧
       LinearBetween E scalars small vectors smallAdd add smallAction action embed ∧
       LinearBetween E scalars vectors small add smallAdd action smallAction retract ∧
       ∀ source embedded result, E source small → EdgeSpec E embed source embedded →
@@ -39,14 +41,14 @@ theorem bases_characterSpace_retracts_from_product (model : Models E ZF)
     small, smallSquare, smallAdd, smallZero, smallProduct, smallAction, expand, oldRetract, coordinate, inverse,
     hw, paddedCart, codeOrdinalSpec, codesSub, codeInj, codeSurj, coordinateProduct, space, setup, basisSpec,
     full, addSpec, actionSpec, allocOn, props, disjoint, bigLaws, smallLaws, bigSpace, smallSpace,
-    coordInj, coordSurj, coordLinear, inverseLinear, inverseSpec, expandLinear, oldRetractLinear, composite⟩ :=
+    smallAddSpec, smallActionSpec, coordInj, coordSurj, coordLinear, inverseLinear, inverseSpec, expandLinear, oldRetractLinear, composite⟩ :=
     bases_productBasis_with_coordinateIsomorphism E model field bases ordinalIndices charactersSub
   obtain ⟨embed, embedLinear, embedSpec⟩ := linearBetween_compose E model bigLaws expandLinear inverseLinear
   obtain ⟨retract, retractLinear, retractSpec⟩ := linearBetween_compose E model bigLaws coordLinear oldRetractLinear
   have coordOn := ((realize_mapsTo E ![coordinate, vectors, big] 0 1 2).mp coordLinear.1).1
   refine ⟨w, domain, vectors, square, add, zero, product, action, basis, alphabet, evalProduct, eval,
     small, smallSquare, smallAdd, smallZero, smallProduct, smallAction, embed, retract,
-    hw, space, setup, basisSpec, full, addSpec, actionSpec, smallLaws, smallSpace, embedLinear, retractLinear, ?_⟩
+    hw, space, setup, basisSpec, full, addSpec, actionSpec, smallLaws, smallSpace, smallAddSpec, smallActionSpec, embedLinear, retractLinear, ?_⟩
   intro source embedded result sourceIn embedEdge retractEdge
   obtain ⟨_, middle, expanded, inverseEdge⟩ := (embedSpec source embedded).mp embedEdge
   obtain ⟨embeddedIn, other, coordinateEdge, retracted⟩ := (retractSpec embedded result).mp retractEdge

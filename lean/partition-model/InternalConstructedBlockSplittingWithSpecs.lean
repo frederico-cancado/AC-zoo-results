@@ -36,6 +36,8 @@ theorem exists_constructedBlockSplitting_withSpecs (model : Models E ZF)
         ∃ support, Realize E ![support] finiteFormula ∧ SupportSpec E indices zero f support) ∧
       PointwiseSpec E domain scalars big add bigAdd ∧
       ActionSpec E domain scalars big mul bigAction ∧
+      PointwiseSpec E indices scalars small add smallAdd ∧
+      ActionSpec E indices scalars small mul smallAction ∧
       LinearBetween E scalars small big smallAdd bigAdd smallAction bigAction expand ∧
       LinearBetween E scalars big small bigAdd smallAdd bigAction smallAction retract ∧
       ∀ source expanded result, E source small → EdgeSpec E expand source expanded →
@@ -63,7 +65,7 @@ theorem exists_constructedBlockSplitting_withSpecs (model : Models E ZF)
       bigActionSpec smallActionSpec bigSpaceLaws.productCart smallSpaceLaws.productCart bigSpaceLaws.actionMap smallSpaceLaws.actionMap
       blocksGraph blocksFinite blocksNonempty blocksSubset disjoint unitsMap unitValues
   exact ⟨big, bigSquare, bigAdd, bigZero, bigProduct, bigAction, small, smallSquare, smallAdd, smallZero, smallProduct, smallAction,
-    expand, retract, bigSpaceLaws, smallSpaceLaws, bigSpace, smallSpace, bigAddSpec, bigActionSpec,
+    expand, retract, bigSpaceLaws, smallSpaceLaws, bigSpace, smallSpace, bigAddSpec, bigActionSpec, smallAddSpec, smallActionSpec,
     expandLinear, retractLinear, composite⟩
 
 #print axioms exists_constructedBlockSplitting_withSpecs

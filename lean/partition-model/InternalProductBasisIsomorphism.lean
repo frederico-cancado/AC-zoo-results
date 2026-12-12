@@ -52,6 +52,8 @@ theorem bases_productBasis_with_coordinateIsomorphism (model : Models E ZF)
         ∃ support, Realize E ![support] finiteFormula ∧ SupportSpec E basis scalarZero f support) ∧
       (∀ f, E f small ↔ Realize E ![f, characters, scalars] (mapsTo 0 1 2) ∧
         ∃ support, Realize E ![support] finiteFormula ∧ SupportSpec E characters scalarZero f support) ∧
+      PointwiseSpec E characters scalars small scalarAdd smallAdd ∧
+      ActionSpec E characters scalars small scalarMul smallAction ∧
       Realize E ![coordinate, vectors, big] (injection 0 1 2) ∧
       Realize E ![coordinate, vectors, big] (surjection 0 1 2) ∧
       LinearBetween E scalars vectors big add bigAdd action bigAction coordinate ∧
@@ -92,7 +94,7 @@ theorem bases_productBasis_with_coordinateIsomorphism (model : Models E ZF)
   obtain ⟨allocation, allocOn, props, disjoint⟩ :=
     allocation_pullback E model indexInj allocatedOn allocatedProps allocatedDisjoint
   obtain ⟨big, bigSquare, bigAdd, bigZero, bigProduct, bigAction, small, smallSquare, smallAdd, smallZero,
-    smallProduct, smallAction, expand, retract, bigLaws, smallLaws, bigSpace, smallSpace, bigAddSpec, bigActionSpec,
+    smallProduct, smallAction, expand, retract, bigLaws, smallLaws, bigSpace, smallSpace, bigAddSpec, bigActionSpec, smallAddSpec, smallActionSpec,
     expandLinear, retractLinear, composite⟩ :=
     exists_constructedBlockSplitting_withSpecs E model hw field bases allocOn
       (fun i b hi hb => (props i b hi hb).1) (fun i b hi hb => (props i b hi hb).2.1)
@@ -103,7 +105,7 @@ theorem bases_productBasis_with_coordinateIsomorphism (model : Models E ZF)
     alphabet, evalProduct, eval, basis, allocation, big, bigSquare, bigAdd, bigZero, bigProduct, bigAction,
     small, smallSquare, smallAdd, smallZero, smallProduct, smallAction, expand, retract, coordinate, inverse, hw, paddedCart,
     codeOrdinalSpec, codesSub, codeInj, codeSurj, coordinateProduct, space, setup, basisSpec, full, addSpec, actionSpec,
-    allocOn, props, disjoint, bigLaws, smallLaws, bigSpace, smallSpace, coordInj, coordSurj, coordLinear, inverseLinear, inverseSpec,
+    allocOn, props, disjoint, bigLaws, smallLaws, bigSpace, smallSpace, smallAddSpec, smallActionSpec, coordInj, coordSurj, coordLinear, inverseLinear, inverseSpec,
     expandLinear, retractLinear, composite⟩
 
 #print axioms bases_productBasis_with_coordinateIsomorphism
