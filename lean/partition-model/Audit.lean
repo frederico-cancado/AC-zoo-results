@@ -1,3 +1,4 @@
+import InternalCoordinatePivotElimination
 import InternalRankOneLinearMap
 import InternalCompressedRankBridge
 import InternalFiniteBoundImpliesFinite
@@ -1830,3 +1831,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalRankOneLinearMap.exists_pivotElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalRankOneLinearMap.exists_pivotElimination
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinatePivotElimination.exists_compressedCoordinateElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinatePivotElimination.exists_compressedCoordinateElimination

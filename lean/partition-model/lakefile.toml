@@ -870,3 +870,6 @@ name = "InternalCompressedRankBridge"
 
 [[lean_lib]]
 name = "InternalRankOneLinearMap"
+
+[[lean_lib]]
+name = "InternalCoordinatePivotElimination"

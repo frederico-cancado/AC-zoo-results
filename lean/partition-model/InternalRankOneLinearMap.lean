@@ -2,6 +2,7 @@ import InternalAdditiveFunctional
 import InternalProjectionLinearity
 import InternalBasisNonzero
 import InternalLinearComplement
+import InternalSubspaceCosets
 
 /-! Rank-one maps from scalar functionals and fixed vectors. -/
 
@@ -9,7 +10,7 @@ namespace OAI.PartitionConsistency.InternalRankOneLinearMap
 
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordInduction InternalWordFold InternalGroupTable InternalFunctionVectorSpace
-open InternalAdditiveFunctional InternalProjectionLinearity InternalBasisNonzero InternalFields InternalLinearComplement
+open InternalAdditiveFunctional InternalProjectionLinearity InternalBasisNonzero InternalFields InternalLinearComplement InternalSubspaceCosets
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -139,7 +140,9 @@ theorem exists_pivotElimination (model : Models E ZF)
     ∃ elimination, LinearMapSpec E scalars vectors add action elimination ∧
       EdgeSpec E elimination pivot zero ∧
       (∀ x, E x vectors → EdgeSpec E functional x scalarZero → EdgeSpec E elimination x x) ∧
-      ∀ x y, E x vectors → EdgeSpec E elimination x y → EdgeSpec E functional y scalarZero := by
+      (∀ x y, E x vectors → EdgeSpec E elimination x y → EdgeSpec E functional y scalarZero) ∧
+      ∀ subspace, SubspaceClosure E scalars vectors add zero action subspace → E pivot subspace →
+        ∀ x y, E x subspace → EdgeSpec E elimination x y → E y subspace := by
   obtain ⟨rankOne, rankLinear, rankSpec⟩ :=
     exists_rankOneLinearMap E model field.scalarLaws.addGroup space functionalSpec functionalScale pivotIn
   obtain ⟨elimination, eliminationLinear, equation⟩ := exists_linearComplement E model space rankLinear
@@ -147,7 +150,7 @@ theorem exists_pivotElimination (model : Models E ZF)
   obtain ⟨pivotImage, pivotEdge, _⟩ := ((realize_functionOn E ![elimination, vectors] 0 1).mp elimInfo.1).2 pivot pivotIn
   have rankFixed := rankOne_fixes_normalized_pivot E space functionalSpec.1 rankLinear.1 rankSpec pivotIn normalized
   have pivotZero := (complement_swaps_zero_and_fixed E model space eliminationLinear.1 equation pivotIn pivotEdge).1 rankFixed
-  refine ⟨elimination, eliminationLinear, pivotZero ▸ pivotEdge, ?_, ?_⟩
+  refine ⟨elimination, eliminationLinear, pivotZero ▸ pivotEdge, ?_, ?_, ?_⟩
   · intro x xIn kernel
     obtain ⟨image, imageEdge, _⟩ := ((realize_functionOn E ![elimination, vectors] 0 1).mp elimInfo.1).2 x xIn
     have rankZero := rankOne_kills_kernel E model field space functionalSpec.1 rankLinear.1 rankSpec pivotIn xIn kernel
@@ -184,6 +187,25 @@ theorem exists_pivotElimination (model : Models E ZF)
     have cZero := field.scalarLaws.addGroup.2.2.2.1 inv a c scalarZero a c scalarZero
       invIn aIn cIn invA sumStep (field.scalarLaws.addGroup.2.2.2.2.1 c cIn).1 invA
     exact cZero ▸ cEdge
+  · intro subspace sub pivotSub x y xSub imageEdge
+    have xIn := sub.subset x xSub
+    have yIn := elimInfo.2 x y xIn imageEdge
+    have rankInfo := (realize_mapsTo E ![rankOne, vectors, vectors] 0 1 2).mp rankLinear.1
+    have fInfo := (realize_mapsTo E ![functional, vectors, scalars] 0 1 2).mp functionalSpec.1
+    obtain ⟨rx, rankEdge, _⟩ := ((realize_functionOn E ![rankOne, vectors] 0 1).mp rankInfo.1).2 x xIn
+    have rxIn := rankInfo.2 x rx xIn rankEdge
+    obtain ⟨_, coefficient, coeffEdge, scale⟩ := (rankSpec x rx).mp rankEdge
+    have coeffIn := fInfo.2 x coefficient xIn coeffEdge
+    have rxSub := sub.scaleClosed coefficient pivot rx coeffIn pivotSub scale
+    obtain ⟨inv, invSub, _, invRx⟩ := sub.inverseClosed rx rxSub
+    have invIn := sub.subset inv invSub
+    have cart : Realize E ![square, vectors, vectors] (cartesian 0 1 2) :=
+      (realize_cartesian E ![square, vectors, vectors] 0 1 2).mpr
+        ((realize_cartesian E ![square, vectors] 0 1 1).mp space.additiveGroup.2.1)
+    obtain ⟨out, ⟨_, outStep⟩, _⟩ := existsUnique_stepValue E model cart space.additiveGroup.2.2.1 invIn xIn
+    have same := space.additiveGroup.2.2.2.1 inv rx y zero x y out invIn rxIn yIn invRx
+      (equation x rx y xIn rankEdge imageEdge) (space.additiveGroup.2.2.2.2.1 y yIn).1 outStep
+    exact same.symm ▸ sub.addClosed inv x out invSub xSub outStep
 
 #print axioms exists_rankOneLinearMap
 #print axioms rankOne_fixes_normalized_pivot
