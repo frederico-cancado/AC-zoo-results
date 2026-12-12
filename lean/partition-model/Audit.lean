@@ -16,6 +16,8 @@ import InternalConstructedCharacterHartogsProposals
 import InternalLeastOwnerHartogs
 import InternalOrderedOwnerAllocation
 import InternalProposalAllocationLanguage
+import InternalProductAssociativity
+import InternalPaddedCharacterCodes
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3059,3 +3061,35 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.bases_allocate_of_character_absorption' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.bases_allocate_of_character_absorption
+
+/-- info: 'OAI.PartitionConsistency.InternalProductAssociativity.product_reassociate_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductAssociativity.product_reassociate_injection
+
+/-- info: 'OAI.PartitionConsistency.InternalProductAssociativity.omegaProduct_absorbs_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductAssociativity.omegaProduct_absorbs_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalProductAssociativity.absorption_of_bijection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductAssociativity.absorption_of_bijection
+
+/-- info: 'OAI.PartitionConsistency.InternalProductAssociativity.allocation_pullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductAssociativity.allocation_pullback
+
+/-- info: 'OAI.PartitionConsistency.InternalProductAssociativity.bases_allocate_of_coded_padding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductAssociativity.bases_allocate_of_coded_padding
+
+/-- info: 'OAI.PartitionConsistency.InternalPaddedCharacterCodes.exists_paddedPairCodeGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPaddedCharacterCodes.exists_paddedPairCodeGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalPaddedCharacterCodes.exists_ordinalCodedPadding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPaddedCharacterCodes.exists_ordinalCodedPadding
+
+/-- info: 'OAI.PartitionConsistency.InternalPaddedCharacterCodes.bases_allocate_ordinalCharacters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPaddedCharacterCodes.bases_allocate_ordinalCharacters

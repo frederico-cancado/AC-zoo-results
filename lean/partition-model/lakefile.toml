@@ -1167,3 +1167,9 @@ name = "InternalOrderedOwnerAllocation"
 
 [[lean_lib]]
 name = "InternalProposalAllocationLanguage"
+
+[[lean_lib]]
+name = "InternalProductAssociativity"
+
+[[lean_lib]]
+name = "InternalPaddedCharacterCodes"
