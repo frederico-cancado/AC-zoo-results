@@ -1,3 +1,4 @@
+import InternalBasisCoordinateUniqueness
 import InternalCoefficientDifference
 import InternalAlignedCombinationAddition
 import InternalBasisPaddingInvariant
@@ -1194,3 +1195,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoefficientDifference.alignedCombination_coefficients_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoefficientDifference.alignedCombination_coefficients_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateUniqueness.basisCombinationGraph_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateUniqueness.basisCombinationGraph_unique

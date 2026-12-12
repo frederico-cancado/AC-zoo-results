@@ -1,6 +1,7 @@
 import InternalWordPadding
 import InternalPaddedCombination
 import InternalCommonTagEnumeration
+import InternalCombinationCodeUnique
 
 /-! Preserve an encoded combination when its basis tags are extended. -/
 
@@ -9,7 +10,7 @@ namespace OAI.PartitionConsistency.InternalBasisPaddingInvariant
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordCodes InternalWordOperations InternalWordInduction InternalWordFold InternalZeroWordFold
 open InternalLinearBasis InternalBasisCoefficientGraph InternalPaddedCombination InternalFunctionVectorSpace
-open InternalWordConcatenationRange InternalWordInjectivity InternalWordPadding InternalCommonTagEnumeration
+open InternalWordConcatenationRange InternalWordInjectivity InternalWordPadding InternalCommonTagEnumeration InternalCombinationCodeUnique
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -165,7 +166,11 @@ theorem exists_commonTagCombinations (model : Models E ZF)
       (∀ i letter, EdgeSpec E wordB i letter ↔ E i n ∧
         ∃ a v, EdgeSpec E paddedCoeffB i a ∧ EdgeSpec E tags i v ∧ OrderedPairSpec E letter a v) ∧
       (∀ i a, EdgeSpec E paddedCoeffA i a ↔ E i n ∧ ∃ v, EdgeSpec E tags i v ∧ EdgeSpec E graphA v a) ∧
-      (∀ i a, EdgeSpec E paddedCoeffB i a ↔ E i n ∧ ∃ v, EdgeSpec E tags i v ∧ EdgeSpec E graphB v a) := by
+      (∀ i a, EdgeSpec E paddedCoeffB i a ↔ E i n ∧ ∃ v, EdgeSpec E tags i v ∧ EdgeSpec E graphB v a) ∧
+      CombinationGraph E w scalars basis scalarZero alphabet codeA graphA ∧
+      CombinationGraph E w scalars basis scalarZero alphabet codeB graphB ∧
+      (∀ v a, EdgeSpec E graphA v a → a ≠ scalarZero → ∃ i, E i n ∧ EdgeSpec E tags i v) ∧
+      (∀ v a, EdgeSpec E graphB v a → a ≠ scalarZero → ∃ i, E i n ∧ EdgeSpec E tags i v) := by
   obtain ⟨nA, tagsA, wordA, hnA, coeffMapA, tagsInjA, wordMapA, pairA, termsA⟩ := combA
   obtain ⟨nB, tagsB, wordB, hnB, coeffMapB, tagsInjB, wordMapB, pairB, termsB⟩ := combB
   obtain ⟨cover, n, tags, _, _, finite, hn, enInj, enSurj, coverSpec, _, _, _, _⟩ :=
@@ -189,12 +194,26 @@ theorem exists_commonTagCombinations (model : Models E ZF)
       ∃ j, E j n ∧ EdgeSpec E tags j v := onto.2 v ((coverSpec v).mpr (.inl ⟨i, hi, edge⟩))
   have coverB (i v : M) (hi : E i nB) (edge : EdgeSpec E tagsB i v) :
       ∃ j, E j n ∧ EdgeSpec E tags j v := onto.2 v ((coverSpec v).mpr (.inr ⟨i, hi, edge⟩))
-  obtain ⟨paddedA, ca, ga, wa, combA', foldA', _, pairA', edgeA, wordEdgesA⟩ :=
+  obtain ⟨paddedA, ca, ga, wa, combA', foldA', assignmentA, pairA', edgeA, wordEdgesA⟩ :=
     exists_extendedTagCombination E model omegaSpec field space setup basisSub hnA coeffMapA tagsInjA wordMapA pairA termsA hn tagsInj coverA foldA
-  obtain ⟨paddedB, cb, gb, wb, combB', foldB', _, pairB', edgeB, wordEdgesB⟩ :=
+  obtain ⟨paddedB, cb, gb, wb, combB', foldB', assignmentB, pairB', edgeB, wordEdgesB⟩ :=
     exists_extendedTagCombination E model omegaSpec field space setup basisSub hnB coeffMapB tagsInjB wordMapB pairB termsB hn tagsInj coverB foldB
+  have supportA (v a : M) (edge : EdgeSpec E ga v a) (ne : a ≠ scalarZero) :
+      ∃ i, E i n ∧ EdgeSpec E tags i v := by
+    rcases ((assignmentA.2 v a).mp edge).2 with ⟨i, tag, _⟩ | ⟨_, eq⟩
+    · exact coverA i v (edge_mem_domain E infoA.1 tag) tag
+    · exact (ne eq).elim
+  have supportB (v a : M) (edge : EdgeSpec E gb v a) (ne : a ≠ scalarZero) :
+      ∃ i, E i n ∧ EdgeSpec E tags i v := by
+    rcases ((assignmentB.2 v a).mp edge).2 with ⟨i, tag, _⟩ | ⟨_, eq⟩
+    · exact coverB i v (edge_mem_domain E infoB.1 tag) tag
+    · exact (ne eq).elim
+  have graphA : CombinationGraph E w scalars basis scalarZero alphabet codeA ga :=
+    ⟨coeffA, nA, tagsA, wordA, hnA, coeffMapA, tagsInjA, wordMapA, pairA, termsA, assignmentA⟩
+  have graphB : CombinationGraph E w scalars basis scalarZero alphabet codeB gb :=
+    ⟨coeffB, nB, tagsB, wordB, hnB, coeffMapB, tagsInjB, wordMapB, pairB, termsB, assignmentB⟩
   exact ⟨n, tags, paddedA, ca, ga, wa, paddedB, cb, gb, wb, hn, tagsInj, combA', foldA', pairA', wordEdgesA,
-    combB', foldB', pairB', wordEdgesB, edgeA, edgeB⟩
+    combB', foldB', pairB', wordEdgesB, edgeA, edgeB, graphA, graphB, supportA, supportB⟩
 
 #print axioms exists_commonTagCombinations
 
