@@ -834,3 +834,6 @@ name = "InternalLinearIsolator"
 
 [[lean_lib]]
 name = "InternalLinearComplement"
+
+[[lean_lib]]
+name = "InternalLinearSeparator"

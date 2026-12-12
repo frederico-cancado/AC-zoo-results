@@ -1,3 +1,4 @@
+import InternalLinearSeparator
 import InternalLinearComplement
 import InternalLinearIsolator
 import InternalScalarVectorCancellation
@@ -1739,3 +1740,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearComplement.complement_swaps_zero_and_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearComplement.complement_swaps_zero_and_fixed
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSeparator.opposite_eigenvectors_separated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSeparator.opposite_eigenvectors_separated
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSeparator.extend_isolator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSeparator.extend_isolator
