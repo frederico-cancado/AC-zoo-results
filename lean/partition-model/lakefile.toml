@@ -927,3 +927,9 @@ name = "InternalCharacterPriority"
 
 [[lean_lib]]
 name = "InternalUniformStageEligibility"
+
+[[lean_lib]]
+name = "InternalUniformIndexedStages"
+
+[[lean_lib]]
+name = "InternalUniformFirstStage"

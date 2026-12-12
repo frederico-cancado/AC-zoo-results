@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including uniform indexed and first-stage graphs passed with 9,305 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including `InternalUniformStageEligibility` passed with 9,303 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including `InternalCharacterPriority` passed with 9,302 jobs on the documented pins.
@@ -329,3 +331,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalCharacterPriority.exists_stageEligibleSet` constructs the stage-defined eligible characters at a point. `exists_priority_for_stageEligibleSet` well-orders that set when the character universe consists of subsets of an ordinal and the stage parameters have a supplied well-order; it constructs the lexicographic tie-breaker. A well-order of the finite word families, a uniform internal family of these pointwise priorities, the source-component eligibility theorem, proposals, and the final implication remain open.
 
 `InternalUniformStageEligibility.exists_stageEligibleGraph` collects all pointwise stage-defined eligible sets into one internal graph. A uniform graph of priority well-orders and the word-family well-order remain open, as do the source-component and proposal arguments.
+
+`InternalUniformIndexedStages.exists_uniformIndexedStages` collects ordinal-indexed stage graphs for all points from a supplied parameter enumeration. `InternalUniformFirstStage.exists_uniformFirstStageGraphs` collects first-successful-stage maps under the stated ordinal, finite-stage, and coverage hypotheses. Constructing the parameter well-order, the final uniform priority relations, and source-component eligibility remains open.

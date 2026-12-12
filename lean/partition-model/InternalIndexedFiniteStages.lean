@@ -10,10 +10,10 @@ open InternalFiniteSets InternalFiniteStagePriority InternalWellOrderCodes
 
 variable {M : Type*} (E : M → M → Prop)
 
-private def indexedValue : Formula 5 :=
+def indexedValue : Formula 5 :=
   .ex (.ex ((edge 0 3 5).conj ((orderedPair 6 2 5).conj (edge 1 6 4))))
 
-private theorem realize_indexedValue (enumeration stages point index result : M) :
+theorem realize_indexedValue (enumeration stages point index result : M) :
     Realize E (Fin.snoc (Fin.snoc ![enumeration, stages, point] index) result) indexedValue ↔
       ∃ parameter pair, EdgeSpec E enumeration index parameter ∧ OrderedPairSpec E pair point parameter ∧
         EdgeSpec E stages pair result := by

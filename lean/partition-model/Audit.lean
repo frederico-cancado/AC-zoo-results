@@ -1,3 +1,5 @@
+import InternalUniformFirstStage
+import InternalUniformIndexedStages
 import InternalUniformStageEligibility
 import InternalCharacterPriority
 import InternalIndexedFiniteStages
@@ -1967,3 +1969,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalUniformStageEligibility.exists_stageEligibleGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalUniformStageEligibility.exists_stageEligibleGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalIndexedFiniteStages.realize_indexedValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndexedFiniteStages.realize_indexedValue
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformIndexedStages.exists_uniformIndexedStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformIndexedStages.exists_uniformIndexedStages
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformFirstStage.exists_uniformFirstStageGraphs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformFirstStage.exists_uniformFirstStageGraphs
