@@ -1122,3 +1122,9 @@ name = "InternalFiniteProducts"
 
 [[lean_lib]]
 name = "InternalCountableWellOrders"
+
+[[lean_lib]]
+name = "InternalOmegaSquareCountable"
+
+[[lean_lib]]
+name = "InternalOmegaSuccessorProposalRecursion"

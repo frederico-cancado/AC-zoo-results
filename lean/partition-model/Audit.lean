@@ -1,6 +1,8 @@
 import InternalConstructedOmegaProposals
 import InternalFiniteProducts
 import InternalCountableWellOrders
+import InternalOmegaSquareCountable
+import InternalOmegaSuccessorProposalRecursion
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2868,3 +2870,43 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.finiteHistory_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCountableWellOrders.finiteHistory_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.exists_omegaSquareMaximum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.exists_omegaSquareMaximum
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaSquare_injects_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaSquare_injects_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.finite_subset_omega_bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.finite_subset_omega_bounded
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.finite_subset_omega_leastBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.finite_subset_omega_leastBound
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.finiteSubsets_omega_injects_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.finiteSubsets_omega_injects_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.product_injects_of_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.product_injects_of_right
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaHistory_labels_inject_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaHistory_labels_inject_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaHistory_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaHistory_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaSuccessor_all_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSquareCountable.omegaSuccessor_all_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalOmegaSuccessorProposalRecursion.exists_omegaSuccessor_goodProposalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOmegaSuccessorProposalRecursion.exists_omegaSuccessor_goodProposalRecursion
