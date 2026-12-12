@@ -268,6 +268,14 @@ import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
 
 /--
+info: 'OAI.PartitionConsistency.InternalFixedOrderMinimal.pastProjection_and_choice_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedOrderMinimal.pastProjection_and_choice_unique
+
+/--
 info: 'OAI.PartitionConsistency.InternalCanonicalBasisProjection.coordinateProjection_unique' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

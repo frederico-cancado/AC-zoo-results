@@ -10,7 +10,7 @@ open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains Intern
 open InternalFunctionVectorSpace InternalProjectionLinearity InternalPastBlockProjections InternalFunctionSpaces
 open InternalBasisCoordinates InternalLinearBasis InternalIndependentSubsets InternalOrdinalRecursion
 open InternalLeastDependentSubset InternalMinimalDependentDeletion InternalFirstDependentFormula
-open InternalSortedFiniteSubsets InternalWellOrderCodes
+open InternalSortedFiniteSubsets InternalWellOrderCodes InternalCanonicalBasisProjection InternalWordOperations
 open InternalNormalizedProposalStep InternalZeroWordFold InternalBasisSupportMap InternalLinearKernelDependence
 open InternalIndependentImageKernel InternalWordFold InternalBasisCoefficientGraph InternalLinearSpan
 open InternalSourceBlockEligibility InternalPointReachabilitySystem InternalPowerSets InternalCompressedCharacters InternalFiniteGraphReachability
@@ -49,6 +49,10 @@ theorem exists_fixedOrder_minimalPastDependence (model : Models E ZF)
     ∃ selected projection projected chosen point reduced restricted image,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
       (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
         SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
@@ -68,7 +72,7 @@ theorem exists_fixedOrder_minimalPastDependence (model : Models E ZF)
       (∀ v, E v image ↔ ∃ i, E i reduced ∧ EdgeSpec E restricted i v) ∧
       Realize E ![restricted, reduced, vectors] (injection 0 1 2) ∧
       Independent E w scalars vectors image scalarZero zero alphabet eval := by
-  obtain ⟨selected, projection, projected, family, selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, familySpec, dependent⟩ :=
+  obtain ⟨selected, projection, projected, family, selectedSpec, linear, coordinateWitness, kernelAvoids, projectedMap, projectedSpec, familySpec, dependent⟩ :=
     exists_dependent_pastBlockProjection E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
       disjoint originalMap ordinalTheta obstruction
   obtain ⟨chosen, ⟨chosenFormula, chosenIn, chosenDependent, first⟩, _⟩ :=
@@ -90,7 +94,7 @@ theorem exists_fixedOrder_minimalPastDependence (model : Models E ZF)
     leastDependent_deletion_independent E model omegaSpec finiteSpec sortedSpec sizesMap sizeSpec chosenIn chosenSize
       pointIn projectedOn noSmaller
   exact ⟨selected, projection, projected, chosen, point, reduced, restricted, image,
-    selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, chosenFormula, uniqueFormula,
+    selectedSpec, linear, coordinateWitness, kernelAvoids, projectedMap, projectedSpec, chosenFormula, uniqueFormula,
     chosenData.1, chosenData.2, chosenDependent, firstPoint, reducedSpec, history, imageSpec, restrictedInj, independent⟩
 
 theorem exists_fixedOrder_normalized_freshEigenvector (model : Models E ZF)
@@ -129,6 +133,11 @@ theorem exists_fixedOrder_normalized_freshEigenvector (model : Models E ZF)
     ∃ selected projection projected chosen point generating pivot vector graph support,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
+      Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
       Realize E (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc
@@ -152,7 +161,7 @@ theorem exists_fixedOrder_normalized_freshEigenvector (model : Models E ZF)
         (E i character → output = vector) ∧ (¬ E i character → output = zero) := by
   have originalMap := ((realize_injection E ![original, theta, vectors] 0 1 2).mp originalInj).1
   obtain ⟨selected, projection, projected, chosen, point, reduced, restricted, image,
-    selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite,
+    selectedSpec, linear, coordinateWitness, kernelAvoids, projectedMap, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite,
     chosenDependent, pointFirst, reducedSpec, history, imageSpec, restrictedInj, imageIndependent⟩ :=
     exists_fixedOrder_minimalPastDependence E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
       disjoint originalMap ordinalTheta obstruction finiteSpec sortedSpec sizesMap sizeSpec order sizeFirst
@@ -197,7 +206,7 @@ theorem exists_fixedOrder_normalized_freshEigenvector (model : Models E ZF)
   have eigen := bitEigen_on_span E model omegaSpec field space setup familyLinear
     (fun i op b hi hop hb => eigenGenerators i op b hi hop (generatingSub b hb)) span
   exact ⟨selected, projection, projected, chosen, point, generating, pivot, vector, graph, support, selectedSpec,
-    linear, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite, chosenDependent, pointFirst, generatingSpec, pivotEdge,
+    linear, coordinateWitness, projectedMap, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite, chosenDependent, pointFirst, generatingSpec, pivotEdge,
     normalized, unique, nonzero, basisGraphSpec, supportSpec, supportFinite, supportNonempty, avoids, eigen⟩
 
 theorem exists_fixedOrder_normalized_freshEligibleBlock (model : Models E ZF)
@@ -265,6 +274,9 @@ theorem exists_fixedOrder_normalized_freshEligibleBlock (model : Models E ZF)
     ∃ selected projection projected chosen point generating pivot vector graph support edges block,
       (∀ b, E b selected ↔ ∃ j old, E j previous ∧ EdgeSpec E blocks j old ∧ E b old) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection ∧
+      Realize E ![previous, blocks, selected] pastBlockUnion ∧
+      Realize E ![original, projection, theta, vectors, projected] projectedFamily ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
       Realize E (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc
@@ -291,7 +303,7 @@ theorem exists_fixedOrder_normalized_freshEligibleBlock (model : Models E ZF)
       (∀ j old b, E j previous → EdgeSpec E blocks j old → E b old → ¬ E b block) ∧
       ∀ b, E b block → ∃ eligible, EdgeSpec E eligibles b eligible ∧ E character eligible := by
   obtain ⟨selected, projection, projected, chosen, point, generating, pivot, vector, graph, support, selectedSpec,
-    linear, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite, chosenDependent, pointFirst, generatingSpec, pivotEdge,
+    linear, coordinateWitness, projectedMap, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite, chosenDependent, pointFirst, generatingSpec, pivotEdge,
     normalized, unique, nonzero, graphSpec, supportSpec, supportFinite, supportNonempty, avoids, eigen⟩ :=
     exists_fixedOrder_normalized_freshEigenvector E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
       disjoint originalInj fullSpec fullIndependent ordinalTheta obstruction finiteIndexSpec sortedSpec sizesMap sizeSpec order sizeFirst
@@ -301,16 +313,67 @@ theorem exists_fixedOrder_normalized_freshEligibleBlock (model : Models E ZF)
       projection pivot vector).mp normalized
     obtain ⟨code, coefficients, combination, fold⟩ := normalizedMeaning.1
     exact wordFold_result_mem E fold
+  obtain ⟨constructedCoeff, constructedOn, constructedSpec, coordinateFormula⟩ := coordinateWitness
+  have coeffOn := ((realize_mapsTo E ![coefficientMap, vectors, finiteSpace] 0 1 2).mp coeffMap).1
+  have sameCoeff : constructedCoeff = coefficientMap := functionGraph_ext E model constructedOn coeffOn fun v g =>
+    (constructedSpec v g).trans (coeffSpec v g).symm
+  subst constructedCoeff
   have graphEdge := (coeffSpec vector graph).mpr ⟨vectorIn, graphSpec⟩
   obtain ⟨edges, block, edgeSpec, finite, nonempty, blockSpec, blockSupport, eligible⟩ :=
     exists_eligible_sourceCharacterBlock E model omegaSpec field space setup basisSpec finiteSpec coeffMap coeffSpec
       familyLinear vectorIn graphEdge supportSpec nonzero eigen supportsOn supportsSpec pairCart transitionSpec system
       subsetsSpec characterOn characterSpec powersOn powersSpec stagesOn stagesSpec eligibleOn eligibleSpec characterIn
   refine ⟨selected, projection, projected, chosen, point, generating, pivot, vector, graph, support, edges, block,
-    selectedSpec, linear, projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite, pointFirst, generatingSpec, pivotEdge, normalized, unique, nonzero, graphSpec, supportSpec,
+    selectedSpec, linear, coordinateFormula, (realize_pastBlockUnion E previous blocks selected).mpr selectedSpec,
+    (realize_projectedFamily E original projection theta vectors projected).mpr ⟨projectedMap, projectedSpec⟩,
+    projectedSpec, chosenFormula, chosenUnique, chosenSub, chosenFinite, pointFirst, generatingSpec, pivotEdge, normalized, unique, nonzero, graphSpec, supportSpec,
     edgeSpec, finite, nonempty, blockSpec, blockSupport, ?_, eligible⟩
   intro j old b hj oldEdge bOld bBlock
   exact avoids j old b hj oldEdge bOld (blockSupport b bBlock)
+
+/-- The history union, its coordinate projection, its projected family, and
+the fixed-order dependent-set selection are jointly unique. -/
+theorem pastProjection_and_choice_unique (model : Models E ZF)
+    {w scalars vectors basis scalarZero zero alphabet eval finiteSpace coefficientMap
+      previous blocks original theta finiteSets priority fallback
+      selected projection projected chosen otherSelected otherProjection otherProjected otherChosen : M}
+    (coeffInj : Realize E ![coefficientMap, vectors, finiteSpace] (injection 0 1 2))
+    (finiteMaps : ∀ g, E g finiteSpace → Realize E ![g, basis, scalars] (mapsTo 0 1 2))
+    (order : WellOrderCode E finiteSets priority)
+    (firstUnion : Realize E ![previous, blocks, selected] pastBlockUnion)
+    (firstProjection : Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection)
+    (firstFamily : Realize E ![original, projection, theta, vectors, projected] projectedFamily)
+    (firstChosen : Realize E (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc
+      ![w, scalars, vectors, scalarZero, zero, alphabet, eval, projected] finiteSets) priority) fallback) chosen)
+      (firstOrDefault indexedDependent))
+    (otherUnion : Realize E ![previous, blocks, otherSelected] pastBlockUnion)
+    (otherProjectionFormula : Realize E ![basis, scalarZero, otherSelected, vectors, coefficientMap, otherProjection] coordinateProjection)
+    (otherFamily : Realize E ![original, otherProjection, theta, vectors, otherProjected] projectedFamily)
+    (otherChosenFormula : Realize E (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc
+      ![w, scalars, vectors, scalarZero, zero, alphabet, eval, otherProjected] finiteSets) priority) fallback) otherChosen)
+      (firstOrDefault indexedDependent)) :
+    otherSelected = selected ∧ otherProjection = projection ∧ otherProjected = projected ∧ otherChosen = chosen := by
+  have selectedEq : otherSelected = selected := model_extensionality E model fun b =>
+    ((realize_pastBlockUnion E previous blocks otherSelected).mp otherUnion b).trans
+      (((realize_pastBlockUnion E previous blocks selected).mp firstUnion b).symm)
+  subst otherSelected
+  have projectionEq : otherProjection = projection := coordinateProjection_unique E model coeffInj finiteMaps
+    ((realize_coordinateProjection E _ _ _ _ _ _).mp otherProjectionFormula)
+    ((realize_coordinateProjection E _ _ _ _ _ _).mp firstProjection)
+  subst otherProjection
+  obtain ⟨firstMap, firstEdges⟩ := (realize_projectedFamily E original projection theta vectors projected).mp firstFamily
+  obtain ⟨otherMap, otherEdges⟩ := (realize_projectedFamily E original projection theta vectors otherProjected).mp otherFamily
+  have firstOn := ((realize_mapsTo E ![projected, theta, vectors] 0 1 2).mp firstMap).1
+  have otherOn := ((realize_mapsTo E ![otherProjected, theta, vectors] 0 1 2).mp otherMap).1
+  have projectedEq : otherProjected = projected := functionGraph_ext E model otherOn firstOn fun i v =>
+    (otherEdges i v).trans (firstEdges i v).symm
+  subst otherProjected
+  obtain ⟨_, _, unique⟩ := existsUnique_firstOrDefault E model indexedDependent
+    ![w, scalars, vectors, scalarZero, zero, alphabet, eval, projected] (fallback := fallback) order
+  have chosenEq := (unique otherChosen otherChosenFormula).trans (unique chosen firstChosen).symm
+  exact ⟨rfl, rfl, rfl, chosenEq⟩
+
+#print axioms pastProjection_and_choice_unique
 
 #print axioms exists_fixedOrder_normalized_freshEligibleBlock
 

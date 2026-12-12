@@ -1,6 +1,7 @@
 import InternalProjectedLabelFibers
 import InternalBasisLinearProjection
 import InternalProjectedEigenCompression
+import InternalCanonicalBasisProjection
 
 /-! Project indexed vectors onto the union of earlier finite blocks. -/
 
@@ -10,6 +11,7 @@ open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains Intern
 open InternalSetOperations InternalWordFold InternalFunctionVectorSpace InternalFunctionSpaces InternalLinearBasis
 open InternalBasisCoordinates InternalProjectionLinearity InternalBasisLinearProjection InternalIndependentSubsets
 open InternalProjectedLabelFibers InternalProjectedEigenCompression
+open InternalCanonicalBasisProjection
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -102,6 +104,10 @@ theorem exists_dependent_pastBlockProjection (model : Models E ZF)
     ∃ selected projection projected family,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
       (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
         SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
@@ -131,7 +137,10 @@ theorem exists_dependent_pastBlockProjection (model : Models E ZF)
     have zeroCoefficient := (law vector zero graph zeroGraph kernel graphEdge zeroEdge b a).mpr
       ⟨bBasis, .inl ⟨bSelected, aEdge⟩⟩
     exact aNonzero (zeroVector_coefficient_zero E model omegaSpec field space setup basisSpec zeroGraphSpec zeroCoefficient)
-  exact ⟨selected, projection, projected, family, selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, familySpec, notIndependent⟩
+  have coeffOn := ((realize_mapsTo E ![coefficientMap, vectors, finiteSpace] 0 1 2).mp coeffMap).1
+  have projectionFormula := (realize_coordinateProjection E basis scalarZero selected vectors coefficientMap projection).mpr ⟨linear.1, law⟩
+  exact ⟨selected, projection, projected, family, selectedSpec, linear, ⟨coefficientMap, coeffOn, coeffSpec, projectionFormula⟩,
+    kernelAvoids, projectedMap, projectedSpec, familySpec, notIndependent⟩
 
 #print axioms exists_dependent_pastBlockProjection
 
