@@ -69,6 +69,7 @@ import InternalFiniteCoordinateIndependence
 import InternalFiniteCoordinateSpanning
 import InternalCoordinateCoefficientValues
 import InternalUniformCoordinateSupportGroups
+import InternalFiniteLinearSortedSupports
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3435,3 +3436,35 @@ info: 'OAI.PartitionConsistency.InternalUniformCoordinateSupportGroups.exists_un
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalUniformCoordinateSupportGroups.exists_uniform_coordinateSupportGroups
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.finite_linear_restriction_wellOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.finite_linear_restriction_wellOrder
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.exists_unique_linearSortedCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.exists_unique_linearSortedCode
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.exists_linearSortedSupportCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.exists_linearSortedSupportCodes
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.codedDomain_has_sortedSupportCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.codedDomain_has_sortedSupportCodes

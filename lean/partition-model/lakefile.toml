@@ -17,6 +17,9 @@ name = "InternalCoordinateCoefficientValues"
 [[lean_lib]]
 name = "InternalUniformCoordinateSupportGroups"
 
+[[lean_lib]]
+name = "InternalFiniteLinearSortedSupports"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
