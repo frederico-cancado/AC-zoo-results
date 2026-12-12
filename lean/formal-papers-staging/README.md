@@ -16,6 +16,10 @@
 | Fixed-field basis hypothesis implies Choice | The external [first-order ZF derivation](https://github.com/frederico-cancado/AC-zoo-results/blob/876aef6f3906e23958a1be80bdbda3ccd0a4f7bc/lean/partition-model/InternalFixedFieldChoiceComplete.lean) is checked in the AC ZOO development. | Its 486-module dependency chain compiled under Lean 4.36 in an isolated compatibility test; the namespaced standalone port and package verification remain incomplete. |
 | Choice implies the fixed-field basis hypothesis | Not yet established as a named first-order theorem in the external package. | Not yet formalized. |
 
+## Typed intermediate results
+
+The checked typed declarations are in `Papers.cancado_fixed_field_bases.ACZoo.FixedFieldLinear`. `exists_allocated_product_blocks` and `finsupp_extends_of_binary_embedding` cover the supplied product-basis allocation and splitting inputs; `exists_section_of_subset_embedding` constructs the corresponding section; and `exists_powerset_enumeration_of_bases` obtains the enumeration under its displayed ambient hypotheses. These are intermediate Mathlib results using Lean’s classical metatheory, not first-order ZF derivations.
+
 ## Formalization Notes
 
 The external derivation uses first-order model semantics and completeness over a formal ZF theory; it is not a direct Lean theorem about Mathlib vector spaces in the ambient classical metatheory. Its guarded axiom report is documented in the [statement audit](https://github.com/frederico-cancado/AC-zoo-results/blob/lean/archive-formalizations/lean/FIXED_FIELD_AUDIT.md). The correspondence between the set-language encoding and the manuscript's ordinary mathematical statement, the converse, and a nontrivial witness still need review.
