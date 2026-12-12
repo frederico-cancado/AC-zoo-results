@@ -15,6 +15,7 @@ import InternalUniformCharacterHartogsProductProposals
 import InternalConstructedCharacterHartogsProposals
 import InternalLeastOwnerHartogs
 import InternalOrderedOwnerAllocation
+import InternalProposalAllocationLanguage
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3018,3 +3019,43 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOrderedOwnerAllocation.exists_allocatedBlocks_ordinalCharacters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOrderedOwnerAllocation.exists_allocatedBlocks_ordinalCharacters
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.realize_earlier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.realize_earlier
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.realize_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.realize_block
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.realize_better' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.realize_better
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.exists_proposalCharacterProjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.exists_proposalCharacterProjection
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.exists_characterProposalGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.exists_characterProposalGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.characterProposals_of_uniformRuns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.characterProposals_of_uniformRuns
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.priorityAt_of_uniformRuns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.priorityAt_of_uniformRuns
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.allocation_of_uniformRuns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.allocation_of_uniformRuns
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.characterHartogs_of_absorption' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.characterHartogs_of_absorption
+
+/-- info: 'OAI.PartitionConsistency.InternalProposalAllocationLanguage.bases_allocate_of_character_absorption' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProposalAllocationLanguage.bases_allocate_of_character_absorption

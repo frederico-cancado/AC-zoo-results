@@ -1164,3 +1164,6 @@ name = "InternalLeastOwnerHartogs"
 
 [[lean_lib]]
 name = "InternalOrderedOwnerAllocation"
+
+[[lean_lib]]
+name = "InternalProposalAllocationLanguage"
