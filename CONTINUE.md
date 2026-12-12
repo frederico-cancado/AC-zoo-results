@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_fresh_uniform_eligible_block` and `exists_nonempty_freshVectorCandidates` passed with 9,346 jobs on the documented pins. The results assume the displayed nonembedding and other hypotheses; the candidate set has not been given a unique definable selection for ordinal recursion.
+
 - The partition-model `lake build Audit` including `exists_nonzero_bitEigenvector_avoiding_pastBlocks` passed with 9,344 jobs on the documented pins. It assumes the displayed ordinal nonembedding and does not construct the canonical normalized relation for recursion.
 
 - The partition-model `lake build Audit` including `exists_dependent_pastBlockProjection` passed with 9,343 jobs on the documented pins. The projection onto earlier blocks and its support coverage are constructed; the conclusion still assumes the ordinal nonembedding, and a finite normalized relation and proposal recursion remain open.

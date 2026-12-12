@@ -1,3 +1,4 @@
+import InternalFreshVectorCandidates
 import InternalLinearKernelDependence
 import InternalPastBlockProjections
 import InternalProjectedLabelFibers
@@ -2370,3 +2371,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.exists_nonzero_bitEigenvector_avoiding_pastBlocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.exists_nonzero_bitEigenvector_avoiding_pastBlocks
+
+/-- info: 'OAI.PartitionConsistency.InternalFreshEligibleBlocks.exists_fresh_eligible_sourceBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFreshEligibleBlocks.exists_fresh_eligible_sourceBlock
+
+/-- info: 'OAI.PartitionConsistency.InternalFreshEligibleBlocks.exists_fresh_uniform_eligible_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFreshEligibleBlocks.exists_fresh_uniform_eligible_block
+
+/-- info: 'OAI.PartitionConsistency.InternalFreshVectorCandidates.exists_freshVectorCandidates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFreshVectorCandidates.exists_freshVectorCandidates
+
+/-- info: 'OAI.PartitionConsistency.InternalFreshVectorCandidates.exists_nonempty_freshVectorCandidates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFreshVectorCandidates.exists_nonempty_freshVectorCandidates

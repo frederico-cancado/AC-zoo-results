@@ -1050,3 +1050,9 @@ name = "InternalPastBlockProjections"
 
 [[lean_lib]]
 name = "InternalLinearKernelDependence"
+
+[[lean_lib]]
+name = "InternalFreshEligibleBlocks"
+
+[[lean_lib]]
+name = "InternalFreshVectorCandidates"

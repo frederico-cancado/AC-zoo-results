@@ -30,6 +30,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_allocatedBlocks`](InternalBlockAllocation.lean) integrates the fixed point, offered points, ownership and Hartogs argument to construct an internal family of pairwise disjoint nonempty finite blocks contained in the supplied carrier, given `CharacterProposals` graphs and per-point priority well-orders satisfying its explicit hypotheses. The fixed-field product basis has not yet been shown to provide those hypotheses.
 
+[`exists_fresh_uniform_eligible_block`](InternalFreshEligibleBlocks.lean) obtains a fresh eligible block as a value of the uniform source-block map, subject to its displayed graph, eigenfamily, and nonembedding hypotheses. [`exists_nonempty_freshVectorCandidates`](InternalFreshVectorCandidates.lean) collects the possible fresh eigenvectors in a definable nonempty set. A unique normalized selection, the ordinal nonembedding, and the full recursion remain open.
+
 [`exists_nonzero_bitEigenvector_avoiding_pastBlocks`](InternalLinearKernelDependence.lean) extracts a nonzero common bit-eigenvector in the span of a supplied independent indexed eigenfamily, with finite nonempty support disjoint from the previous blocks, under its stated ordinal nonembedding and finite-block hypotheses. A definable normalized selection for the transfinite recursion and the nonembedding proof remain open.
 
 [`exists_dependent_pastBlockProjection`](InternalPastBlockProjections.lean) constructs the projection onto the union of earlier blocks and derives the conditional failure of indexed independence from the stated ordinal nonembedding. The nonembedding, a finite normalized relation, and the transfinite proposal recursion remain open.
