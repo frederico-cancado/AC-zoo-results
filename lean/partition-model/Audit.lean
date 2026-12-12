@@ -1,3 +1,4 @@
+import InternalCombinationSupportedSpan
 import InternalCombinationMaskSplit
 import InternalProductOfInjections
 import InternalEncodedSortedHistories
@@ -3944,3 +3945,27 @@ info: 'OAI.PartitionConsistency.InternalCombinationMaskSplit.combinationFold_spl
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalCombinationMaskSplit.combinationFold_split_indices
+
+/--
+info: 'OAI.PartitionConsistency.InternalCombinationSupportedSpan.combination_nonzeroTags_spanned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCombinationSupportedSpan.combination_nonzeroTags_spanned
+
+/--
+info: 'OAI.PartitionConsistency.InternalCombinationSupportedSpan.exists_taggedIndexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCombinationSupportedSpan.exists_taggedIndexSet
+
+/--
+info: 'OAI.PartitionConsistency.InternalCombinationSupportedSpan.combinationFold_split_taggedFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCombinationSupportedSpan.combinationFold_split_taggedFamily
