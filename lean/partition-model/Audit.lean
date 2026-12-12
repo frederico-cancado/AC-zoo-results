@@ -1,3 +1,4 @@
+import InternalOmegaProposalRecursion
 import InternalFinitePastDependence
 import InternalHartogsInitial
 import InternalProposalRecursion
@@ -271,6 +272,22 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalOmegaProposalRecursion.exists_omega_goodProposalRecursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOmegaProposalRecursion.exists_omega_goodProposalRecursion
+
+/--
+info: 'OAI.PartitionConsistency.InternalFinitePastDependence.exists_dependentPast_of_either' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFinitePastDependence.exists_dependentPast_of_either
 
 /--
 info: 'OAI.PartitionConsistency.InternalFinitePastDependence.omegaStage_dependence_at_finiteSubsetHartogs' depends on axioms: [propext,

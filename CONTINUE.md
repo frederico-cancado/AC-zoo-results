@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_omega_goodProposalRecursion` and `exists_dependentPast_of_either` passed with 9,360 jobs on the documented pins. The finite-dimensional argument is now connected to the proposal recursion, yielding an omega-indexed run of finite nonempty eligible blocks disjoint from earlier blocks in the manuscript's Hartogs setup, without a separate nonembedding assumption. Infinite stages, uniform character runs, final allocation and the full archive audit remain open.
+
 - The partition-model `lake build Audit` including `finitePast_dependence_at_finiteSubsetHartogs` and `omegaStage_dependence_at_finiteSubsetHartogs` passed with 9,359 jobs on the documented pins. A finite-dimensional argument gives dependence of the projected family at each internally finite stage under the displayed hypotheses. It does not yet discharge the existing recursion theorem's nonembedding hypothesis or cover infinite stages.
 
 - The partition-model `lake build Audit` including `hartogs_initial`, `omega_mem_finiteSubsetHartogs`, and `emptyStage_nonembedding` passed with 9,358 jobs on the documented pins. The proposal obstruction now follows from the manuscript's Hartogs construction for the empty first stage. Later stages still require the internal finite-subset cardinal bound; uniform character runs, allocation and the full archive audit remain open.

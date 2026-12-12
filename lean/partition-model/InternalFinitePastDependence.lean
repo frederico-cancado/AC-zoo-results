@@ -9,7 +9,8 @@ open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains Intern
 open InternalSetOperations InternalFiniteFamilyUnion InternalFiniteIndependentSpan InternalBasisSpanSupport
 open InternalWordFold InternalFunctionVectorSpace InternalFunctionSpaces InternalLinearBasis InternalBasisCoordinates
 open InternalIndependentSubsets InternalLinearSpan InternalProjectedLabelFibers InternalPastBlockProjections
-open InternalHartogsInitial InternalHartogs InternalFiniteSets
+open InternalHartogsInitial InternalHartogs InternalFiniteSets InternalProjectionLinearity
+open InternalCanonicalBasisProjection InternalProjectedEigenCompression
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -53,6 +54,13 @@ theorem exists_finitePast_dependentProjection (model : Models E ZF)
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       Realize E ![selected] finiteFormula ∧
       (∀ b, E b selected → E b basis) ∧
+      LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -92,8 +100,26 @@ theorem exists_finitePast_dependentProjection (model : Models E ZF)
     have finiteTheta := indexed_independent_in_finite_basisSpan_finite E model omegaSpec field space setup basisSpec finiteSpec
       coeffMap coeffSpec selectedFinite selectedSub independent span projectedIntoFamily
     exact thetaInfinite finiteTheta
-  exact ⟨selected, projection, projected, family, selectedSpec, selectedFinite, selectedSub,
-    projectedMap, projectedSpec, familySpec, dependent⟩
+  have kernelAvoids (vector graph support b : M)
+      (graphSpec : VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph)
+      (supportSpec : SupportSpec E basis scalarZero graph support) (kernel : EdgeSpec E projection vector zero)
+      (bSelected : E b selected) : ¬ E b support := by
+    intro bIn
+    obtain ⟨code, combGraph, fold⟩ := graphSpec
+    have vectorIn := InternalZeroWordFold.wordFold_result_mem E fold
+    have graphEdge := (coeffSpec vector graph).mpr ⟨vectorIn, code, combGraph, fold⟩
+    have coeffInfo := (realize_mapsTo E ![coefficientMap, vectors, finiteSpace] 0 1 2).mp coeffMap
+    obtain ⟨zeroGraph, zeroEdge, _⟩ := ((realize_functionOn E ![coefficientMap, vectors] 0 1).mp coeffInfo.1).2
+      zero space.additiveGroup.1
+    have zeroGraphSpec := ((coeffSpec zero zeroGraph).mp zeroEdge).2
+    obtain ⟨bBasis, a, aEdge, aNonzero⟩ := (supportSpec b).mp bIn
+    have zeroCoefficient := (law vector zero graph zeroGraph kernel graphEdge zeroEdge b a).mpr
+      ⟨bBasis, .inl ⟨bSelected, aEdge⟩⟩
+    exact aNonzero (zeroVector_coefficient_zero E model omegaSpec field space setup basisSpec zeroGraphSpec zeroCoefficient)
+  have coeffOn := ((realize_mapsTo E ![coefficientMap, vectors, finiteSpace] 0 1 2).mp coeffMap).1
+  have projectionFormula := (realize_coordinateProjection E basis scalarZero selected vectors coefficientMap projection).mpr ⟨linear.1, law⟩
+  exact ⟨selected, projection, projected, family, selectedSpec, selectedFinite, selectedSub, linear,
+    ⟨coefficientMap, coeffOn, coeffSpec, projectionFormula⟩, kernelAvoids, projectedMap, projectedSpec, familySpec, dependent⟩
 
 /-- In the manuscript's Hartogs setup, finite past blocks always give a
 dependent projection family. -/
@@ -117,6 +143,13 @@ theorem finitePast_dependence_at_finiteSubsetHartogs (model : Models E ZF)
     ∃ selected projection projected family,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       Realize E ![selected] finiteFormula ∧ (∀ b, E b selected → E b basis) ∧
+      LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -147,6 +180,13 @@ theorem omegaStage_dependence_at_finiteSubsetHartogs (model : Models E ZF)
     ∃ selected projection projected family,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       Realize E ![selected] finiteFormula ∧ (∀ b, E b selected → E b basis) ∧
+      LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -155,6 +195,53 @@ theorem omegaStage_dependence_at_finiteSubsetHartogs (model : Models E ZF)
         Independent E w scalars vectors family scalarZero zero alphabet eval) := by
   exact finitePast_dependence_at_finiteSubsetHartogs E model omegaSpec field space setup basisSpec blocksOn
     (omega_member_is_finite E model omegaSpec previousIn) blockFinite blockSub originalMap characterFiniteSpec product hartogs
+
+theorem exists_dependentPast_of_either (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      basis alphabet evalProduct eval theta previous blocks original : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
+    (blocksOn : Realize E ![blocks, previous] (functionOn 0 1))
+    (blockFinite : ∀ i block, E i previous → EdgeSpec E blocks i block → Realize E ![block] finiteFormula)
+    (blockSub : ∀ i block b, E i previous → EdgeSpec E blocks i block → E b block → E b basis)
+    (disjoint : ∀ i j bi bj c, E i previous → E j previous →
+      EdgeSpec E blocks i bi → EdgeSpec E blocks j bj → E c bi → E c bj → i = j)
+    (originalMap : Realize E ![original, theta, vectors] (mapsTo 0 1 2))
+    (ordinalTheta : Realize E ![theta] (ordinal 0))
+    (obstruction : (∀ finiteSets target,
+      (∀ a, E a finiteSets ↔ (∀ i, E i a → E i previous) ∧ Realize E ![a] finiteFormula) →
+      Realize E ![target, finiteSets, w] (cartesian 0 1 2) →
+      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2)) ∨
+      (Realize E ![previous] finiteFormula ∧ ¬ Realize E ![theta] finiteFormula)) :
+    ∃ selected projection projected family,
+      (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
+      LinearMapSpec E scalars vectors add action projection ∧
+      (∃ coefficientMap, Realize E ![coefficientMap, vectors] (functionOn 0 1) ∧
+        (∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector vectors ∧
+          VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph) ∧
+        Realize E ![basis, scalarZero, selected, vectors, coefficientMap, projection] coordinateProjection) ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
+      Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
+      (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
+        EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
+      (∀ v, E v family ↔ ∃ i, E i theta ∧ EdgeSpec E projected i v) ∧
+      ¬ (Realize E ![projected, theta, vectors] (injection 0 1 2) ∧
+        Independent E w scalars vectors family scalarZero zero alphabet eval) := by
+  rcases obstruction with nonembedding | ⟨previousFinite, thetaInfinite⟩
+  · exact exists_dependent_pastBlockProjection E model omegaSpec field space setup basisSpec blocksOn blockFinite
+      blockSub disjoint originalMap ordinalTheta nonembedding
+  · obtain ⟨selected, projection, projected, family, selectedSpec, _, _, linear, coeffWitness, kernelAvoids,
+      projectedMap, projectedSpec, familySpec, dependent⟩ :=
+      exists_finitePast_dependentProjection E model omegaSpec field space setup basisSpec blocksOn previousFinite
+        blockFinite blockSub originalMap thetaInfinite
+    exact ⟨selected, projection, projected, family, selectedSpec, linear, coeffWitness, kernelAvoids,
+      projectedMap, projectedSpec, familySpec, dependent⟩
+
+#print axioms exists_dependentPast_of_either
 
 #print axioms omegaStage_dependence_at_finiteSubsetHartogs
 

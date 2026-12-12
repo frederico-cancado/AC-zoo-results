@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+[`InternalOmegaProposalRecursion.exists_omega_goodProposalRecursion`](InternalOmegaProposalRecursion.lean) constructs an omega-indexed run of finite nonempty eligible blocks disjoint from earlier blocks in the manuscript's finite-subset Hartogs setup, without a separate nonembedding hypothesis. Its field, basis, graph and order assumptions remain explicit. Extending the result to the full Hartogs ordinal and completing the allocation remain open.
+
 [`InternalFinitePastDependence.omegaStage_dependence_at_finiteSubsetHartogs`](InternalFinitePastDependence.lean) proves dependence of the projected family at every stage in the model's omega by a finite-dimensional argument. It does not yet discharge the existing recursion theorem's nonembedding hypothesis or cover infinite stages.
 
 [`InternalHartogsInitial.emptyStage_nonembedding`](InternalHartogsInitial.lean) proves the proposal nonembedding for the empty first stage of the manuscript's finite-subset Hartogs construction. [`hartogs_initial`](InternalHartogsInitial.lean) and [`omega_mem_finiteSubsetHartogs`](InternalHartogsInitial.lean) establish the initiality and omega-containment facts used there. The internal finite-subset cardinal bound needed for later stages remains open.

@@ -1,3 +1,4 @@
+import InternalFinitePastDependence
 import InternalMinimalDependentDeletion
 import InternalFirstDependentFormula
 import InternalNormalizedProposalStep
@@ -9,7 +10,7 @@ namespace OAI.PartitionConsistency.InternalFixedOrderMinimal
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalFunctionVectorSpace InternalProjectionLinearity InternalPastBlockProjections InternalFunctionSpaces
 open InternalBasisCoordinates InternalLinearBasis InternalIndependentSubsets InternalOrdinalRecursion
-open InternalLeastDependentSubset InternalMinimalDependentDeletion InternalFirstDependentFormula
+open InternalLeastDependentSubset InternalMinimalDependentDeletion InternalFirstDependentFormula InternalFinitePastDependence
 open InternalSortedFiniteSubsets InternalWellOrderCodes InternalCanonicalBasisProjection InternalWordOperations
 open InternalNormalizedProposalStep InternalZeroWordFold InternalBasisSupportMap InternalLinearKernelDependence
 open InternalIndependentImageKernel InternalWordFold InternalBasisCoefficientGraph InternalLinearSpan
@@ -34,10 +35,11 @@ theorem exists_fixedOrder_minimalPastDependence (model : Models E ZF)
       EdgeSpec E blocks i bi → EdgeSpec E blocks j bj → E c bi → E c bj → i = j)
     (originalMap : Realize E ![original, theta, vectors] (mapsTo 0 1 2))
     (ordinalTheta : Realize E ![theta] (ordinal 0))
-    (obstruction : ∀ finiteSets target,
+    (obstruction : (∀ finiteSets target,
       (∀ a, E a finiteSets ↔ (∀ i, E i a → E i previous) ∧ Realize E ![a] finiteFormula) →
       Realize E ![target, finiteSets, w] (cartesian 0 1 2) →
-      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2))
+      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2)) ∨
+      (Realize E ![previous] finiteFormula ∧ ¬ Realize E ![theta] finiteFormula))
     (finiteSpec : ∀ s, E s finiteSets ↔ (∀ i, E i s → E i theta) ∧ Realize E ![s] finiteFormula)
     (sortedSpec : ∀ s code, EdgeSpec E sorted s code ↔ E s finiteSets ∧ SortedCode E w carrierOrder s code)
     (sizesMap : Realize E ![sizes, finiteSets, w] (mapsTo 0 1 2))
@@ -73,7 +75,7 @@ theorem exists_fixedOrder_minimalPastDependence (model : Models E ZF)
       Realize E ![restricted, reduced, vectors] (injection 0 1 2) ∧
       Independent E w scalars vectors image scalarZero zero alphabet eval := by
   obtain ⟨selected, projection, projected, family, selectedSpec, linear, coordinateWitness, kernelAvoids, projectedMap, projectedSpec, familySpec, dependent⟩ :=
-    exists_dependent_pastBlockProjection E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
+    exists_dependentPast_of_either E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
       disjoint originalMap ordinalTheta obstruction
   obtain ⟨chosen, ⟨chosenFormula, chosenIn, chosenDependent, first⟩, _⟩ :=
     existsUnique_firstDependent_of_indexedDependence E model omegaSpec projectedMap familySpec dependent finiteSpec order
@@ -115,10 +117,11 @@ theorem exists_fixedOrder_normalized_freshEigenvector (model : Models E ZF)
     (fullSpec : ∀ v, E v fullGenerating ↔ ∃ i, E i theta ∧ EdgeSpec E original i v)
     (fullIndependent : Independent E w scalars vectors fullGenerating scalarZero zero alphabet eval)
     (ordinalTheta : Realize E ![theta] (ordinal 0))
-    (obstruction : ∀ finiteSets target,
+    (obstruction : (∀ finiteSets target,
       (∀ a, E a finiteSets ↔ (∀ i, E i a → E i previous) ∧ Realize E ![a] finiteFormula) →
       Realize E ![target, finiteSets, w] (cartesian 0 1 2) →
-      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2))
+      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2)) ∨
+      (Realize E ![previous] finiteFormula ∧ ¬ Realize E ![theta] finiteFormula))
     (finiteSpec : ∀ s, E s finiteSets ↔ (∀ i, E i s → E i theta) ∧ Realize E ![s] finiteFormula)
     (sortedSpec : ∀ s code, EdgeSpec E sorted s code ↔ E s finiteSets ∧ SortedCode E w carrierOrder s code)
     (sizesMap : Realize E ![sizes, finiteSets, w] (mapsTo 0 1 2))
@@ -228,10 +231,11 @@ theorem exists_fixedOrder_normalized_freshEligibleBlock (model : Models E ZF)
     (fullSpec : ∀ v, E v fullGenerating ↔ ∃ i, E i theta ∧ EdgeSpec E original i v)
     (fullIndependent : Independent E w scalars vectors fullGenerating scalarZero zero alphabet eval)
     (ordinalTheta : Realize E ![theta] (ordinal 0))
-    (obstruction : ∀ finiteSets target,
+    (obstruction : (∀ finiteSets target,
       (∀ a, E a finiteSets ↔ (∀ i, E i a → E i previous) ∧ Realize E ![a] finiteFormula) →
       Realize E ![target, finiteSets, w] (cartesian 0 1 2) →
-      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2))
+      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2)) ∨
+      (Realize E ![previous] finiteFormula ∧ ¬ Realize E ![theta] finiteFormula))
     (finiteIndexSpec : ∀ s, E s finiteSets ↔ (∀ i, E i s → E i theta) ∧ Realize E ![s] finiteFormula)
     (sortedSpec : ∀ s code, EdgeSpec E sorted s code ↔ E s finiteSets ∧ SortedCode E w carrierOrder s code)
     (sizesMap : Realize E ![sizes, finiteSets, w] (mapsTo 0 1 2))

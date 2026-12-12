@@ -153,10 +153,11 @@ theorem existsUnique_fixedOrder_eligibleProposal (model : Models E ZF)
     (fullSpec : ∀ v, E v fullGenerating ↔ ∃ i, E i theta ∧ EdgeSpec E original i v)
     (fullIndependent : Independent E w scalars vectors fullGenerating scalarZero zero alphabet eval)
     (ordinalTheta : Realize E ![theta] (ordinal 0))
-    (obstruction : ∀ finiteSets target,
+    (obstruction : (∀ finiteSets target,
       (∀ a, E a finiteSets ↔ (∀ i, E i a → E i previous) ∧ Realize E ![a] finiteFormula) →
       Realize E ![target, finiteSets, w] (cartesian 0 1 2) →
-      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2))
+      ¬ ∃ f, Realize E ![f, theta, target] (injection 0 1 2)) ∨
+      (Realize E ![previous] finiteFormula ∧ ¬ Realize E ![theta] finiteFormula))
     (finiteIndexSpec : ∀ s, E s finiteSets ↔ (∀ i, E i s → E i theta) ∧ Realize E ![s] finiteFormula)
     (sortedSpec : ∀ s code, EdgeSpec E sorted s code ↔ E s finiteSets ∧ SortedCode E w carrierOrder s code)
     (sizesMap : Realize E ![sizes, finiteSets, w] (mapsTo 0 1 2))
