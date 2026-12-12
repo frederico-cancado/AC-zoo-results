@@ -1065,3 +1065,6 @@ name = "InternalLeastDependentSubset"
 
 [[lean_lib]]
 name = "InternalMinimalDependentDeletion"
+
+[[lean_lib]]
+name = "InternalIndependentImageKernel"

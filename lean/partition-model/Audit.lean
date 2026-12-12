@@ -1,3 +1,4 @@
+import InternalIndependentImageKernel
 import InternalMinimalDependentDeletion
 import InternalLeastDependentSubset
 import InternalFreshVectorCandidates
@@ -2457,3 +2458,39 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalMinimalDependentDeletion.exists_minimal_pastBlockDependence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalMinimalDependentDeletion.exists_minimal_pastBlockDependence
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.kernel_zero_of_independent_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.kernel_zero_of_independent_image
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.exists_restrictedGeneratorProjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.exists_restrictedGeneratorProjection
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.kernel_pivotCoefficient_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.kernel_pivotCoefficient_ne_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.kernel_pivotCoefficient_ne_zero_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.kernel_pivotCoefficient_ne_zero_of_graph
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.normalize_kernel_at_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.normalize_kernel_at_coordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.normalized_kernel_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.normalized_kernel_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.existsUnique_normalized_kernel_of_minimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.existsUnique_normalized_kernel_of_minimal
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.realize_normalizedKernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.realize_normalizedKernel
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.existsUnique_normalizedKernelFormula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.existsUnique_normalizedKernelFormula

@@ -30,6 +30,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_allocatedBlocks`](InternalBlockAllocation.lean) integrates the fixed point, offered points, ownership and Hartogs argument to construct an internal family of pairwise disjoint nonempty finite blocks contained in the supplied carrier, given `CharacterProposals` graphs and per-point priority well-orders satisfying its explicit hypotheses. The fixed-field product basis has not yet been shown to provide those hypotheses.
 
+[`existsUnique_normalizedKernelFormula`](InternalIndependentImageKernel.lean) proves existence and uniqueness of the first-order described kernel vector normalized to pivot coefficient one, under its displayed minimal-dependence and field hypotheses. Integration into the ordinal recursion and the nonembedding proof remain open.
+
 [`exists_minimal_pastBlockDependence`](InternalMinimalDependentDeletion.lean) obtains a finite dependent index set, its uniquely defined first index, and an injective independent image after deleting that index, under the displayed nonembedding and other hypotheses. The normalized coefficient relation and recursion remain open.
 
 [`exists_least_dependent_pastBlockSubset`](InternalLeastDependentSubset.lean) constructs a size-first well-order and selects a least-size dependent finite index set for the past-block projection, under the displayed nonembedding and other assumptions. Its finite-witness proof covers both a collision and an injective map with dependent image. The normalized dependence relation, its definable selection, and the nonembedding remain open.
