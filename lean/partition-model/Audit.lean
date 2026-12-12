@@ -24,6 +24,7 @@ import InternalBasisCoordinateIsomorphism
 import InternalConstructedBlockSplittingWithSpecs
 import InternalProductBasisIsomorphism
 import InternalProductCharacterRetraction
+import InternalHeterogeneousActions
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3135,3 +3136,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProductCharacterRetraction.bases_characterSpace_retracts_from_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProductCharacterRetraction.bases_characterSpace_retracts_from_product
+
+/-- info: 'OAI.PartitionConsistency.InternalHeterogeneousActions.exists_heterogeneousFiniteSupportAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalHeterogeneousActions.exists_heterogeneousFiniteSupportAction

@@ -1191,3 +1191,6 @@ name = "InternalProductBasisIsomorphism"
 
 [[lean_lib]]
 name = "InternalProductCharacterRetraction"
+
+[[lean_lib]]
+name = "InternalHeterogeneousActions"
