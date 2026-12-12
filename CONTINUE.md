@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- After refactoring [`empty_is_finite`](lean/partition-model/InternalAntichains.lean) to use explicit finite-variable environments, `lake build InternalAntichains` and `lake build Audit` both passed on the documented Lean 4.34.1 pins; the full guarded audit completed with 9,459 jobs. The theorem no longer needs its local 1,000,000-heartbeat override. Its statement and the scope of the archive results are unchanged.
+
 - The partition-model `lake build Audit` including `exists_basisCoordinateLinearIsomorphism` and `bases_characterSpace_retracts_from_product` passed with 9,391 jobs on the documented pins. Under the encoded field-basis hypothesis, the finite-support space on an internal family of ordinal subsets is now a linear retract of a constructed function product. Product injectivity, coded section extraction, the final fixed-field implication, basis-encoding equivalence and the full archive audit remain open.
 
 - The partition-model `lake build Audit` including `bases_productBasis_with_allocatedSplitting` passed with 9,387 jobs on the documented pins. It retains the encoded basis of the constructed function product, allocated blocks inside that basis, and the resulting linear splitting of its finite-support space onto the original character family's finite-support space. The linear basis-coordinate isomorphism, product injectivity, coded section principle, fixed-field implication, basis-encoding equivalence and full archive audit remain open.

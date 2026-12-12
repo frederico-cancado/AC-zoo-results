@@ -130,22 +130,44 @@ private theorem mapsTo_of_empty {n : ℕ} (v : Fin n → M) (f a b : Fin n)
   · intro x _ hx _
     exact False.elim (domainEmpty x hx)
 
-set_option maxHeartbeats 1000000 in
+private theorem emptyInjectionAux (a w z : M) (emptyZ : EmptySpec E z) :
+    Realize E (Fin.snoc (Fin.snoc (Fin.snoc ![a] w) z) z) (injection 3 2 0) := by
+  rw [injection, realize_rename]
+  refine ⟨mapsTo_of_empty E _ 0 1 2 emptyZ emptyZ, ?_⟩
+  intro x _ _ hx
+  exact False.elim (emptyZ x hx)
+
+private theorem emptySurjectionAux (a w z : M)
+    (emptyZ : EmptySpec E z) (emptyA : EmptySpec E a) :
+    Realize E (Fin.snoc (Fin.snoc (Fin.snoc ![a] w) z) z) (surjection 3 2 0) := by
+  rw [surjection, realize_rename]
+  refine ⟨mapsTo_of_empty E _ 0 1 2 emptyZ emptyZ, ?_⟩
+  intro y hy
+  exact False.elim (emptyA y hy)
+
 theorem empty_is_finite (model : Models E ZF) {a : M} (ha : EmptySpec E a) :
     Realize E ![a] finiteFormula := by
   obtain ⟨w, hw, least⟩ := exists_omega E model
   obtain ⟨z, hz, emptyZ⟩ := hw.1
-  have atOmega : Realize E ![a, w] (omega 1) :=
-    (realize_omega E ![a, w] 1).mpr ⟨hw, least⟩
-  refine ⟨w, atOmega, z, hz, z, ?_, ?_⟩
-  · rw [injection, realize_rename]
-    refine ⟨mapsTo_of_empty E _ 0 1 2 emptyZ emptyZ, ?_⟩
-    intro x _ _ hx
-    exact False.elim (emptyZ x hx)
-  · rw [surjection, realize_rename]
-    refine ⟨mapsTo_of_empty E _ 0 1 2 emptyZ emptyZ, ?_⟩
-    intro y hy
-    exact False.elim (ha y hy)
+  let v1 : Fin 1 → M := ![a]
+  let v2 : Fin 2 → M := Fin.snoc v1 w
+  let v3 : Fin 3 → M := Fin.snoc v2 z
+  let v4 : Fin 4 → M := Fin.snoc v3 z
+  have omegaW : Realize E v2 (omega 1) := by
+    apply (realize_omega E v2 1).mpr
+    exact ⟨hw, least⟩
+  have inj : Realize E v4 (injection 3 2 0) := by
+    exact emptyInjectionAux E a w z emptyZ
+  have sur : Realize E v4 (surjection 3 2 0) := by
+    exact emptySurjectionAux E a w z emptyZ ha
+  have inside : Realize E v4 ((injection 3 2 0).conj (surjection 3 2 0)) := ⟨inj, sur⟩
+  have last : Realize E v3 (.ex ((injection 3 2 0).conj (surjection 3 2 0))) := ⟨z, inside⟩
+  have middle : Realize E v3 ((Formula.mem 2 1).conj
+      (.ex ((injection 3 2 0).conj (surjection 3 2 0)))) := ⟨hz, last⟩
+  have before : Realize E v2 ((omega 1).conj (.ex ((Formula.mem 2 1).conj
+      (.ex ((injection 3 2 0).conj (surjection 3 2 0)))))) := ⟨omegaW, z, middle⟩
+  change Realize E v1 finiteFormula
+  exact ⟨w, before⟩
 
 theorem realize_finiteSet {n : ℕ} (v : Fin n → M) (a : Fin n) :
     Realize E v (finiteSet a) ↔ Realize E ![v a] finiteFormula := by
