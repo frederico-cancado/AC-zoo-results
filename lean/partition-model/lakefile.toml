@@ -29,6 +29,9 @@ name = "InternalPivotRowNormalization"
 [[lean_lib]]
 name = "InternalFinitePivotWitnesses"
 
+[[lean_lib]]
+name = "InternalPivotEliminationOperation"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true

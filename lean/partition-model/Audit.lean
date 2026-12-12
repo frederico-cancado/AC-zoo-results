@@ -73,6 +73,7 @@ import InternalFiniteLinearSortedSupports
 import InternalCanonicalPivotCoordinates
 import InternalPivotRowNormalization
 import InternalFinitePivotWitnesses
+import InternalPivotEliminationOperation
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3535,3 +3536,27 @@ info: 'OAI.PartitionConsistency.InternalFinitePivotWitnesses.pivots_finite_of_fi
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFinitePivotWitnesses.pivots_finite_of_finiteSupportBound
+
+/--
+info: 'OAI.PartitionConsistency.InternalPivotEliminationOperation.existsUnique_pivotClear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPivotEliminationOperation.existsUnique_pivotClear
+
+/--
+info: 'OAI.PartitionConsistency.InternalPivotEliminationOperation.pivotClear_normalized_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPivotEliminationOperation.pivotClear_normalized_properties
+
+/--
+info: 'OAI.PartitionConsistency.InternalPivotEliminationOperation.exists_pivotClearOperation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPivotEliminationOperation.exists_pivotClearOperation
