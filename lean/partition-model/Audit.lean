@@ -70,6 +70,7 @@ import InternalFiniteCoordinateSpanning
 import InternalCoordinateCoefficientValues
 import InternalUniformCoordinateSupportGroups
 import InternalFiniteLinearSortedSupports
+import InternalCanonicalPivotCoordinates
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3468,3 +3469,35 @@ info: 'OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.codedDomain_h
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFiniteLinearSortedSupports.codedDomain_has_sortedSupportCodes
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.nonzero_has_leastCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.nonzero_has_leastCoordinate
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.exists_pivotCoordinateSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.exists_pivotCoordinateSet
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.pivotCoordinates_separate_subspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.pivotCoordinates_separate_subspace
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.normalizedPivotRow_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.normalizedPivotRow_unique

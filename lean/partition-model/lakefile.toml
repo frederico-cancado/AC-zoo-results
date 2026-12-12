@@ -20,6 +20,9 @@ name = "InternalUniformCoordinateSupportGroups"
 [[lean_lib]]
 name = "InternalFiniteLinearSortedSupports"
 
+[[lean_lib]]
+name = "InternalCanonicalPivotCoordinates"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
