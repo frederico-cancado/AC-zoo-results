@@ -158,9 +158,13 @@ theorem nonzero_has_nonzero_basisCoordinate (model : Models E ZF)
     (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
     (basisSpec : BasisSpec E w scalars vectors basis scalarZero zero alphabet eval)
     (vectorIn : E vector vectors) (nonzero : vector ≠ zero) :
-    ∃ basisVector coordinate value, E basisVector basis ∧
+    ∃ basisVector coordinate value coefficientMap, E basisVector basis ∧
       Realize E ![coordinate, vectors, scalars] (mapsTo 0 1 2) ∧
-      EdgeSpec E coordinate vector value ∧ value ≠ scalarZero := by
+      EdgeSpec E coordinate vector value ∧ value ≠ scalarZero ∧
+      (∀ x graph, EdgeSpec E coefficientMap x graph ↔ E x vectors ∧
+        VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval x graph) ∧
+      (∀ x result, EdgeSpec E coordinate x result ↔ E x vectors ∧
+        ∃ graph, EdgeSpec E coefficientMap x graph ∧ EdgeSpec E graph basisVector result) := by
   obtain ⟨code, coefficients, i, value, combination, fold, coefficientEdge, valueNonzero⟩ :=
     InternalBasisNonzero.basis_nonzero_has_nonzero_coefficient E model omegaSpec field space setup basisSpec vectorIn nonzero
   obtain ⟨n, tags, word, hn, coeffMap, tagsInj, wordMap, pair, terms⟩ := combination
@@ -179,7 +183,7 @@ theorem nonzero_has_nonzero_basisCoordinate (model : Models E ZF)
     exists_basisCoordinateFunction E model omegaSpec field space setup basisSpec basisIn
   have coeffEdge := (coeffSpec vector graph).mpr ⟨vectorIn, code, graphSpec, fold⟩
   have coordinateEdge := (coordinateSpec vector value).mpr ⟨vectorIn, graph, coeffEdge, graphEdge⟩
-  exact ⟨basisVector, coordinate, value, basisIn, coordinateMap, coordinateEdge, valueNonzero⟩
+  exact ⟨basisVector, coordinate, value, coefficientMap, basisIn, coordinateMap, coordinateEdge, valueNonzero, coeffSpec, coordinateSpec⟩
 
 #print axioms nonzero_has_nonzero_basisCoordinate
 

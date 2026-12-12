@@ -1234,3 +1234,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.combinationFold_scale_aligned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.combinationFold_scale_aligned
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.basisCoefficientGraph_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.basisCoefficientGraph_scale
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.basisCoordinate_preserves_scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.basisCoordinate_preserves_scalar
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.exists_linearBasisCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.exists_linearBasisCoordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.basis_linear_nonzero_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.basis_linear_nonzero_separation
