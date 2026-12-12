@@ -1,3 +1,4 @@
+import InternalFinitePastDependence
 import InternalHartogsInitial
 import InternalProposalRecursion
 import InternalProposalFormula
@@ -270,6 +271,30 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalFinitePastDependence.omegaStage_dependence_at_finiteSubsetHartogs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFinitePastDependence.omegaStage_dependence_at_finiteSubsetHartogs
+
+/--
+info: 'OAI.PartitionConsistency.InternalFinitePastDependence.finitePast_dependence_at_finiteSubsetHartogs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFinitePastDependence.finitePast_dependence_at_finiteSubsetHartogs
+
+/--
+info: 'OAI.PartitionConsistency.InternalFinitePastDependence.omega_member_is_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFinitePastDependence.omega_member_is_finite
 
 /--
 info: 'OAI.PartitionConsistency.InternalHartogsInitial.emptyStage_nonembedding' depends on axioms: [propext,

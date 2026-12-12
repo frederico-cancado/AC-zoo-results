@@ -1092,3 +1092,6 @@ name = "InternalProposalRecursion"
 
 [[lean_lib]]
 name = "InternalHartogsInitial"
+
+[[lean_lib]]
+name = "InternalFinitePastDependence"
