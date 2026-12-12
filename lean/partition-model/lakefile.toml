@@ -924,3 +924,6 @@ name = "InternalIndexedFiniteStages"
 
 [[lean_lib]]
 name = "InternalCharacterPriority"
+
+[[lean_lib]]
+name = "InternalUniformStageEligibility"

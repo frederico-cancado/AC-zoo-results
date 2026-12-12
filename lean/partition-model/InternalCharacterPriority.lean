@@ -31,11 +31,11 @@ theorem exists_characterPriority (model : Models E ZF)
   obtain ⟨tie, tieOrder⟩ := exists_order_of_subsetEmbedding E model ordinal powerSpec embeddingInj
   exact exists_priority_of_wellOrderedStages E model cart stagesOn finite paramOrder pointIn covered tieOrder
 
-private def eligibleAtPoint : Formula 4 :=
+def eligibleAtPoint : Formula 4 :=
   .ex (.ex (.ex ((Formula.mem 4 2).conj ((orderedPair 5 1 4).conj
     ((edge 0 5 6).conj (Formula.mem 3 6))))))
 
-private theorem realize_eligibleAtPoint (stages point parameters character : M) :
+theorem realize_eligibleAtPoint (stages point parameters character : M) :
     Realize E (Fin.snoc ![stages, point, parameters] character) eligibleAtPoint ↔
       ∃ parameter pair stage, E parameter parameters ∧ OrderedPairSpec E pair point parameter ∧
         EdgeSpec E stages pair stage ∧ E character stage := by

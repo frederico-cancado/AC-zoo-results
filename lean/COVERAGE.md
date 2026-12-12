@@ -15,7 +15,7 @@ For the fixed-field candidate, [`compressedCharacters_inject_into_coordinates`](
 
 [`exists_priority_of_wellOrderedStages`](partition-model/InternalIndexedFiniteStages.lean) combines finite stages with a supplied well-order of their parameters, coverage of the eligible set, and a linear tie-breaker to obtain a priority well-order. The word-family well-order and coverage are not discharged by that theorem.
 
-[`exists_priority_for_stageEligibleSet`](partition-model/InternalCharacterPriority.lean) constructs and well-orders the characters appearing in finite stages at one point, assuming the characters are subsets of an ordinal and the stage parameters are well-ordered. It constructs the tie-breaker. The word-family well-order, uniform family of priorities, and the source-component eligibility argument remain to be proved.
+[`exists_priority_for_stageEligibleSet`](partition-model/InternalCharacterPriority.lean) constructs and well-orders the characters appearing in finite stages at one point, assuming the characters are subsets of an ordinal and the stage parameters are well-ordered. It constructs the tie-breaker. [`exists_stageEligibleGraph`](partition-model/InternalUniformStageEligibility.lean) constructs one internal graph of these sets at all points. The word-family well-order, uniform family of priorities, and the source-component eligibility argument remain to be proved.
 
 ## October 7 complete research report
 

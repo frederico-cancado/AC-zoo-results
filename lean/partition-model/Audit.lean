@@ -1,3 +1,4 @@
+import InternalUniformStageEligibility
 import InternalCharacterPriority
 import InternalIndexedFiniteStages
 import InternalCompressedCharacterCardinality
@@ -1958,3 +1959,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCharacterPriority.exists_priority_for_stageEligibleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCharacterPriority.exists_priority_for_stageEligibleSet
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterPriority.realize_eligibleAtPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterPriority.realize_eligibleAtPoint
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformStageEligibility.exists_stageEligibleGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformStageEligibility.exists_stageEligibleGraph
