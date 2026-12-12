@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+[`InternalHartogsInitial.emptyStage_nonembedding`](InternalHartogsInitial.lean) proves the proposal nonembedding for the empty first stage of the manuscript's finite-subset Hartogs construction. [`hartogs_initial`](InternalHartogsInitial.lean) and [`omega_mem_finiteSubsetHartogs`](InternalHartogsInitial.lean) establish the initiality and omega-containment facts used there. The internal finite-subset cardinal bound needed for later stages remains open.
+
 [`InternalProposalRecursion.exists_goodProposalRecursion`](InternalProposalRecursion.lean) constructs an ordinal-indexed proposal run and verifies finite, nonempty, eligible blocks disjoint from earlier blocks. The theorem assumes the displayed nonembedding at every stage and its other field, basis, graph and order hypotheses. Deriving that nonembedding and assembling all characters and the final allocation remain open.
 
 [`InternalProposalFormula.realize_proposalFormula_iff_witness`](InternalProposalFormula.lean) encodes the semantic proposal predicate in first-order logic. [`existsUnique_totalProposalFormula`](InternalProposalFormula.lean) proves a unique value for arbitrary histories under its stated structural hypotheses, with a fallback when no proposal exists; [`uniqueOrDefault_correct_of_exists`](InternalProposalFormula.lean) checks that the fallback is bypassed when a proposal exists. The ordinal nonembedding, recursion and validity of the resulting histories remain open.

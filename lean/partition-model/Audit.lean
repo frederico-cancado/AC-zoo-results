@@ -1,3 +1,4 @@
+import InternalHartogsInitial
 import InternalProposalRecursion
 import InternalProposalFormula
 import InternalProposalTailUnique
@@ -269,6 +270,38 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalHartogsInitial.emptyStage_nonembedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalHartogsInitial.emptyStage_nonembedding
+
+/--
+info: 'OAI.PartitionConsistency.InternalHartogsInitial.finiteSubsetHartogs_not_injects_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalHartogsInitial.finiteSubsetHartogs_not_injects_countable
+
+/--
+info: 'OAI.PartitionConsistency.InternalHartogsInitial.finite_ordinals_below_finiteSubsetHartogs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalHartogsInitial.finite_ordinals_below_finiteSubsetHartogs
+
+/--
+info: 'OAI.PartitionConsistency.InternalHartogsInitial.hartogs_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalHartogsInitial.hartogs_initial
 
 /--
 info: 'OAI.PartitionConsistency.InternalProposalRecursion.exists_goodProposalRecursion' depends on axioms: [propext,

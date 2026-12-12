@@ -1089,3 +1089,6 @@ name = "InternalProposalFormula"
 
 [[lean_lib]]
 name = "InternalProposalRecursion"
+
+[[lean_lib]]
+name = "InternalHartogsInitial"
