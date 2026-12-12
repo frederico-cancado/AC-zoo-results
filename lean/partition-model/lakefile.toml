@@ -1257,3 +1257,6 @@ name = "InternalFiberSumFinite"
 
 [[lean_lib]]
 name = "InternalFiberSumMap"
+
+[[lean_lib]]
+name = "InternalFiberSumLinearity"
