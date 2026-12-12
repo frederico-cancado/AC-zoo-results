@@ -1,3 +1,4 @@
+import InternalFixedOrderMinimal
 import InternalFirstDependentFormula
 import InternalNormalizedProposalStep
 import InternalIndependentImageKernel
@@ -264,6 +265,30 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_minimalPastDependence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_minimalPastDependence
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_normalized_freshEigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_normalized_freshEigenvector
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_normalized_freshEligibleBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedOrderMinimal.exists_fixedOrder_normalized_freshEligibleBlock
 
 /--
 info: 'OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstOrDefault' depends on axioms: [propext,

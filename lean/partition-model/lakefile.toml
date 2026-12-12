@@ -1074,3 +1074,6 @@ name = "InternalNormalizedProposalStep"
 
 [[lean_lib]]
 name = "InternalFirstDependentFormula"
+
+[[lean_lib]]
+name = "InternalFixedOrderMinimal"
