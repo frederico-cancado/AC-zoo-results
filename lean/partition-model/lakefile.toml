@@ -993,3 +993,12 @@ name = "InternalFiniteGraphAncestors"
 
 [[lean_lib]]
 name = "InternalFiniteGraphSource"
+
+[[lean_lib]]
+name = "InternalGraphReachWordPath"
+
+[[lean_lib]]
+name = "InternalFiniteWordPathFamily"
+
+[[lean_lib]]
+name = "InternalSourceBlockWordFamilies"

@@ -1,3 +1,4 @@
+import InternalSourceBlockWordFamilies
 import InternalFiniteGraphSource
 import InternalCompressedPriorityFromBasis
 import InternalFixedWordsWellorderable
@@ -2185,3 +2186,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteGraphSource.exists_sourceBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteGraphSource.exists_sourceBlock
+
+/-- info: 'OAI.PartitionConsistency.InternalGraphReachWordPath.realize_wordReach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGraphReachWordPath.realize_wordReach
+
+/-- info: 'OAI.PartitionConsistency.InternalGraphReachWordPath.graphReach_has_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGraphReachWordPath.graphReach_has_word
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteWordPathFamily.finite_word_paths_have_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteWordPathFamily.finite_word_paths_have_family
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceBlockWordFamilies.finite_graph_reach_has_wordFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceBlockWordFamilies.finite_graph_reach_has_wordFamily
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceBlockWordFamilies.exists_sourceBlock_with_wordFamilies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceBlockWordFamilies.exists_sourceBlock_with_wordFamilies

@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including source-component finite word families passed with 9,328 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including the finite directed source-block construction passed with 9,325 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including `finiteWords_wellorderable` and ordinal-label compressed priorities passed with 9,322 jobs on the documented pins.
@@ -357,3 +359,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalFiniteWordsWellorderable.finiteWords_wellorderable` proves inside arbitrary ZF models that finite words over any well-orderable alphabet are well-orderable, including internally nonstandard finite lengths. `InternalFixedWordsLexOrder.exists_uniformFixedWordsLexOrder` supplies one comparison for all fixed-length slices, and `InternalWellOrderedStageFibers.exists_wellOrder_of_wellOrderedStageFibers` combines those slices by the internal length map. `InternalCompressedPriorityFromBasis.exists_uniformCompressedCharacterPriority_of_ordinal_labels` consequently constructs the compressed-stage eligibility and uniform priority graphs without assuming a word-family well-order. Source-component eligibility, long disjoint proposal lists, the allocation connection, the final choice implication, and wider archive coverage remain open.
 
 `InternalFiniteGraphSource.finite_graph_has_source` proves that any internally finite nonempty directed graph has a source-component vertex; `exists_sourceBlock` constructs the canonical nonempty finite union of source components and each component’s incoming-edge closure. `InternalFiniteGraphReachability` defines reachability through closed internal subsets, and `InternalFiniteGraphAncestors` constructs the finite ancestor-code graph used in the proof. The relation to labeled finite-word paths and the compressed-eigenvector and proposal arguments remains open.
+
+`InternalGraphReachWordPath.graphReach_has_word` connects graph reachability to finite labeled-word paths under the stated edge/transition correspondence. `InternalFiniteWordPathFamily.finite_word_paths_have_family` assembles finitely many such witnesses into a single internal finite word family. `InternalSourceBlockWordFamilies.exists_sourceBlock_with_wordFamilies` combines these results with the finite source-block construction. The connection between source-component compression and joint eigenvectors, long proposals, and the final choice implication remains open.
