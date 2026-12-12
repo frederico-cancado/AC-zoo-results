@@ -1,3 +1,4 @@
+import InternalLinearMapLetters
 import InternalLinearMapFold
 import InternalCompressedWitnessEigen
 import InternalCompressedLinearOperator
@@ -1699,3 +1700,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearMapFold.linearMap_preserves_alignedFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearMapFold.linearMap_preserves_alignedFold
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearMapLetters.exists_mappedLetterMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearMapLetters.exists_mappedLetterMap
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearMapLetters.exists_mappedCombinationFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearMapLetters.exists_mappedCombinationFold

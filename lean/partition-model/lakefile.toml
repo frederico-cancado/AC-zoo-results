@@ -819,3 +819,6 @@ name = "InternalLinearMapZero"
 
 [[lean_lib]]
 name = "InternalLinearMapFold"
+
+[[lean_lib]]
+name = "InternalLinearMapLetters"
