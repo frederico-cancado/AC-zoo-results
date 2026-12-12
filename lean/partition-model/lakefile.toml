@@ -1284,3 +1284,15 @@ name = "InternalSubspaceRetractTransport"
 
 [[lean_lib]]
 name = "InternalOrdinalBasisRetraction"
+
+[[lean_lib]]
+name = "InternalPointwiseTableUniqueness"
+
+[[lean_lib]]
+name = "InternalCodedFiniteSpaceInjective"
+
+[[lean_lib]]
+name = "InternalCodedBasisRetraction"
+
+[[lean_lib]]
+name = "InternalCodedKernelSection"

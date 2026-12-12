@@ -34,6 +34,7 @@ import InternalCoordinateTranspose
 import InternalProductMapExtension
 import InternalRetractMapExtension
 import InternalOrdinalBasisRetraction
+import InternalCodedKernelSection
 import InternalLinearMapKernel
 import InternalFiberSumGraph
 import InternalFiberSumMap
@@ -3312,3 +3313,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOrdinalBasisRetraction.bases_retract_subspace_with_ordinalSubsetBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOrdinalBasisRetraction.bases_retract_subspace_with_ordinalSubsetBasis
+
+/-- info: 'OAI.PartitionConsistency.InternalPointwiseTableUniqueness.pointwiseOperation_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointwiseTableUniqueness.pointwiseOperation_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalPointwiseTableUniqueness.pointwiseAction_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointwiseTableUniqueness.pointwiseAction_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedFiniteSpaceInjective.bases_codedFiniteSpace_has_extension_property' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedFiniteSpaceInjective.bases_codedFiniteSpace_has_extension_property
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedBasisRetraction.bases_retract_subspace_with_codedBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedBasisRetraction.bases_retract_subspace_with_codedBasis
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedKernelSection.codedKernelBasis_gives_codedSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedKernelSection.codedKernelBasis_gives_codedSection
