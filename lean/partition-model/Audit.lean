@@ -1,3 +1,4 @@
+import InternalLinearIsolator
 import InternalScalarVectorCancellation
 import InternalLinearMapLetters
 import InternalLinearMapFold
@@ -1717,3 +1718,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalScalarVectorCancellation.nonzero_scalar_action_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalScalarVectorCancellation.nonzero_scalar_action_eq_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalSingleTaggedFold.single_tagged_wordFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingleTaggedFold.single_tagged_wordFold
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearIsolator.isolator_forces_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearIsolator.isolator_forces_coefficient_zero
