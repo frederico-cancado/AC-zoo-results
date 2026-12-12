@@ -669,3 +669,9 @@ name = "InternalGeneratorCombination"
 
 [[lean_lib]]
 name = "InternalMappedGroupFold"
+
+[[lean_lib]]
+name = "InternalFiniteIndexedPadding"
+
+[[lean_lib]]
+name = "InternalIndependentCoefficientLaws"

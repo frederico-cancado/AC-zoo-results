@@ -1,3 +1,5 @@
+import InternalIndependentCoefficientLaws
+import InternalFiniteIndexedPadding
 import InternalMappedGroupFold
 import InternalSpanCoefficientSum
 import InternalLinearSpan
@@ -1342,3 +1344,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_padding_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_padding_invariant
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteIndexedPadding.indexedFold_as_labelFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteIndexedPadding.indexedFold_as_labelFold
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteIndexedPadding.finiteIndexedFold_zero_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteIndexedPadding.finiteIndexedFold_zero_extension
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentCoefficientLaws.independentCoefficientGraph_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentCoefficientLaws.independentCoefficientGraph_add
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentCoefficientLaws.independentCoefficientGraph_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentCoefficientLaws.independentCoefficientGraph_scale
