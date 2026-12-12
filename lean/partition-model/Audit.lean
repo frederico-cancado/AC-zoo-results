@@ -229,6 +229,7 @@ import InternalBlockExpansion
 import InternalFiniteFamilyUnion
 import HomogeneousInputs
 import InternalAntichains
+import InternalF2Witness
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4124,3 +4125,15 @@ info: 'OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.derives_fixedFi
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFixedFieldChoiceComplete.derives_fixedFieldBasisImpliesAC
+
+/-- info: 'OAI.PartitionConsistency.InternalF2Witness.two_field' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalF2Witness.two_field
+
+/--
+info: 'OAI.PartitionConsistency.InternalF2Witness.two_field_has_finiteSupportSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalF2Witness.two_field_has_finiteSupportSpace

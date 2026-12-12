@@ -2,6 +2,8 @@
 
 **Current status:** [`derives_fixedFieldBasisImpliesAC`](partition-model/InternalFixedFieldChoiceComplete.lean) derives the encoded fixed-field basis-to-Choice implication from first-order ZF, with standard Lean axioms in the metatheory. The encoding-to-manuscript correspondence and the converse direction of the manuscript’s equivalence need further verification; the full archive audit remains open. Later named results supersede historical notes below.
 
+[`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These results do not establish that every vector space has a basis, the converse implication, or full encoding correspondence.
+
 Source baseline for this register is AC-zoo-results commit [`74eb32d`](https://github.com/frederico-cancado/AC-zoo-results/tree/74eb32d5a90f63ab8896a0d6ad2cd91f6c50abaa). The [Weak Choice Atlas](https://github.com/frederico-cancado/weak-choice-atlas) is the companion catalogue. Its research entries cite these manuscripts and its standard entries cite the literature. A catalogue entry or data check does not establish a Lean proof.
 
 ## Source-block results and historical checkpoints

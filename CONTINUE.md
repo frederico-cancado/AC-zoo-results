@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The pinned `lake build InternalF2Witness` and guarded `lake build Audit` passed, the latter with 9,460 jobs. [`two_field`](lean/partition-model/InternalF2Witness.lean) explicitly realizes a two-element field table in the concrete `ZFSet` membership model, and `two_field_has_finiteSupportSpace` gives the corresponding finitely supported space for every internal coordinate set. Both use only the standard Lean metatheoretic axioms in their guarded checks. This does not establish the universal basis premise, the converse of the manuscript's claim, or full archive coverage.
+
 - After refactoring [`empty_is_finite`](lean/partition-model/InternalAntichains.lean) to use explicit finite-variable environments, `lake build InternalAntichains` and `lake build Audit` both passed on the documented Lean 4.34.1 pins; the full guarded audit completed with 9,459 jobs. The theorem no longer needs its local 1,000,000-heartbeat override. Its statement and the scope of the archive results are unchanged.
 
 - The partition-model `lake build Audit` including `exists_basisCoordinateLinearIsomorphism` and `bases_characterSpace_retracts_from_product` passed with 9,391 jobs on the documented pins. Under the encoded field-basis hypothesis, the finite-support space on an internal family of ordinal subsets is now a linear retract of a constructed function product. Product injectivity, coded section extraction, the final fixed-field implication, basis-encoding equivalence and the full archive audit remain open.

@@ -3,6 +3,9 @@ version = "0.1.0"
 defaultTargets = ["Audit"]
 
 [[lean_lib]]
+name = "InternalF2Witness"
+
+[[lean_lib]]
 name = "InternalFiniteSupportGroups"
 
 [[lean_lib]]

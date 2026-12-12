@@ -14,6 +14,10 @@ The manuscript states in pure ZF that for every commutative field `F` with `0 �
 
 The resulting object-language derivation is from ZF, without an AC axiom among its premises. The Lean proof uses the **standard Lean axioms** `propext`, `Classical.choice`, and `Quot.sound` in the metatheory, as recorded by guarded `#print axioms` checks in [`Audit.lean`](partition-model/Audit.lean). No `sorryAx` occurs in the audited named theorem's dependency footprint. The explicit natural-number proof-code witness is existentially obtained by completeness; the source does not publish a concrete numeral.
 
+## Concrete field witness
+
+[`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs an explicit two-element field table in the concrete `ZFSet` membership model, using Boolean XOR and conjunction. [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) applies the internal construction to give a finitely supported vector space for every internal coordinate set. Both declarations pass the guarded axiom audit with the standard Lean metatheoretic axioms. They do not establish the universal basis hypothesis, the converse implication, or a complete correspondence with the manuscript's informal structures.
+
 ## Proof correspondence and remaining checks
 
 The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:
@@ -22,8 +26,8 @@ The present formal proof uses a route through coded bases and sections. It need 
 2. [`codedSections_of_fixedFieldBases`](partition-model/InternalFixedFieldChoiceComplete.lean): the kernel construction and coded-basis retraction yield sections of surjections whose domains embed in ordinal powersets.
 3. [`AC_of_codedSections`](partition-model/InternalCodedSections.lean): the coded section principle yields internal AC.
 
-The compiled theorem is a strong formal result about the project's explicitly encoded structures. The repository has not yet completed an independent end-to-end faithfulness audit connecting every informal set-theoretic field, vector space, Hamel basis, and finite linear combination to these encodings. It has not established the manuscript's converse `AC ⇒ B(F)` as a named first-order theorem in this package, nor verified every other manuscript or archive result. A nontrivial internal field/space witness and independent mathematical review would strengthen a publication submission. The earlier historical notes about the forward implication being open refer to earlier checkpoints.
+The compiled theorem is a strong formal result about the project's explicitly encoded structures. The repository has not yet completed an independent end-to-end faithfulness audit connecting every informal set-theoretic field, vector space, Hamel basis, and finite linear combination to these encodings. It has not established the manuscript's converse `AC ⇒ B(F)` as a named first-order theorem in this package, nor verified every other manuscript or archive result. A witness for the universal basis hypothesis and independent mathematical review would strengthen a publication submission. The earlier historical notes about the forward implication being open refer to earlier checkpoints.
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). At checkpoint `876aef6`, `lake build Audit` completed with 9,459 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete two-element witness, `lake build Audit` completed with 9,460 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
