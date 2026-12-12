@@ -1,3 +1,4 @@
+import InternalProjectedLabelFibers
 import InternalSupportLabelRanks
 import InternalFiniteIndependentSpan
 import InternalUniformSourceBlocks
@@ -2315,3 +2316,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteIndependentSpan.indexed_independent_in_finite_basisSpan_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteIndependentSpan.indexed_independent_in_finite_basisSpan_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedLabelFibers.exists_indexedBasisSupports' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedLabelFibers.exists_indexedBasisSupports
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedLabelFibers.projected_labelFiber_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedLabelFibers.projected_labelFiber_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedLabelFibers.independent_projectedFamily_injects_into_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedLabelFibers.independent_projectedFamily_injects_into_labels
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedLabelFibers.independent_projectedFamily_has_labelRankInjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedLabelFibers.independent_projectedFamily_has_labelRankInjection
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedLabelFibers.no_indexed_independence_of_labelRank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedLabelFibers.no_indexed_independence_of_labelRank_obstruction
