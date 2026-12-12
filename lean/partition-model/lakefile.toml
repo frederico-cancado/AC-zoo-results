@@ -921,3 +921,6 @@ name = "InternalCompressedCharacterCardinality"
 
 [[lean_lib]]
 name = "InternalIndexedFiniteStages"
+
+[[lean_lib]]
+name = "InternalCharacterPriority"
