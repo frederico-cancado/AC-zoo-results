@@ -1002,3 +1002,15 @@ name = "InternalFiniteWordPathFamily"
 
 [[lean_lib]]
 name = "InternalSourceBlockWordFamilies"
+
+[[lean_lib]]
+name = "InternalLinearSpanAnnihilation"
+
+[[lean_lib]]
+name = "InternalProjectedEigenCompression"
+
+[[lean_lib]]
+name = "InternalSourceCompressionSpan"
+
+[[lean_lib]]
+name = "InternalSourceProjectionKernel"

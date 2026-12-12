@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including the no-incoming compression with a supplied spanned remainder passed with 9,332 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including source-component finite word families passed with 9,328 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including the finite directed source-block construction passed with 9,325 jobs on the documented pins.
@@ -361,3 +363,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalFiniteGraphSource.finite_graph_has_source` proves that any internally finite nonempty directed graph has a source-component vertex; `exists_sourceBlock` constructs the canonical nonempty finite union of source components and each component’s incoming-edge closure. `InternalFiniteGraphReachability` defines reachability through closed internal subsets, and `InternalFiniteGraphAncestors` constructs the finite ancestor-code graph used in the proof. The relation to labeled finite-word paths and the compressed-eigenvector and proposal arguments remains open.
 
 `InternalGraphReachWordPath.graphReach_has_word` connects graph reachability to finite labeled-word paths under the stated edge/transition correspondence. `InternalFiniteWordPathFamily.finite_word_paths_have_family` assembles finitely many such witnesses into a single internal finite word family. `InternalSourceBlockWordFamilies.exists_sourceBlock_with_wordFamilies` combines these results with the finite source-block construction. The connection between source-component compression and joint eigenvectors, long proposals, and the final choice implication remains open.
+
+`InternalLinearSpanAnnihilation.linearMap_kills_span` proves a linear map killing generators kills their internal finite span. `InternalProjectedEigenCompression` proves the zero-coordinate, nonzero-mask, disjoint-support kernel, and projected-eigenvector transfer lemmas. `InternalSourceProjectionKernel.compressedCharacter_of_noIncoming_with_spanned_omission` derives a compressed character from the stated no-incoming support-edge condition and an explicitly supplied decomposition with its omitted part in the appropriate span. Constructing that decomposition from the basis support, linking the actual transition graph, long proposal lists, and the final implication remain open.

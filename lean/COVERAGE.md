@@ -27,6 +27,8 @@ For the fixed-field candidate, [`compressedCharacters_inject_into_coordinates`](
 
 [`finite_graph_has_source` and `exists_sourceBlock`](partition-model/InternalFiniteGraphSource.lean) prove inside arbitrary ZF models that a finite nonempty directed graph has a nonempty finite union of source components, and construct each component with its no-incoming-edge property. Reachability is defined using closed internal subsets by [`exists_reachGraph`](partition-model/InternalFiniteGraphReachability.lean). [`exists_sourceBlock_with_wordFamilies`](partition-model/InternalSourceBlockWordFamilies.lean) connects the finite source block to finite labeled-word families, under its explicit correspondence between graph edges and labeled transitions. The compressed eigenvector argument remains to be proved.
 
+[`compressedCharacter_of_noIncoming_with_spanned_omission`](partition-model/InternalSourceProjectionKernel.lean) proves that a nonzero projected joint eigenvector realizes the compressed character, given the displayed no-incoming support-edge condition and a supplied decomposition whose omitted part is spanned by omitted generators. It uses [`linearMap_kills_span`](partition-model/InternalLinearSpanAnnihilation.lean) and [`mask_kills_of_disjoint_support`](partition-model/InternalProjectedEigenCompression.lean). Constructing that remainder from the basis support and connecting the actual transition graph remain to be proved.
+
 ## October 7 complete research report
 
 | Source section | Status |

@@ -1,3 +1,4 @@
+import InternalSourceProjectionKernel
 import InternalSourceBlockWordFamilies
 import InternalFiniteGraphSource
 import InternalCompressedPriorityFromBasis
@@ -2206,3 +2207,43 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSourceBlockWordFamilies.exists_sourceBlock_with_wordFamilies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSourceBlockWordFamilies.exists_sourceBlock_with_wordFamilies
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpanAnnihilation.linearMap_kills_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpanAnnihilation.linearMap_kills_span
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpanAnnihilation.linearMap_agrees_on_spanned_difference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpanAnnihilation.linearMap_agrees_on_spanned_difference
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedEigenCompression.zeroVector_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedEigenCompression.zeroVector_coefficient_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedEigenCompression.maskedVector_nonzero_of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedEigenCompression.maskedVector_nonzero_of_coefficient
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedEigenCompression.mask_kills_of_disjoint_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedEigenCompression.mask_kills_of_disjoint_support
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedEigenCompression.selectedCoefficients_eq_of_projection_equality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedEigenCompression.selectedCoefficients_eq_of_projection_equality
+
+/-- info: 'OAI.PartitionConsistency.InternalProjectedEigenCompression.compressedCharacter_of_projectedEigenvector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProjectedEigenCompression.compressedCharacter_of_projectedEigenvector
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceCompressionSpan.compressedCharacter_of_spanned_omission' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceCompressionSpan.compressedCharacter_of_spanned_omission
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceProjectionKernel.projected_operator_kills_omitted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceProjectionKernel.projected_operator_kills_omitted
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceProjectionKernel.compressedCharacter_of_noIncoming_with_spanned_omission' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceProjectionKernel.compressedCharacter_of_noIncoming_with_spanned_omission
