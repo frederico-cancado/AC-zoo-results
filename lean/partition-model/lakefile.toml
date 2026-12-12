@@ -873,3 +873,9 @@ name = "InternalRankOneLinearMap"
 
 [[lean_lib]]
 name = "InternalCoordinatePivotElimination"
+
+[[lean_lib]]
+name = "InternalBasisSpanSupport"
+
+[[lean_lib]]
+name = "InternalCoordinateSpanShrink"

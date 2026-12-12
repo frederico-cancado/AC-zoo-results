@@ -1,3 +1,4 @@
+import InternalCoordinateSpanShrink
 import InternalCoordinatePivotElimination
 import InternalRankOneLinearMap
 import InternalCompressedRankBridge
@@ -1835,3 +1836,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoordinatePivotElimination.exists_compressedCoordinateElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoordinatePivotElimination.exists_compressedCoordinateElimination
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisSpanSupport.basisSupported_spanned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisSpanSupport.basisSupported_spanned
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisSpanSupport.spanned_basis_supported' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisSpanSupport.spanned_basis_supported
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateSpanShrink.exists_compressedCoordinateSpanShrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateSpanShrink.exists_compressedCoordinateSpanShrink
