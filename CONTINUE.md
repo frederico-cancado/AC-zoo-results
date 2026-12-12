@@ -1,6 +1,6 @@
 # Continue the AC ZOO formalization
 
-**Reading the progress notes:** Later named results supersede earlier statements that a step remained open. The overall fixed-field choice implication and full archive audit remain unverified.
+**Current status:** [`derives_fixedFieldBasisImpliesAC`](lean/partition-model/InternalFixedFieldChoiceComplete.lean) derives the encoded fixed-field basis-to-Choice implication from first-order ZF, with standard Lean axioms in the metatheory. The encoding-to-manuscript correspondence and the converse direction of the manuscript’s equivalence need further verification; the full archive audit remains open. Later named results supersede historical notes below.
 
 Work in [AC-zoo-results](https://github.com/frederico-cancado/AC-zoo-results) on `lean/archive-formalizations`. Use `git log -1 --oneline` to identify the current checkpoint. Read the [coverage register](lean/COVERAGE.md), the [Lean build guide](lean/README.md), the package READMEs, and the [publishing and rights notes](PUBLISHING_AND_RIGHTS.md) before editing.
 

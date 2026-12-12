@@ -1,0 +1,29 @@
+# Fixed-field formalization: statement and evidence audit
+
+This note compares the 7 December 2026 manuscript, *Bases over one fixed field and the axiom of choice*, with the checked `partition-model` declarations. It does not certify novelty, peer review, or full archive coverage.
+
+## Headline claim
+
+The manuscript states in pure ZF that for every commutative field `F` with `0 ≠ 1`, every vector space over `F` has a Hamel basis if and only if AC holds. The checked target currently covers the **basis-to-AC direction**, expressed in the first-order membership language:
+
+- [`fixedFieldBasisImpliesAC`](partition-model/InternalFixedFieldBasis.lean) quantifies over field carrier and operation tables, requires [`fieldTable`](partition-model/InternalFields.lean) and [`basesForField`](partition-model/InternalFixedFieldBasis.lean), and concludes the set-language `AC` sentence.
+- [`realize_fieldTable`](partition-model/InternalFields.lean) identifies that field formula with the displayed `FieldTable` structure: the scalar laws, distinct zero and one, commutative multiplication, and inverses of nonzero scalars.
+- [`realize_vectorSpaceTable`](partition-model/InternalAlgebraFormulas.lean) and [`realize_linearBasis`](partition-model/InternalLinearBasis.lean) connect the formulas to the displayed internal operation-table and finite-combination specifications. In `BasisSpec`, vector zero and scalar zero are separate parameters. A combination uses an internal natural-number length, scalar coefficients, and injective generator tags; its value is an internal word fold.
+- [`realize_basesForField`](partition-model/InternalFixedFieldBasis.lean) identifies the formula with a hypothesis quantified over every internally presented vector-space table and valid combination setup over the same field. [`realize_fixedFieldBasisImpliesAC`](partition-model/InternalFixedFieldBasis.lean) exposes the final model-semantic statement.
+- [`realize_fixedFieldBasisImpliesAC_of_ZF`](partition-model/InternalFixedFieldChoiceComplete.lean) proves the target in every model of the project's first-order `ZF`; [`derives_fixedFieldBasisImpliesAC`](partition-model/InternalFixedFieldChoiceComplete.lean) obtains a finite first-order derivation from that theory by completeness. This is not merely a Mathlib theorem in a choice-using ambient universe: the conclusion and hypotheses are interpreted inside each membership model.
+
+The resulting object-language derivation is from ZF, without an AC axiom among its premises. The Lean proof uses the **standard Lean axioms** `propext`, `Classical.choice`, and `Quot.sound` in the metatheory, as recorded by guarded `#print axioms` checks in [`Audit.lean`](partition-model/Audit.lean). No `sorryAx` occurs in the audited named theorem's dependency footprint. The explicit natural-number proof-code witness is existentially obtained by completeness; the source does not publish a concrete numeral.
+
+## Proof correspondence and remaining checks
+
+The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:
+
+1. [`pointwiseFiniteSubspace_has_codedBasis`](partition-model/InternalCodedInheritedBasis.lean): from the encoded basis hypothesis, a closed inherited subspace of the indicated pointwise finite-support space has a basis coded by an ordinal powerset.
+2. [`codedSections_of_fixedFieldBases`](partition-model/InternalFixedFieldChoiceComplete.lean): the kernel construction and coded-basis retraction yield sections of surjections whose domains embed in ordinal powersets.
+3. [`AC_of_codedSections`](partition-model/InternalCodedSections.lean): the coded section principle yields internal AC.
+
+The compiled theorem is a strong formal result about the project's explicitly encoded structures. The repository has not yet completed an independent end-to-end faithfulness audit connecting every informal set-theoretic field, vector space, Hamel basis, and finite linear combination to these encodings. It has not established the manuscript's converse `AC ⇒ B(F)` as a named first-order theorem in this package, nor verified every other manuscript or archive result. A nontrivial internal field/space witness and independent mathematical review would strengthen a publication submission. The earlier historical notes about the forward implication being open refer to earlier checkpoints.
+
+## Reproduction
+
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). At checkpoint `876aef6`, `lake build Audit` completed with 9,459 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.

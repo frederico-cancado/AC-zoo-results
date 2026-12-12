@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+**Current status:** [`derives_fixedFieldBasisImpliesAC`](InternalFixedFieldChoiceComplete.lean) derives the encoded fixed-field basis-to-Choice implication from first-order ZF, under standard Lean axioms in the metatheory. The encoding’s correspondence to the manuscript and the converse direction still need verification. The following historical notes describe the status at their checkpoints.
+
 [`InternalProductCharacterRetraction.bases_characterSpace_retracts_from_product`](InternalProductCharacterRetraction.lean) checks that the finite-support space on an internal family of ordinal subsets is a linear retract of a constructed function product, under the encoded field-basis hypothesis. It uses [`exists_basisCoordinateLinearIsomorphism`](InternalBasisCoordinateIsomorphism.lean) and the allocated block splitting. Product injectivity, extraction of coded sections, the fixed-field implication and basis-encoding equivalence remain open.
 
 [`InternalProductBasisAllocation.bases_productBasis_with_allocatedSplitting`](InternalProductBasisAllocation.lean) retains the encoded basis of the actual function product and constructs disjoint allocated blocks in that basis, together with a linear splitting of its finite-support space onto the original character family's finite-support space. The theorem retains its encoded field and basis assumptions. It does not yet give the linear basis-coordinate isomorphism, product injectivity, the coded section principle, or the fixed-field implication to choice.
