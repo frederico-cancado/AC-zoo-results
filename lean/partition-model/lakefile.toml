@@ -666,3 +666,6 @@ name = "InternalSingletonCoefficientSum"
 
 [[lean_lib]]
 name = "InternalGeneratorCombination"
+
+[[lean_lib]]
+name = "InternalMappedGroupFold"

@@ -1,3 +1,4 @@
+import InternalMappedGroupFold
 import InternalSpanCoefficientSum
 import InternalLinearSpan
 import InternalNormalizeFunctional
@@ -1317,3 +1318,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSpanCoefficientSum.spanCoefficientSum_generator_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSpanCoefficientSum.spanCoefficientSum_generator_one
+
+/-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_eq_groupFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_eq_groupFold
+
+/-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.exists_mappedWordFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMappedGroupFold.exists_mappedWordFold
+
+/-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_reordering_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_reordering_invariant
+
+/-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_all_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_all_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_zero_suffix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_zero_suffix
+
+/-- info: 'OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_padding_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalMappedGroupFold.mappedFold_padding_invariant
