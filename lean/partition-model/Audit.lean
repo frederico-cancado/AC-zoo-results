@@ -1,3 +1,4 @@
+import InternalIdentityLinear
 import InternalLinearSeparator
 import InternalLinearComplement
 import InternalLinearIsolator
@@ -1748,3 +1749,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearSeparator.extend_isolator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearSeparator.extend_isolator
+
+/-- info: 'OAI.PartitionConsistency.InternalIdentityLinear.exists_identityLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIdentityLinear.exists_identityLinearMap

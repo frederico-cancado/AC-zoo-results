@@ -837,3 +837,6 @@ name = "InternalLinearComplement"
 
 [[lean_lib]]
 name = "InternalLinearSeparator"
+
+[[lean_lib]]
+name = "InternalIdentityLinear"
