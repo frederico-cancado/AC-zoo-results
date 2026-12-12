@@ -705,3 +705,12 @@ name = "InternalAllocatedBlockSplitting"
 
 [[lean_lib]]
 name = "InternalBasisSupportMap"
+
+[[lean_lib]]
+name = "InternalBasisTransitionGraph"
+
+[[lean_lib]]
+name = "InternalBasisTransitionFamily"
+
+[[lean_lib]]
+name = "InternalFiniteTransitionStep"

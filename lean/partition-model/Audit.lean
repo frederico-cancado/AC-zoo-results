@@ -1,3 +1,6 @@
+import InternalFiniteTransitionStep
+import InternalBasisTransitionFamily
+import InternalBasisTransitionGraph
 import InternalBasisSupportMap
 import InternalAllocatedBlockSplitting
 import InternalConstructedBlockSplitting
@@ -1446,3 +1449,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisSupportMap.exists_basisSupportMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisSupportMap.exists_basisSupportMap
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisTransitionGraph.exists_basisTransitionGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisTransitionGraph.exists_basisTransitionGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisTransitionFamily.exists_basisTransitionFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisTransitionFamily.exists_basisTransitionFamily
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisTransitionFamily.exists_basisTransitions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisTransitionFamily.exists_basisTransitions
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteTransitionStep.exists_finiteTransitionStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteTransitionStep.exists_finiteTransitionStep

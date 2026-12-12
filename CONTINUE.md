@@ -191,3 +191,11 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalAllocatedBlockSplitting.allocation_has_constructed_splitting` composes the internal allocation theorem with the constructed block splitting under the fixed-field basis hypothesis. It still assumes the supplied ordinal proposal graphs and per-point priority orders; constructing those from a basis and deriving choice remain open.
 
 `InternalBasisSupportMap.exists_basisSupportMap` constructs a single internal graph assigning each vector its finite set of nonzero basis coordinates, and proves the support of a nonzero vector is nonempty. This prepares, but does not construct, the finite proposal blocks used in the allocation argument.
+
+`InternalBasisTransitionGraph.exists_basisTransitionGraph` constructs, for a supplied internal self-map of a vector space, the function sending each basis element to the finite basis support of its image. This supplies one operator's finite transitions; the operator-family eligibility and proposal constructions remain open.
+
+`InternalBasisTransitionFamily.exists_basisTransitionFamily` constructs one internal transition graph for all operators in a supplied internal family and all basis elements; each transition set is a finite subset of the basis. The finite-word reachability, eligibility, and proposal construction remain open.
+
+`InternalBasisTransitionFamily.exists_basisTransitions` assembles the canonical support map and the simultaneous finite transition graph directly from an internal basis and a family of self-maps.
+
+`InternalFiniteTransitionStep.exists_finiteTransitionStep` constructs the union of all transitions under one label from a finite set and proves it is finite and contained in the state set. The iteration over internally finite words and the eligibility/proposal argument remain open.
