@@ -1353,3 +1353,6 @@ name = "InternalDisjointIndependentSpans"
 
 [[lean_lib]]
 name = "InternalIndexedSpanReplacement"
+
+[[lean_lib]]
+name = "InternalCanonicalRowSupportMap"

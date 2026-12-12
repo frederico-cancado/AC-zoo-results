@@ -1,3 +1,4 @@
+import InternalCanonicalRowSupportMap
 import InternalIndexedSpanReplacement
 import InternalDisjointIndependentSpans
 import InternalConstructedOmegaProposals
@@ -3784,3 +3785,11 @@ info: 'OAI.PartitionConsistency.InternalIndexedSpanReplacement.canonical_group_r
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndexedSpanReplacement.canonical_group_rows_same_span
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalRowSupportMap.exists_canonicalRowSupportMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalRowSupportMap.exists_canonicalRowSupportMap
