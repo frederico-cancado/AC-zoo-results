@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+[`InternalFiniteProducts.finite_subsets_of_finite`](InternalFiniteProducts.lean) and [`finite_cartesian`](InternalFiniteProducts.lean) establish internal finiteness of families of subsets of finite sets and products of finite sets. [`omega_rectangle_finite`](InternalFiniteProducts.lean) and [`finite_history_bounded_labels`](InternalFiniteProducts.lean) apply them to bounded ordinal rectangles and bounded label sets. These results do not yet prove the countability or infinite cardinal bound needed at infinite stages.
+
 [`InternalConstructedOmegaProposals.bases_construct_uniformOmegaProposals`](InternalConstructedOmegaProposals.lean) constructs the product and auxiliary graphs from the encoded field-basis hypothesis and a family of subsets of an internal ordinal. It gives uniform omega-indexed lists of finite nonempty blocks, disjoint within each character's list, together with well-orders of pointwise eligible characters. The Hartogs-length extension, allocation, fixed-field implication and basis-encoding equivalence remain open.
 
 [`InternalUniformProductProposals.exists_productUniformOmegaProposals`](InternalUniformProductProposals.lean) derives the per-character eigenfamily data from supplied product coordinate-unit and projection specifications, then constructs the uniform omega-length good proposal runs. Its field, basis, product, reachability, eligibility and graph specifications remain explicit hypotheses; the full Hartogs-length result and allocation remain open.

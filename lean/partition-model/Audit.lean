@@ -1,4 +1,5 @@
 import InternalConstructedOmegaProposals
+import InternalFiniteProducts
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2826,3 +2827,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalIndependentImageKernel.existsUnique_normalizedKernelFormula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalIndependentImageKernel.existsUnique_normalizedKernelFormula
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteProducts.finite_subsets_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteProducts.finite_subsets_of_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteProducts.finite_cartesian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteProducts.finite_cartesian
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteProducts.omega_rectangle_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteProducts.omega_rectangle_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteProducts.finite_history_bounded_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteProducts.finite_history_bounded_labels

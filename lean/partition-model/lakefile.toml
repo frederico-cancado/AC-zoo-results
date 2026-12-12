@@ -1116,3 +1116,6 @@ name = "InternalUniformProductProposals"
 
 [[lean_lib]]
 name = "InternalConstructedOmegaProposals"
+
+[[lean_lib]]
+name = "InternalFiniteProducts"
