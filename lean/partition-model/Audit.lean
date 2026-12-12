@@ -1,3 +1,4 @@
+import InternalNormalizedProposalStep
 import InternalIndependentImageKernel
 import InternalMinimalDependentDeletion
 import InternalLeastDependentSubset
@@ -262,6 +263,29 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedProposalStep.normalizedVector_nonzero' depends on axioms: [propext,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedProposalStep.normalizedVector_nonzero
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedProposalStep.exists_unique_normalized_freshEigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedProposalStep.exists_unique_normalized_freshEigenvector
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedProposalStep.exists_normalized_freshEligibleBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedProposalStep.exists_normalized_freshEligibleBlock
 
 /--
 info: 'OAI.PartitionConsistency.ConcreteSystem.consistent_homogeneousTarget' depends on axioms: [propext,

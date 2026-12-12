@@ -16,7 +16,7 @@ open InternalWordFold InternalLinearBasis InternalIndependentSubsets InternalInd
 open InternalFiniteSubsetSizeOrder InternalOrdinalRecursion InternalPowerSets InternalWellOrderCodes
 open InternalSortedFiniteSubsets InternalFiniteSets InternalSetOperations InternalCoordinateTags InternalFiniteRanges
 open InternalOrdinalBounds InternalOrdinalOrder InternalFiberOrdinalRanks InternalPastBlockProjections
-open InternalFunctionVectorSpace InternalProjectionLinearity
+open InternalFunctionVectorSpace InternalProjectionLinearity InternalFunctionSpaces InternalBasisCoordinates
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -306,6 +306,8 @@ theorem exists_least_dependent_pastBlockSubset (model : Models E ZF)
     ∃ selected projection projected family relation finiteSets sorted sizes priority chosen size,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -323,7 +325,7 @@ theorem exists_least_dependent_pastBlockSubset (model : Models E ZF)
         ¬ EdgeSpec E priority other chosen) ∧
       ∀ other smaller, E other finiteSets → IndexedDependent E w scalars vectors scalarZero zero alphabet eval projected other →
         EdgeSpec E sizes other smaller → ¬ E smaller size := by
-  obtain ⟨selected, projection, projected, family, selectedSpec, linear, projectedMap, projectedSpec, familySpec, dependent⟩ :=
+  obtain ⟨selected, projection, projected, family, selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, familySpec, dependent⟩ :=
     exists_dependent_pastBlockProjection E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
       disjoint originalMap ordinalTheta obstruction
   have finiteWitness := finiteDependentSubset_of_indexedDependence E model omegaSpec projectedMap familySpec dependent
@@ -332,7 +334,7 @@ theorem exists_least_dependent_pastBlockSubset (model : Models E ZF)
     priorityOrder, chosenIn, chosenDependent, chosenSize, first, noSmaller⟩ :=
     exists_leastSize_dependentSubset E model omegaSpec relationOrder finiteWitness
   exact ⟨selected, projection, projected, family, relation, finiteSets, sorted, sizes, priority, chosen, size,
-    selectedSpec, linear, projectedMap, projectedSpec, familySpec, relationOrder, finiteSpec, sortedSpec, sizesMap,
+    selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, familySpec, relationOrder, finiteSpec, sortedSpec, sizesMap,
     sizeMeaning, priorityOrder, chosenIn, chosenDependent, chosenSize, first, noSmaller⟩
 
 #print axioms exists_least_dependent_pastBlockSubset

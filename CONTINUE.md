@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `exists_unique_normalized_freshEigenvector` and `exists_normalized_freshEligibleBlock` passed with 9,351 jobs on the documented pins. It connects a normalized kernel vector to a fresh eligible block under the displayed hypotheses, including ordinal nonembedding. Uniqueness is relative to the chosen construction data; a definable stage selection and the full recursion remain open.
+
 - The partition-model `lake build Audit` including `existsUnique_normalizedKernelFormula` passed with 9,350 jobs on the documented pins. It proves the normalized kernel vector is uniquely first-order definable under the displayed minimal-dependence hypotheses. The ordinal nonembedding and integration into the full recursion remain open.
 
 - The partition-model `lake build Audit` including `exists_minimal_pastBlockDependence` passed with 9,349 jobs on the documented pins. It obtains a dependent finite set with a uniquely defined first index and an independent one-point deletion, under the stated ordinal nonembedding; normalized coefficients and the full recursion remain open.

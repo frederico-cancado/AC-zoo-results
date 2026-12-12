@@ -1,5 +1,6 @@
 import InternalProjectedLabelFibers
 import InternalBasisLinearProjection
+import InternalProjectedEigenCompression
 
 /-! Project indexed vectors onto the union of earlier finite blocks. -/
 
@@ -8,7 +9,7 @@ namespace OAI.PartitionConsistency.InternalPastBlockProjections
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalSetOperations InternalWordFold InternalFunctionVectorSpace InternalFunctionSpaces InternalLinearBasis
 open InternalBasisCoordinates InternalProjectionLinearity InternalBasisLinearProjection InternalIndependentSubsets
-open InternalProjectedLabelFibers
+open InternalProjectedLabelFibers InternalProjectedEigenCompression
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -101,6 +102,8 @@ theorem exists_dependent_pastBlockProjection (model : Models E ZF)
     ∃ selected projection projected family,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -108,11 +111,27 @@ theorem exists_dependent_pastBlockProjection (model : Models E ZF)
       ¬ (Realize E ![projected, theta, vectors] (injection 0 1 2) ∧
         Independent E w scalars vectors family scalarZero zero alphabet eval) := by
   obtain ⟨selected, finiteSpace, coefficientMap, projection, projected, family, selectedSpec, finiteSpec,
-    coeffMap, coeffSpec, linear, _, projectedMap, projectedSpec, familySpec, covered⟩ :=
+    coeffMap, coeffSpec, linear, law, projectedMap, projectedSpec, familySpec, covered⟩ :=
     exists_pastBlockProjectedFamily E model omegaSpec field space setup basisSpec blocksOn originalMap
   have notIndependent := no_indexed_independence_of_labelRank_obstruction E model omegaSpec field space setup
     basisSpec finiteSpec coeffMap coeffSpec blocksOn blockFinite blockSub familySpec disjoint covered ordinalTheta obstruction
-  exact ⟨selected, projection, projected, family, selectedSpec, linear, projectedMap, projectedSpec, familySpec, notIndependent⟩
+  have kernelAvoids (vector graph support b : M)
+      (graphSpec : VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph)
+      (supportSpec : SupportSpec E basis scalarZero graph support) (kernel : EdgeSpec E projection vector zero)
+      (bSelected : E b selected) : ¬ E b support := by
+    intro bIn
+    obtain ⟨code, combGraph, fold⟩ := graphSpec
+    have vectorIn := InternalZeroWordFold.wordFold_result_mem E fold
+    have graphEdge := (coeffSpec vector graph).mpr ⟨vectorIn, code, combGraph, fold⟩
+    have coeffInfo := (realize_mapsTo E ![coefficientMap, vectors, finiteSpace] 0 1 2).mp coeffMap
+    obtain ⟨zeroGraph, zeroEdge, _⟩ := ((realize_functionOn E ![coefficientMap, vectors] 0 1).mp coeffInfo.1).2
+      zero space.additiveGroup.1
+    have zeroGraphSpec := ((coeffSpec zero zeroGraph).mp zeroEdge).2
+    obtain ⟨bBasis, a, aEdge, aNonzero⟩ := (supportSpec b).mp bIn
+    have zeroCoefficient := (law vector zero graph zeroGraph kernel graphEdge zeroEdge b a).mpr
+      ⟨bBasis, .inl ⟨bSelected, aEdge⟩⟩
+    exact aNonzero (zeroVector_coefficient_zero E model omegaSpec field space setup basisSpec zeroGraphSpec zeroCoefficient)
+  exact ⟨selected, projection, projected, family, selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, familySpec, notIndependent⟩
 
 #print axioms exists_dependent_pastBlockProjection
 

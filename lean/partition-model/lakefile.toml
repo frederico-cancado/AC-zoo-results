@@ -1068,3 +1068,6 @@ name = "InternalMinimalDependentDeletion"
 
 [[lean_lib]]
 name = "InternalIndependentImageKernel"
+
+[[lean_lib]]
+name = "InternalNormalizedProposalStep"

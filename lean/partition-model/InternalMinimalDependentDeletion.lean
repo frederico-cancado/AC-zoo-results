@@ -9,7 +9,7 @@ namespace OAI.PartitionConsistency.InternalMinimalDependentDeletion
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalSetOperations InternalFiniteSets InternalFiniteRanges InternalFiniteOrdinalTypes InternalOmegaInduction
 open InternalSortedFiniteSubsets InternalCardinalOperations InternalFiniteBijectionRemoval InternalFiniteTranspositions
-open InternalOrdinalBounds InternalOrdinalOrder InternalFunctionVectorSpace InternalProjectionLinearity InternalPastBlockProjections
+open InternalOrdinalBounds InternalOrdinalOrder InternalFunctionVectorSpace InternalProjectionLinearity InternalPastBlockProjections InternalFunctionSpaces InternalBasisCoordinates
 open InternalWordFold InternalWordInduction InternalLinearBasis InternalIndependentSubsets InternalOrdinalRecursion InternalLeastDependentSubset
 
 variable {M : Type*} (E : M → M → Prop)
@@ -191,6 +191,8 @@ theorem exists_minimal_pastBlockDependence (model : Models E ZF)
     ∃ selected projection projected chosen point reduced restricted image,
       (∀ b, E b selected ↔ ∃ j block, E j previous ∧ EdgeSpec E blocks j block ∧ E b block) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∀ vector graph support b, VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval vector graph →
+        SupportSpec E basis scalarZero graph support → EdgeSpec E projection vector zero → E b selected → ¬ E b support) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -203,7 +205,7 @@ theorem exists_minimal_pastBlockDependence (model : Models E ZF)
       Realize E ![restricted, reduced, vectors] (injection 0 1 2) ∧
       Independent E w scalars vectors image scalarZero zero alphabet eval := by
   obtain ⟨selected, projection, projected, family, relation, finiteSets, sorted, sizes, priority, chosen, size,
-    selectedSpec, linear, projectedMap, projectedSpec, familySpec, relationOrder, finiteSpec, sortedSpec, sizesMap,
+    selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, familySpec, relationOrder, finiteSpec, sortedSpec, sizesMap,
     sizeMeaning, priorityOrder, chosenIn, chosenDependent, chosenSize, first, noSmaller⟩ :=
     exists_least_dependent_pastBlockSubset E model omegaSpec field space setup basisSpec blocksOn blockFinite blockSub
       disjoint originalMap ordinalTheta obstruction
@@ -215,7 +217,7 @@ theorem exists_minimal_pastBlockDependence (model : Models E ZF)
     leastDependent_deletion_independent E model omegaSpec finiteSpec sortedSpec sizesMap sizeMeaning chosenIn chosenSize
       pointIn projectedOn noSmaller
   exact ⟨selected, projection, projected, chosen, point, reduced, restricted, image,
-    selectedSpec, linear, projectedMap, projectedSpec, chosenData.1, chosenData.2, chosenDependent, firstPoint,
+    selectedSpec, linear, kernelAvoids, projectedMap, projectedSpec, chosenData.1, chosenData.2, chosenDependent, firstPoint,
     reducedSpec, history, imageSpec, restrictedInj, independent⟩
 
 #print axioms exists_minimal_pastBlockDependence
