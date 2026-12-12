@@ -1227,3 +1227,15 @@ name = "InternalUniformCoordinateVectors"
 
 [[lean_lib]]
 name = "InternalCoordinateTranspose"
+
+[[lean_lib]]
+name = "InternalCoordinateLinearity"
+
+[[lean_lib]]
+name = "InternalCoordinateTransposeLinear"
+
+[[lean_lib]]
+name = "InternalCoordinateTransposeAgreement"
+
+[[lean_lib]]
+name = "InternalProductMapExtension"

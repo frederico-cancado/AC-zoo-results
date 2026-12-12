@@ -31,6 +31,7 @@ import InternalDiagonalSumMap
 import InternalDiagonalSumLinearity
 import InternalDiagonalSingleValue
 import InternalCoordinateTranspose
+import InternalProductMapExtension
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3194,3 +3195,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoordinateTranspose.exists_coordinateTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoordinateTranspose.exists_coordinateTranspose
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateLinearity.coordinate_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateLinearity.coordinate_add
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateLinearity.coordinate_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateLinearity.coordinate_scale
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateTransposeLinear.coordinateTranspose_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateTransposeLinear.coordinateTranspose_linear
+
+/-- info: 'OAI.PartitionConsistency.InternalCoordinateTransposeAgreement.coordinateTranspose_agrees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoordinateTransposeAgreement.coordinateTranspose_agrees
+
+/-- info: 'OAI.PartitionConsistency.InternalProductMapExtension.bases_extend_linearMap_to_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductMapExtension.bases_extend_linearMap_to_product
