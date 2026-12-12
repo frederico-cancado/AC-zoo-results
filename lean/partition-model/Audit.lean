@@ -1,3 +1,4 @@
+import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
 import InternalSourceBlockWordFamilies
 import InternalFiniteGraphSource
@@ -2247,3 +2248,31 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSourceProjectionKernel.compressedCharacter_of_noIncoming_with_spanned_omission' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSourceProjectionKernel.compressedCharacter_of_noIncoming_with_spanned_omission
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisMaskSplit.basisMasks_split_supported_vector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisMaskSplit.basisMasks_split_supported_vector
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceCompressionComplete.compressedCharacter_of_noIncoming' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceCompressionComplete.compressedCharacter_of_noIncoming
+
+/-- info: 'OAI.PartitionConsistency.InternalSupportAdjacency.exists_supportAdjacency' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSupportAdjacency.exists_supportAdjacency
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceCharacterBlock.basisSupport_nonempty_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceCharacterBlock.basisSupport_nonempty_of_nonzero
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceCharacterBlock.exists_sourceCharacterBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceCharacterBlock.exists_sourceCharacterBlock
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceBlockEligibility.sourceBlock_character_eligible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceBlockEligibility.sourceBlock_character_eligible
+
+/-- info: 'OAI.PartitionConsistency.InternalSourceBlockEligibility.exists_eligible_sourceCharacterBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSourceBlockEligibility.exists_eligible_sourceCharacterBlock

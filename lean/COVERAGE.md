@@ -4,6 +4,12 @@
 
 Source baseline for this register is AC-zoo-results commit [`74eb32d`](https://github.com/frederico-cancado/AC-zoo-results/tree/74eb32d5a90f63ab8896a0d6ad2cd91f6c50abaa). The [Weak Choice Atlas](https://github.com/frederico-cancado/weak-choice-atlas) is the companion catalogue. Its research entries cite these manuscripts and its standard entries cite the literature. A catalogue entry or data check does not establish a Lean proof.
 
+## New source-block results
+
+[`basisMasks_split_supported_vector`](partition-model/InternalBasisMaskSplit.lean) constructs the split of a supported vector from basis masks and proves the omitted part is spanned by omitted basis elements. [`compressedCharacter_of_noIncoming`](partition-model/InternalSourceCompressionComplete.lean) uses it to obtain a compressed-character witness under the displayed field, basis, operator, and no-incoming-edge assumptions. [`exists_supportAdjacency`](partition-model/InternalSupportAdjacency.lean) constructs the corresponding labeled support graph.
+
+[`exists_sourceCharacterBlock`](partition-model/InternalSourceCharacterBlock.lean) obtains a finite nonempty source block from a nonzero joint bit-eigenvector, including finite word-family reachability and compressed-character witnesses. [`exists_eligible_sourceCharacterBlock`](partition-model/InternalSourceBlockEligibility.lean) connects this block to the stage-defined eligibility graph under the explicit graph specifications and character membership in its statement; its conclusion also records the support adjacency and source-block membership. These are internal results for an arbitrary ZF model under their stated assumptions, not yet a uniform family of disjoint proposals. Constructing that family and proving the allocation hypotheses, the final fixed-field implication, and equivalence of its encoded basis assumption remain open. Other archive gaps below also remain open.
+
 ## Source inventory
 
 - The [October 7 report](../reports/2026-10-07/Complete_research_results.tex) uses the editable sections below. Its [evidence ZIP](../reports/2026-10-07/complete-research-source-and-evidence.zip) contains 201 evidence records, including 109 original-model records, 62 earlier FM records, 16 source-verification records, ten finite-basis records, and four publication audits. The ZIP and all 201 public-copy hashes in [SOURCE_MAP.tsv](../reports/2026-10-07/SOURCE_MAP.tsv) matched the recorded hashes. The [evidence guide](../reports/2026-10-07/EVIDENCE_GUIDE.txt) explains how newer proofs supersede earlier attempts.

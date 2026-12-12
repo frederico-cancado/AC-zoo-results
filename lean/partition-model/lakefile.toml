@@ -1014,3 +1014,18 @@ name = "InternalSourceCompressionSpan"
 
 [[lean_lib]]
 name = "InternalSourceProjectionKernel"
+
+[[lean_lib]]
+name = "InternalBasisMaskSplit"
+
+[[lean_lib]]
+name = "InternalSourceCompressionComplete"
+
+[[lean_lib]]
+name = "InternalSupportAdjacency"
+
+[[lean_lib]]
+name = "InternalSourceCharacterBlock"
+
+[[lean_lib]]
+name = "InternalSourceBlockEligibility"
