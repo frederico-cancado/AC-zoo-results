@@ -1,3 +1,4 @@
+import InternalScalarVectorCancellation
 import InternalLinearMapLetters
 import InternalLinearMapFold
 import InternalCompressedWitnessEigen
@@ -1708,3 +1709,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearMapLetters.exists_mappedCombinationFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearMapLetters.exists_mappedCombinationFold
+
+/-- info: 'OAI.PartitionConsistency.InternalScalarVectorCancellation.scalar_action_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalScalarVectorCancellation.scalar_action_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalScalarVectorCancellation.nonzero_scalar_action_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalScalarVectorCancellation.nonzero_scalar_action_eq_zero

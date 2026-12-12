@@ -822,3 +822,6 @@ name = "InternalLinearMapFold"
 
 [[lean_lib]]
 name = "InternalLinearMapLetters"
+
+[[lean_lib]]
+name = "InternalScalarVectorCancellation"
