@@ -73,6 +73,26 @@ theorem exists_uniformFirstStageGraphs (model : Models E ZF)
   exact ⟨firstGraphs, on, fun point first => (realize_edge E ![firstGraphs, point, first] 0 1 2).symm.trans
     ((edges point first).trans (and_congr_right fun _ => realize_firstGraphValue E eligibles indexedGraphs theta point first))⟩
 
+/-- Any graph with the first-stage specification has finite fibers and maps
+into the stage ordinal. -/
+theorem firstStageGraph_maps_and_finiteFibers (model : Models E ZF)
+    {eligible theta indexed first : M}
+    (ordinal : Realize E ![theta] (ordinal 0))
+    (stages : Realize E ![indexed, theta] (functionOn 0 1))
+    (stageFinite : ∀ i stage, E i theta → EdgeSpec E indexed i stage → Realize E ![stage] finiteFormula)
+    (covered : ∀ x, E x eligible → ∃ i stage, E i theta ∧ EdgeSpec E indexed i stage ∧ E x stage)
+    (firstOn : Realize E ![first, eligible] (functionOn 0 1))
+    (firstSpec : ∀ x i, EdgeSpec E first x i ↔ E x eligible ∧
+      Realize E (Fin.snoc (Fin.snoc ![indexed, theta] x) i) firstStage) :
+    Realize E ![first, eligible, theta] (mapsTo 0 1 2) ∧
+      ∀ i, E i theta → ∃ fiber, Realize E ![fiber] finiteFormula ∧
+        ∀ x, E x fiber ↔ E x eligible ∧ EdgeSpec E first x i := by
+  obtain ⟨canonical, maps, spec, fibers⟩ := exists_firstStageGraph E model ordinal stages stageFinite covered
+  have canonicalOn := ((realize_mapsTo E ![canonical, eligible, theta] 0 1 2).mp maps).1
+  have same := graph_eq_of_edges E model firstOn canonicalOn fun x i => (firstSpec x i).trans (spec x i).symm
+  exact same.symm ▸ ⟨maps, fibers⟩
+
+#print axioms firstStageGraph_maps_and_finiteFibers
 #print axioms exists_uniformFirstStageGraphs
 
 end OAI.PartitionConsistency.InternalUniformFirstStage

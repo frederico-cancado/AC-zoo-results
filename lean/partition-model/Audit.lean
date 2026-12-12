@@ -1,3 +1,5 @@
+import InternalUniformStagePriorityComplete
+import InternalUniformPriority
 import InternalUniformFirstStage
 import InternalUniformIndexedStages
 import InternalUniformStageEligibility
@@ -1981,3 +1983,39 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalUniformFirstStage.exists_uniformFirstStageGraphs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalUniformFirstStage.exists_uniformFirstStageGraphs
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformFirstStage.firstStageGraph_maps_and_finiteFibers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformFirstStage.firstStageGraph_maps_and_finiteFibers
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformPriority.exists_canonicalPriorityRelation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformPriority.exists_canonicalPriorityRelation
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformPriority.exists_uniformPriorityRelations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformPriority.exists_uniformPriorityRelations
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformPriority.canonicalPriority_is_wellOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformPriority.canonicalPriority_is_wellOrder
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformPriority.exists_uniformPriorityWellOrders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformPriority.exists_uniformPriorityWellOrders
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformPriority.exists_uniformPriority_of_finiteStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformPriority.exists_uniformPriority_of_finiteStages
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformStageEligibilityPriority' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformStageEligibilityPriority
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformStageEligibilityPriority_of_wellOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformStageEligibilityPriority_of_wellOrder
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformCompressedCharacterPriority' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformCompressedCharacterPriority

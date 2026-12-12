@@ -933,3 +933,9 @@ name = "InternalUniformIndexedStages"
 
 [[lean_lib]]
 name = "InternalUniformFirstStage"
+
+[[lean_lib]]
+name = "InternalUniformPriority"
+
+[[lean_lib]]
+name = "InternalUniformStagePriorityComplete"
