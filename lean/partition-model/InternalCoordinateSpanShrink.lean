@@ -33,10 +33,12 @@ theorem exists_compressedCoordinateSpanShrink (model : Models E ZF)
     (witness : CompressedWitness E vectors basis scalarZero zero indices family coefficientMap d character vector graph) :
     ∃ b reduced elimination, E b d ∧ (∀ u, E u reduced ↔ E u d ∧ u ≠ b) ∧
       LinearMapSpec E scalars vectors add action elimination ∧ EdgeSpec E elimination vector zero ∧
-      ∀ x y, Spanned E w scalars vectors d zero alphabet eval x → EdgeSpec E elimination x y →
-        Spanned E w scalars vectors reduced zero alphabet eval y := by
+      (∀ x y, Spanned E w scalars vectors d zero alphabet eval x → EdgeSpec E elimination x y →
+        Spanned E w scalars vectors reduced zero alphabet eval y) ∧
+      ∀ x, E x vectors → EdgeSpec E elimination x zero → ∃ coefficient, E coefficient scalars ∧
+        StepValue E action coefficient vector x := by
   have selectedVector (u : M) (hu : E u d) : E u vectors := basisSpec.1 u (selectedSub u hu)
-  obtain ⟨b, elimination, bIn, bSelected, elimLinear, kills, coordinateZero, preserves⟩ :=
+  obtain ⟨b, elimination, bIn, bSelected, elimLinear, kills, coordinateZero, preserves, kernelLine⟩ :=
     exists_compressedCoordinateElimination E model omegaSpec field space setup basisSpec coeffSpec witness
   let p : Formula 2 := (Formula.equal 1 0).neg
   obtain ⟨reduced, reducedSpec⟩ := (realize_separation E p).mp (model _ (IsZFAxiom.separation p)) ![b] d
@@ -45,7 +47,7 @@ theorem exists_compressedCoordinateSpanShrink (model : Models E ZF)
     exists_linearSpanSubspace E model omegaSpec field space setup selectedVector
   have pivotSpan := compressedWitness_spanned E model omegaSpec field space setup basisSpec.1 finiteSpec coeffMap coeffSpec witness
   have pivotIn := (spanSpec vector).mpr ⟨witness.1, pivotSpan⟩
-  refine ⟨b, reduced, elimination, bSelected, reducedMem, elimLinear, kills, ?_⟩
+  refine ⟨b, reduced, elimination, bSelected, reducedMem, elimLinear, kills, ?_, kernelLine⟩
   intro x y xSpan edge
   have xSpanCopy := xSpan
   obtain ⟨_, _, _, foldX⟩ := xSpanCopy

@@ -32,8 +32,10 @@ theorem exists_compressedCoordinateElimination (model : Models E ZF)
       EdgeSpec E elimination vector zero ∧
       (∀ x y, E x vectors → EdgeSpec E elimination x y →
         ∃ outputGraph, EdgeSpec E coefficientMap y outputGraph ∧ EdgeSpec E outputGraph b scalarZero) ∧
-      ∀ subspace, SubspaceClosure E scalars vectors add zero action subspace → E vector subspace →
-        ∀ x y, E x subspace → EdgeSpec E elimination x y → E y subspace := by
+      (∀ subspace, SubspaceClosure E scalars vectors add zero action subspace → E vector subspace →
+        ∀ x y, E x subspace → EdgeSpec E elimination x y → E y subspace) ∧
+      ∀ x, E x vectors → EdgeSpec E elimination x zero → ∃ coefficient, E coefficient scalars ∧
+        StepValue E action coefficient vector x := by
   obtain ⟨b, value, bIn, bSelected, valueEdge, valueNe⟩ :=
     compressedWitness_has_nonzero_coordinate E model omegaSpec field space setup basisSpec coeffSpec witness
   obtain ⟨coordinate, coordinateAdd, coordinateScale, coordMap, coordCoeffSpec, coordSpec⟩ :=
@@ -59,9 +61,9 @@ theorem exists_compressedCoordinateElimination (model : Models E ZF)
   obtain ⟨normalized, normalizedAdd, normalizedScale, normalizedEdges⟩ :=
     exists_scaledScalarFunctional E model field space coordinateAdd coordinateScale inverseIn
   have normalizedPivot := (normalizedEdges vector one).mpr ⟨witness.1, value, coordinateValue, inverseOne⟩
-  obtain ⟨elimination, elimLinear, killsPivot, _, elimKernel, preserves⟩ :=
+  obtain ⟨elimination, elimLinear, killsPivot, _, elimKernel, preserves, kernelLine⟩ :=
     exists_pivotElimination E model field space normalizedAdd normalizedScale witness.1 normalizedPivot
-  refine ⟨b, elimination, bIn, bSelected, elimLinear, killsPivot, ?_, preserves⟩
+  refine ⟨b, elimination, bIn, bSelected, elimLinear, killsPivot, ?_, preserves, kernelLine⟩
   intro x y xIn edge
   have normZero := elimKernel x y xIn edge
   obtain ⟨yIn, a, coordA, mulZero⟩ := (normalizedEdges y scalarZero).mp normZero
