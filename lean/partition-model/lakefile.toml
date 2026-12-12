@@ -35,6 +35,12 @@ name = "InternalPivotEliminationOperation"
 [[lean_lib]]
 name = "InternalWordFoldInvariant"
 
+[[lean_lib]]
+name = "InternalIndexedFoldInvariant"
+
+[[lean_lib]]
+name = "InternalNormalizedPivotRowExists"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true

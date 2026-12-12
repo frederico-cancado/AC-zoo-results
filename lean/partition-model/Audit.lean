@@ -75,6 +75,8 @@ import InternalPivotRowNormalization
 import InternalFinitePivotWitnesses
 import InternalPivotEliminationOperation
 import InternalWordFoldInvariant
+import InternalIndexedFoldInvariant
+import InternalNormalizedPivotRowExists
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3585,3 +3587,51 @@ info: 'OAI.PartitionConsistency.InternalWordFoldInvariant.pivotClearFold_preserv
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalWordFoldInvariant.pivotClearFold_preserves_coordinate
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedFoldInvariant.wordRun_preserves_indexedFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedFoldInvariant.wordRun_preserves_indexedFormula
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedFoldInvariant.wordFold_preserves_indexedFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedFoldInvariant.wordFold_preserves_indexedFormula
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedFoldInvariant.increasingPivotClearFold_clears_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedFoldInvariant.increasingPivotClearFold_clears_all
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndexedFoldInvariant.laterPivotClearFold_normalizes_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndexedFoldInvariant.laterPivotClearFold_normalizes_row
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRowExists.exists_normalizedPivotRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRowExists.exists_normalizedPivotRow
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRowExists.existsUnique_normalizedPivotRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRowExists.existsUnique_normalizedPivotRow
