@@ -840,3 +840,6 @@ name = "InternalLinearSeparator"
 
 [[lean_lib]]
 name = "InternalIdentityLinear"
+
+[[lean_lib]]
+name = "InternalFiniteSeparatorIteration"
