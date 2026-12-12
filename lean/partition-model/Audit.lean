@@ -1,3 +1,5 @@
+import InternalFixedWordsWellorderable
+import InternalWellOrderedStageFibers
 import InternalFiniteWordFamilyOrder
 import InternalCompressedEligibilityMeaning
 import InternalUniformStagePriorityComplete
@@ -2057,3 +2059,51 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderedStageFibers.exists_wellOrder_of_wellOrderedStageFibers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderedStageFibers.exists_wellOrder_of_wellOrderedStageFibers
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderedProducts.realize_pairLex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderedProducts.realize_pairLex
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderedProducts.exists_pairLexMinimum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderedProducts.exists_pairLexMinimum
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderedProducts.pairLex_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderedProducts.pairLex_linear
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderedProducts.exists_lexProductWellOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderedProducts.exists_lexProductWellOrder
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedLengthWords.realize_wordHasLength' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedLengthWords.realize_wordHasLength
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedLengthWords.exists_fixedLengthWords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedLengthWords.exists_fixedLengthWords
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedLengthWords.wordAppend_injective_at_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedLengthWords.wordAppend_injective_at_length
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedLengthWords.exists_appendSliceBijection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedLengthWords.exists_appendSliceBijection
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedWordsWellorderable.realize_lengthSlice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedWordsWellorderable.realize_lengthSlice
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedWordsWellorderable.realize_fixedWordsWellorderable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedWordsWellorderable.realize_fixedWordsWellorderable
+
+/-- info: 'OAI.PartitionConsistency.InternalFixedWordsWellorderable.fixedLengthWords_wellorderable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFixedWordsWellorderable.fixedLengthWords_wellorderable

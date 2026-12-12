@@ -21,6 +21,8 @@ For the fixed-field candidate, [`compressedCharacters_inject_into_coordinates`](
 
 [`exists_sortedCodeInjection`](partition-model/InternalSortedFiniteSubsets.lean) constructs one internal injection from finite subsets of a well-ordered carrier to its finite words, using canonical order presentations. [`exists_wordFamilyOrder_of_finiteWords`](partition-model/InternalFiniteWordFamilyOrder.lean) reduces the finite-word-family order to the explicitly assumed principle that finite words over well-orderable sets are well-orderable. That finite-word principle remains unproved in this package.
 
+[`fixedLengthWords_wellorderable`](partition-model/InternalFixedWordsWellorderable.lean) proves by induction inside an arbitrary ZF model that each internally finite fixed-length word space over a well-orderable alphabet is well-orderable. [`exists_appendSliceBijection`](partition-model/InternalFixedLengthWords.lean) identifies successor-length words with the product of the preceding slice and the alphabet; [`exists_lexProductWellOrder`](partition-model/InternalWellOrderedProducts.lean) constructs product well-orders. These pointwise slice orders do not yet provide the uniform order needed on all finite words.
+
 ## October 7 complete research report
 
 | Source section | Status |

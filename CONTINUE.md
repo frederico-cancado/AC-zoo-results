@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `fixedLengthWords_wellorderable` passed with 9,316 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including finite-subset sorted coding and the conditional word-family order passed with 9,312 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including `stageEligibility_iff_nonempty_compression_of_basis` passed with 9,308 jobs on the documented pins.
@@ -345,3 +347,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis` identifies the stage-defined eligible set with characters compressed on a nonempty finite subset of a finite-word reachable set, under the stated basis and graph specifications. The proof uses `InternalCompressedNonempty.compressedCharacter_has_coordinate`; a well-order of finite word families, the source-component argument, proposal lists, and the final implication remain open.
 
 `InternalSortedFiniteSubsets.exists_sortedCodeInjection` constructs an internal injection from finite subsets of an internal well-order into its finite words, by canonical increasing enumerations; it uses `InternalOrdinalPresentationUnique.ordinalPresentation_graph_unique`. `InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords` reduces the needed finite-word-family well-order to the explicitly assumed finite-word well-orderability principle, which remains unproved internally.
+
+`InternalFixedWordsWellorderable.fixedLengthWords_wellorderable` uses first-order induction in each ZF model to prove that every internally finite fixed-length word space over a well-orderable alphabet is well-orderable. The successor case uses `InternalFixedLengthWords.exists_appendSliceBijection` and `InternalWellOrderedProducts.exists_lexProductWellOrder`; `InternalWellOrderedStageFibers.exists_wellOrder_of_wellOrderedStageFibers` handles ordinal-indexed families with uniformly compared well-ordered fibers. These results do not yet construct the uniform comparison of all finite-length word slices, so the finite-word well-orderability principle remains open.

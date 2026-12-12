@@ -954,3 +954,15 @@ name = "InternalWellOrderFromEmbedding"
 
 [[lean_lib]]
 name = "InternalFiniteWordFamilyOrder"
+
+[[lean_lib]]
+name = "InternalWellOrderedStageFibers"
+
+[[lean_lib]]
+name = "InternalWellOrderedProducts"
+
+[[lean_lib]]
+name = "InternalFixedLengthWords"
+
+[[lean_lib]]
+name = "InternalFixedWordsWellorderable"
