@@ -1,3 +1,4 @@
+import InternalCompressedLinearOperator
 import InternalLinearMapComposition
 import InternalBasisLinearProjection
 import InternalBasisMaskAdditivity
@@ -1676,3 +1677,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearMapComposition.exists_composedLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearMapComposition.exists_composedLinearMap
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedLinearOperator.exists_compressedLinearOperator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedLinearOperator.exists_compressedLinearOperator

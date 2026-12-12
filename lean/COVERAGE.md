@@ -313,3 +313,5 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalBasisLinearProjection.exists_basisLinearProjection` constructs an idempotent linear self-map for any internal subset of a basis, with its exact coordinate law. This supplies the basis projection used in compression; the general finite-dimensional joint-character bound and choice implication remain open.
 
 `InternalLinearMapComposition.exists_composedLinearMap` constructs the composition of internal linear self-maps and proves it is linear. It supports constructing compressed operators; the general finite-dimensional character bound remains open.
+
+`InternalCompressedLinearOperator.exists_compressedLinearOperator` constructs the linear operator obtained by following a supplied internal linear operator with the projection onto a selected basis subset, retaining the projection and composition laws. Independence of distinct joint-character witnesses and the general finite-dimensional character bound remain open.
