@@ -1,3 +1,4 @@
+import InternalBitCharacterIndependence
 import InternalFiniteSeparatorIteration
 import InternalIdentityLinear
 import InternalLinearSeparator
@@ -1762,3 +1763,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteSeparatorIteration.independent_of_stable_pairwise_separators' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteSeparatorIteration.independent_of_stable_pairwise_separators
+
+/-- info: 'OAI.PartitionConsistency.InternalBitCharacterIndependence.independent_of_distinct_bitCharacters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBitCharacterIndependence.independent_of_distinct_bitCharacters

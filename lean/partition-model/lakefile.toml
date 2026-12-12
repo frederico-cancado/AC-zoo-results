@@ -843,3 +843,6 @@ name = "InternalIdentityLinear"
 
 [[lean_lib]]
 name = "InternalFiniteSeparatorIteration"
+
+[[lean_lib]]
+name = "InternalBitCharacterIndependence"
