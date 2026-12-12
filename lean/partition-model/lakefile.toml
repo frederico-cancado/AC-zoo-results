@@ -2,6 +2,9 @@ name = "ac-zoo-partition-model"
 version = "0.1.0"
 defaultTargets = ["Audit"]
 
+[[lean_lib]]
+name = "InternalFiniteSupportGroups"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true

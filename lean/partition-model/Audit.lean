@@ -64,6 +64,7 @@ import InternalPastBlockProjections
 import InternalProjectedLabelFibers
 import InternalSupportLabelRanks
 import InternalFiniteIndependentSpan
+import InternalFiniteSupportGroups
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3342,3 +3343,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCodedSubspaceBasisReduction.AC_of_codedSubspaceBases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCodedSubspaceBasisReduction.AC_of_codedSubspaceBases
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_finite_exactSupport_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_finite_exactSupport_group
