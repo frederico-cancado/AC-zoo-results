@@ -14,7 +14,7 @@ variable {M : Type*} (E : M → M → Prop)
 
 /-- A finitely supported scalar graph on a generating set is represented by
 a finite combination, without assuming the set is independent. -/
-theorem finiteCoefficientGraph_has_vector (model : Models E ZF)
+theorem finiteCoefficientGraph_has_vector_supported (model : Models E ZF)
     {w scalars scalarAdd scalarMul scalarZero one vectors square add zero product action
       generating alphabet evalProduct eval graph support : M}
     (omegaSpec : Realize E ![w] (omega 0))
@@ -23,7 +23,9 @@ theorem finiteCoefficientGraph_has_vector (model : Models E ZF)
     (generatingSub : ∀ v, E v generating → E v vectors)
     (graphMap : Realize E ![graph, generating, scalars] (mapsTo 0 1 2))
     (finite : Realize E ![support] finiteFormula) (supportSpec : SupportSpec E generating scalarZero graph support) :
-    ∃ vector, VectorCoefficientGraph E w scalars vectors generating scalarZero zero alphabet eval vector graph := by
+    ∃ vector, VectorCoefficientGraph E w scalars vectors generating scalarZero zero alphabet eval vector graph ∧
+      ∃ code coefficients, Combination E w scalars support alphabet code coefficients ∧
+        WordFold E w alphabet eval vectors zero code vector := by
   classical
   obtain ⟨w', hw', n, hn, tags, tagsInjSupport, tagsSurj⟩ := (realize_finiteFormula E support).mp finite
   have omegaEq := omega_unique E model hw' omegaSpec
@@ -85,7 +87,22 @@ theorem finiteCoefficientGraph_has_vector (model : Models E ZF)
     exact ⟨a, v, letter, ca, tv, (wordEdges i letter).mpr ⟨hi, a, v, ca, tv, letterPair⟩, letterPair⟩
   have graphSpec : CombinationGraph E w scalars generating scalarZero alphabet code graph :=
     ⟨coefficients, n, tags, word, hn, coeffMap, tagsInj, wordMap, pair, termsNew, assignment⟩
-  exact ⟨vector, code, graphSpec, fold'⟩
+  exact ⟨vector, ⟨code, graphSpec, fold'⟩, code, coefficients,
+    ⟨n, tags, word, hn, coeffMap, tagsInjSupport, wordMap, pair, termsNew⟩, fold'⟩
+
+/-- A finitely supported scalar graph has a represented vector. -/
+theorem finiteCoefficientGraph_has_vector (model : Models E ZF)
+    {w scalars scalarAdd scalarMul scalarZero one vectors square add zero product action
+      generating alphabet evalProduct eval graph support : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (generatingSub : ∀ v, E v generating → E v vectors)
+    (graphMap : Realize E ![graph, generating, scalars] (mapsTo 0 1 2))
+    (finite : Realize E ![support] finiteFormula) (supportSpec : SupportSpec E generating scalarZero graph support) :
+    ∃ vector, VectorCoefficientGraph E w scalars vectors generating scalarZero zero alphabet eval vector graph := by
+  obtain ⟨vector, graphSpec, _⟩ := finiteCoefficientGraph_has_vector_supported E model omegaSpec space setup generatingSub graphMap finite supportSpec
+  exact ⟨vector, graphSpec⟩
 
 /-- The coefficient map of an internal basis is a bijection onto all
 finitely supported scalar graphs on that basis. -/
@@ -127,5 +144,6 @@ theorem exists_basisCoefficientBijection (model : Models E ZF)
 
 #print axioms exists_basisCoefficientBijection
 #print axioms finiteCoefficientGraph_has_vector
+#print axioms finiteCoefficientGraph_has_vector_supported
 
 end OAI.PartitionConsistency.InternalFiniteCoefficientRealization

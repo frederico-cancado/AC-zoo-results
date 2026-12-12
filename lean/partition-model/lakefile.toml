@@ -858,3 +858,9 @@ name = "InternalFiniteCompressedWitnesses"
 
 [[lean_lib]]
 name = "InternalFiniteCompressedIndependence"
+
+[[lean_lib]]
+name = "InternalCompressedWitnessSpan"
+
+[[lean_lib]]
+name = "InternalFiniteBoundImpliesFinite"

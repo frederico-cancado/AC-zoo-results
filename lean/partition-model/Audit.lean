@@ -1,3 +1,5 @@
+import InternalFiniteBoundImpliesFinite
+import InternalCompressedWitnessSpan
 import InternalFiniteCompressedIndependence
 import InternalFiniteCompressedWitnesses
 import InternalCompressedFamilyEigen
@@ -1790,3 +1792,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteCompressedIndependence.exists_independent_finiteCompressedWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteCompressedIndependence.exists_independent_finiteCompressedWitnesses
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCoefficientRealization.finiteCoefficientGraph_has_vector_supported' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoefficientRealization.finiteCoefficientGraph_has_vector_supported
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedWitnessSpan.compressedWitness_spanned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedWitnessSpan.compressedWitness_spanned
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteBoundImpliesFinite.infinite_has_each_finite_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteBoundImpliesFinite.infinite_has_each_finite_injection
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteBoundImpliesFinite.finite_of_no_finite_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteBoundImpliesFinite.finite_of_no_finite_injection
