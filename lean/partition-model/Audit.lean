@@ -8,6 +8,11 @@ import InternalCountableProposalRecursion
 import InternalUniformCountableProposals
 import InternalUniformCountableProductProposals
 import InternalConstructedCountableProposals
+import InternalCharacterHartogsStages
+import InternalCharacterHartogsRecursion
+import InternalUniformCharacterHartogsProposals
+import InternalUniformCharacterHartogsProductProposals
+import InternalConstructedCharacterHartogsProposals
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2955,3 +2960,35 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalConstructedCountableProposals.bases_construct_uniformCountableProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalConstructedCountableProposals.bases_construct_uniformCountableProposals
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterHartogsStages.labels_inject_of_history_inject' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterHartogsStages.labels_inject_of_history_inject
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterHartogsStages.characterBoundedHistory_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterHartogsStages.characterBoundedHistory_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterHartogsStages.characterHartogs_all_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterHartogsStages.characterHartogs_all_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterHartogsRecursion.exists_characterHartogs_goodProposalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterHartogsRecursion.exists_characterHartogs_goodProposalRecursion
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformCharacterHartogsProposals.exists_uniformCharacterHartogsGoodProposalRuns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformCharacterHartogsProposals.exists_uniformCharacterHartogsGoodProposalRuns
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformCharacterHartogsProductProposals.exists_productUniformCharacterHartogsProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformCharacterHartogsProductProposals.exists_productUniformCharacterHartogsProposals
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedCharacterHartogsProposals.exists_constructedUniformCharacterHartogsProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedCharacterHartogsProposals.exists_constructedUniformCharacterHartogsProposals
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedCharacterHartogsProposals.bases_construct_uniformCharacterHartogsProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedCharacterHartogsProposals.bases_construct_uniformCharacterHartogsProposals

@@ -1143,3 +1143,18 @@ name = "InternalUniformCountableProductProposals"
 
 [[lean_lib]]
 name = "InternalConstructedCountableProposals"
+
+[[lean_lib]]
+name = "InternalCharacterHartogsStages"
+
+[[lean_lib]]
+name = "InternalCharacterHartogsRecursion"
+
+[[lean_lib]]
+name = "InternalUniformCharacterHartogsProposals"
+
+[[lean_lib]]
+name = "InternalUniformCharacterHartogsProductProposals"
+
+[[lean_lib]]
+name = "InternalConstructedCharacterHartogsProposals"

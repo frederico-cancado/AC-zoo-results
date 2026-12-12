@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `characterHartogs_all_nonembedding` and `bases_construct_uniformCharacterHartogsProposals` passed with 9,380 jobs on the documented pins. The encoded basis hypothesis now yields uniform finite nonempty disjoint proposals indexed by the Hartogs ordinal of the character set, including possibly uncountable stages. The manuscript's allocation uses the Hartogs ordinal of finite character subsets times omega; equality or the remaining extension is not established. Allocation, the fixed-field implication, basis-encoding equivalence and full archive audit remain open.
+
 - The pinned Lean 4.36.0 research `lake build Audit` passed with 52 jobs after importing nine December working-source modules into the package and guarding the named declarations in the coverage register. Their typed and conditional scope, original source hashes, and compatibility changes are recorded in `lean/research/DECEMBER_PROVENANCE.md`; the corresponding ZF and model claims and the full archive audit remain open.
 
 - The partition-model `lake build Audit` including `bases_construct_uniformCountableProposals` passed with 9,375 jobs on the documented pins. From the encoded basis hypothesis, an ordinal-indexed character family, and a supplied ordinal whose stages inject into omega, it constructs the product, auxiliary graphs, pointwise eligibility well-orders, and uniform disjoint finite nonempty proposal lists. Uncountable histories, the full Hartogs-length construction, allocation, fixed-field implication, basis-encoding equivalence and full archive audit remain open.
