@@ -1212,3 +1212,12 @@ name = "InternalDiagonalSumMap"
 
 [[lean_lib]]
 name = "InternalDiagonalSumLinearity"
+
+[[lean_lib]]
+name = "InternalDiagonalFunctionalComplete"
+
+[[lean_lib]]
+name = "InternalSingleValueSum"
+
+[[lean_lib]]
+name = "InternalDiagonalSingleValue"

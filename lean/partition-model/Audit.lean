@@ -29,6 +29,7 @@ import InternalVectorValuedDirectSum
 import InternalDirectSumSubspace
 import InternalDiagonalSumMap
 import InternalDiagonalSumLinearity
+import InternalDiagonalSingleValue
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3164,3 +3165,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalDiagonalSumLinearity.exists_diagonalSumFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalDiagonalSumLinearity.exists_diagonalSumFunctional
+
+/-- info: 'OAI.PartitionConsistency.InternalDiagonalFunctionalComplete.linearBetween_subspace_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDiagonalFunctionalComplete.linearBetween_subspace_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalDiagonalFunctionalComplete.exists_diagonalSumFunctional_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDiagonalFunctionalComplete.exists_diagonalSumFunctional_of_linear
+
+/-- info: 'OAI.PartitionConsistency.InternalSingleValueSum.singleValue_coefficientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingleValueSum.singleValue_coefficientSum
+
+/-- info: 'OAI.PartitionConsistency.InternalDiagonalSingleValue.diagonalSumMap_singleValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDiagonalSingleValue.diagonalSumMap_singleValue
