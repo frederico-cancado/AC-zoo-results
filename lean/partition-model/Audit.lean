@@ -1,3 +1,4 @@
+import InternalBasisCoordinateAddition
 import InternalBasisCoordinates
 import InternalBasisCoordinateUniqueness
 import InternalCoefficientDifference
@@ -1212,3 +1213,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisCoordinates.nonzero_has_nonzero_basisCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisCoordinates.nonzero_has_nonzero_basisCoordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateAddition.exists_sumCombination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateAddition.exists_sumCombination
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateAddition.basisCoefficientGraph_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateAddition.basisCoefficientGraph_add
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateAddition.basisCoordinate_preserves_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateAddition.basisCoordinate_preserves_add

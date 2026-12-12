@@ -639,3 +639,6 @@ name = "InternalBasisCoordinateUniqueness"
 
 [[lean_lib]]
 name = "InternalBasisCoordinates"
+
+[[lean_lib]]
+name = "InternalBasisCoordinateAddition"
