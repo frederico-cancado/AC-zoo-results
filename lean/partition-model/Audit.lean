@@ -231,6 +231,7 @@ import HomogeneousInputs
 import InternalAntichains
 import InternalF2Witness
 import InternalFieldBridge
+import InternalVectorBridge
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4150,3 +4151,35 @@ info: 'OAI.PartitionConsistency.InternalF2Witness.two_field_has_finiteSupportSpa
 /-- info: 'OAI.PartitionConsistency.InternalFieldBridge.field_mul_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFieldBridge.field_mul_spec
+
+/--
+info: 'OAI.PartitionConsistency.InternalVectorBridge.groupStructure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalVectorBridge.groupStructure
+
+/--
+info: 'OAI.PartitionConsistency.InternalVectorBridge.group_add_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalVectorBridge.group_add_spec
+
+/--
+info: 'OAI.PartitionConsistency.InternalVectorBridge.moduleStructure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalVectorBridge.moduleStructure
+
+/--
+info: 'OAI.PartitionConsistency.InternalVectorBridge.module_smul_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalVectorBridge.module_smul_spec

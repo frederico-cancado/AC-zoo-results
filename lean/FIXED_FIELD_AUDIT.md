@@ -20,7 +20,11 @@ The resulting object-language derivation is from ZF, without an AC axiom among i
 
 ## Field-table interpretation
 
-[`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) constructs an ordinary Lean `Field` on the external carrier of any encoded `FieldTable` in a model of the formal ZF theory. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) identify its operations with the encoded graphs; `field_zero_val` and `field_one_val` identify its constants. This is one direction of field correspondence in the classical Lean metatheory. It does not interpret vector-space tables or bases, construct an internal basis from an external one, or prove the converse implication in ZF. The named construction and operation checks pass the guarded standard-axiom audit.
+[`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) constructs an ordinary Lean `Field` on the external carrier of any encoded `FieldTable` in a model of the formal ZF theory. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) identify its operations with the encoded graphs; `field_zero_val` and `field_one_val` identify its constants. This is one direction of field correspondence in the classical Lean metatheory. It does not by itself interpret bases, construct an internal basis from an external one, or prove the converse implication in ZF. The named construction and operation checks pass the guarded standard-axiom audit.
+
+## Vector-space-table interpretation
+
+[`InternalVectorBridge.moduleStructure`](partition-model/InternalVectorBridge.lean) constructs a Lean module over that interpreted field from any encoded `VectorSpaceTable` in a model of ZF. [`group_add_spec`](partition-model/InternalVectorBridge.lean) and [`module_smul_spec`](partition-model/InternalVectorBridge.lean) match addition and scalar action to the encoded graphs; `group_zero_val` matches vector zero. These are classical metatheoretic interpretations of the external carriers, with guarded standard-axiom checks. They do not yet show that the internal finite-word basis specification is equivalent to a Lean basis, or that an external basis is represented by a set inside an arbitrary model. Models may have nonstandard internal finite lengths, so that comparison requires additional proof; this result does not prove `AC ⇒ B(F)` in ZF.
 
 ## Proof correspondence and remaining checks
 
@@ -34,4 +38,4 @@ The compiled theorem is a strong formal result about the project's explicitly en
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the field-table bridge, `lake build Audit` completed with 9,461 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the field and vector-table bridges, `lake build Audit` completed with 9,462 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
