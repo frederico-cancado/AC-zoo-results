@@ -1209,3 +1209,6 @@ name = "InternalDiagonalCoefficientGraph"
 
 [[lean_lib]]
 name = "InternalDiagonalSumMap"
+
+[[lean_lib]]
+name = "InternalDiagonalSumLinearity"

@@ -28,6 +28,7 @@ import InternalHeterogeneousActions
 import InternalVectorValuedDirectSum
 import InternalDirectSumSubspace
 import InternalDiagonalSumMap
+import InternalDiagonalSumLinearity
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3159,3 +3160,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalDiagonalSumMap.exists_diagonalSumMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalDiagonalSumMap.exists_diagonalSumMap
+
+/-- info: 'OAI.PartitionConsistency.InternalDiagonalSumLinearity.exists_diagonalSumFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalDiagonalSumLinearity.exists_diagonalSumFunctional
