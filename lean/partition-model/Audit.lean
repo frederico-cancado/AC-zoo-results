@@ -1,3 +1,4 @@
+import InternalCoefficientSumExtension
 import InternalIndependentCoefficientLaws
 import InternalFiniteIndexedPadding
 import InternalMappedGroupFold
@@ -1360,3 +1361,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalIndependentCoefficientLaws.independentCoefficientGraph_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalIndependentCoefficientLaws.independentCoefficientGraph_scale
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientSumExtension.coefficientSum_over_finite_superset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientSumExtension.coefficientSum_over_finite_superset

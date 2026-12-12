@@ -675,3 +675,6 @@ name = "InternalFiniteIndexedPadding"
 
 [[lean_lib]]
 name = "InternalIndependentCoefficientLaws"
+
+[[lean_lib]]
+name = "InternalCoefficientSumExtension"

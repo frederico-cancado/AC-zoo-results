@@ -225,3 +225,5 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalFiniteIndexedPadding.finiteIndexedFold_zero_extension` proves that a finite indexed fold in a commutative group is unchanged when its index set is extended by zero-valued entries. `indexedFold_as_labelFold` connects indexed folds to injectively enumerated label words. Applying this result to establish linearity of the span coefficient-sum function remains open.
 
 `InternalIndependentCoefficientLaws.independentCoefficientGraph_add` and `independentCoefficientGraph_scale` establish the pointwise addition and scaling laws for coefficient graphs of vectors in the span of an independent set, without assuming it spans the ambient space. The remaining task is to combine these pointwise laws with finite-sum zero extension to prove that the span coefficient-sum map is linear.
+
+`InternalCoefficientSumExtension.coefficientSum_over_finite_superset` proves that an exact finite-support sum can be evaluated on any finite superset contained in the coefficient graph's domain. Linearity of the independent-span coefficient-sum map and the fixed-field implication remain open.
