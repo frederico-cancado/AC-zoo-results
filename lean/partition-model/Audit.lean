@@ -25,6 +25,7 @@ import InternalConstructedBlockSplittingWithSpecs
 import InternalProductBasisIsomorphism
 import InternalProductCharacterRetraction
 import InternalHeterogeneousActions
+import InternalVectorValuedDirectSum
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3140,3 +3141,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalHeterogeneousActions.exists_heterogeneousFiniteSupportAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalHeterogeneousActions.exists_heterogeneousFiniteSupportAction
+
+/-- info: 'OAI.PartitionConsistency.InternalVectorValuedDirectSum.exists_vectorValuedDirectSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalVectorValuedDirectSum.exists_vectorValuedDirectSum

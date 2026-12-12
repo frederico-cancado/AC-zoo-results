@@ -1194,3 +1194,9 @@ name = "InternalProductCharacterRetraction"
 
 [[lean_lib]]
 name = "InternalHeterogeneousActions"
+
+[[lean_lib]]
+name = "InternalHeterogeneousActionLaws"
+
+[[lean_lib]]
+name = "InternalVectorValuedDirectSum"
