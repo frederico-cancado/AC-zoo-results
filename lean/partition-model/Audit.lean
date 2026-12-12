@@ -78,6 +78,7 @@ import InternalWordFoldInvariant
 import InternalIndexedFoldInvariant
 import InternalNormalizedPivotRowExists
 import InternalNormalizedPivotRows
+import InternalSpanSupportBound
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3676,3 +3677,27 @@ info: 'OAI.PartitionConsistency.InternalNormalizedPivotRows.exists_normalizedRow
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalNormalizedPivotRows.exists_normalizedRowBasis
+
+/--
+info: 'OAI.PartitionConsistency.InternalSpanSupportBound.combinationFold_preserves_zeroCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSpanSupportBound.combinationFold_preserves_zeroCoordinate
+
+/--
+info: 'OAI.PartitionConsistency.InternalSpanSupportBound.spanned_supportBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSpanSupportBound.spanned_supportBound
+
+/--
+info: 'OAI.PartitionConsistency.InternalSpanSupportBound.finiteSupportSpan_has_normalizedRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSpanSupportBound.finiteSupportSpan_has_normalizedRows

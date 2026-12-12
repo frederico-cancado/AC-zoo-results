@@ -44,6 +44,9 @@ name = "InternalNormalizedPivotRowExists"
 [[lean_lib]]
 name = "InternalNormalizedPivotRows"
 
+[[lean_lib]]
+name = "InternalSpanSupportBound"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
