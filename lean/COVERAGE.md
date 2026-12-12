@@ -11,6 +11,8 @@ Source baseline for this register is AC-zoo-results commit [`74eb32d`](https://g
 - The October 14 algebraic-closure article, its corrected supplement, and its [research log](../articles/2026-10-14-algebraic-closures/research_log.md) form one source group. The [two accompanying articles](../articles/2026-10-14-algebraic-closures/related-articles/README.md) are attributed background with their own license notices.
 - The December Nielsen–Schreier and fixed-field preprints use the source versions linked below. The [Atlas snapshot at `2dc34f2`](https://github.com/frederico-cancado/weak-choice-atlas/blob/2dc34f2bf7909e707576b64ec5d98a9b607cdbcb/data.json) indexes the published archive and separately cited results. The December working archive also contains the descriptions and proof experiments inventoried below. The published Nielsen–Schreier and fixed-field PDFs match their corresponding Atlas copies and the local publication files byte for byte. The published fixed-field Markdown matches the local publication source.
 
+For the fixed-field candidate, [`compressedCharacters_inject_into_coordinates`](partition-model/InternalCompressedCharacterCardinality.lean) proves the quantitative internal injection bound for compressed joint characters on any internally finite selected basis subset, under the hypotheses in its declaration. It uses [`finite_target_injects_of_no_successor`](partition-model/InternalFiniteCardinalBound.lean) and the internal finite-rank theorem. This does not establish eligibility, allocation, the final implication to choice, or equivalence of the basis encoding.
+
 ## October 7 complete research report
 
 | Source section | Status |

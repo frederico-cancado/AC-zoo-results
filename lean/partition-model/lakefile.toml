@@ -912,3 +912,9 @@ name = "InternalCompressedCharacterFinite"
 
 [[lean_lib]]
 name = "InternalFiniteCompressedStagesComplete"
+
+[[lean_lib]]
+name = "InternalFiniteCardinalBound"
+
+[[lean_lib]]
+name = "InternalCompressedCharacterCardinality"

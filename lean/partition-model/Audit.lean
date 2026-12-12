@@ -1,3 +1,5 @@
+import InternalCompressedCharacterCardinality
+import InternalFiniteCardinalBound
 import InternalFiniteCompressedStagesComplete
 import InternalCompressedCharacterFinite
 import InternalEmptySpan
@@ -1922,3 +1924,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteCompressedStagesComplete.exists_finiteCompressedCharacterStages_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteCompressedStagesComplete.exists_finiteCompressedCharacterStages_of_basis
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCardinalBound.finite_target_injects_of_no_successor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCardinalBound.finite_target_injects_of_no_successor
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedCharacterCardinality.compressedCharacters_inject_into_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedCharacterCardinality.compressedCharacters_inject_into_coordinates
