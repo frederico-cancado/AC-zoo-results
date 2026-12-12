@@ -65,6 +65,7 @@ import InternalProjectedLabelFibers
 import InternalSupportLabelRanks
 import InternalFiniteIndependentSpan
 import InternalFiniteSupportGroups
+import InternalFiniteCoordinateIndependence
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3375,3 +3376,11 @@ info: 'OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_uniform_basis
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_uniform_basisSupportGroups
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteCoordinateIndependence.exists_independent_finiteCoordinateUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoordinateIndependence.exists_independent_finiteCoordinateUnits

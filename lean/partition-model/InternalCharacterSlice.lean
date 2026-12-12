@@ -138,7 +138,7 @@ theorem exists_characterEigenfamily (model : Models E ZF)
       have maps := ((realize_injection E ![units, domain, vectors] 0 1 2).mp unitInj).1
       exact ((realize_mapsTo E ![units, domain, vectors] 0 1 2).mp maps).2 coordinate unit hc edge
     · intro code coefficients comb fold
-      exact coordinate_units_independent E model hOmega field full actionCart actionMap addSpec actionSpec setup
+      exact coordinate_units_independent E model hOmega field (fun f hf => (full f).mp hf) actionCart actionMap addSpec actionSpec setup
         zeroIn zeroValues unitInj (fun coordinate unit edge => ((unitValues coordinate unit).mp edge).2.2)
         imageSpec comb fold
   obtain ⟨slice, image, sliceInj, sliceSpec, sliceImage⟩ :=

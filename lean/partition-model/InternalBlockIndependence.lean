@@ -117,14 +117,14 @@ theorem block_indicators_independent (model : Models E ZF)
   have scalarCart : Realize E ![scalarSquare, scalars, scalars] (cartesian 0 1 2) :=
     (realize_cartesian E ![scalarSquare, scalars, scalars] 0 1 2).mpr
       ((realize_cartesian E ![scalarSquare, scalars] 0 1 1).mp field.scalarLaws.addGroup.2.1)
-  obtain ⟨evaluation, _, evaluationValues⟩ := exists_coordinateEvaluation E model targetIn full
+  obtain ⟨evaluation, _, evaluationValues⟩ := exists_coordinateEvaluation E model targetIn (fun f hf => (full f).mp hf)
   obtain ⟨scalarProduct, scalarEval, scalarProductCart, scalarEvalMap, scalarValues⟩ :=
-    exists_scalarCombinationStep E model targetIn full scalarCart field.scalarLaws.addGroup.2.2.1
+    exists_scalarCombinationStep E model targetIn (fun f hf => (full f).mp hf) scalarCart field.scalarLaws.addGroup.2.2.1
       field.scalarLaws.mulMap setup.1
   obtain ⟨k, hk, succK⟩ := ((realize_omega E ![w] 0).mp hOmega).1.2 n hn
   have scalarFold := tracker_computes_coordinateFold E model hOmega hn succK field scalarCart scalarValues
-    wordMap codePair tagInj coefMap targetIn valueAtTarget wordTerms targetIndexIn targetTag coefficientEdge
-  have coordinateValue := coordinate_wordFold_simulation E model hOmega targetIn full scalarCart
+    wordMap codePair tagInj coefMap targetIn valueAtTarget wordTerms (.inl ⟨_, targetIndexIn, targetTag, coefficientEdge⟩)
+  have coordinateValue := coordinate_wordFold_simulation E model hOmega targetIn (fun f hf => (full f).mp hf) scalarCart
     field.scalarLaws.addGroup.2.2.1 field.scalarLaws.mulMap actionCart actionMap addSpec actionSpec setup
     scalarProductCart scalarEvalMap scalarValues evaluationValues zeroIn zeroValues zeroFold scalarFold
   exact ((zeroValues target targetCoefficient).mp coordinateValue).2

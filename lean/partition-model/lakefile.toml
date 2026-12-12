@@ -5,6 +5,9 @@ defaultTargets = ["Audit"]
 [[lean_lib]]
 name = "InternalFiniteSupportGroups"
 
+[[lean_lib]]
+name = "InternalFiniteCoordinateIndependence"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true

@@ -67,7 +67,7 @@ theorem coordinateBlockFold_is_indicator (model : Models E ZF)
     have targetIn := edge_mem_domain E resultMap.1 resultEdge
     obtain ⟨n, tags, vectorLetters, vectorCode, hn, tagInj, tagSurj, vectorMap, vectorEdges, vectorPair, vectorFold⟩ := fold
     have tagsInjDomain := injection_of_codomain_subset E tagInj subset
-    obtain ⟨evaluation, evalMap, evalEdges⟩ := exists_coordinateEvaluation E model targetIn full
+    obtain ⟨evaluation, evalMap, evalEdges⟩ := exists_coordinateEvaluation E model targetIn (fun f hf => (full f).mp hf)
     have evalAdditive := coordinateEvaluation_additive E model targetIn scalarGroup pointwise evalMap evalEdges
     obtain ⟨scalarLetters, scalarMap, scalarEdges⟩ := exists_composition E model vectorMap evalMap
     obtain ⟨scalarCode, scalarPair⟩ := orderedPair_exists E model n scalarLetters

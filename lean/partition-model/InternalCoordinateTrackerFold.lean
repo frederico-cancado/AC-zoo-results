@@ -17,10 +17,10 @@ open InternalWordFold InternalFields InternalPrefixTracker
 variable {M : Type*} (E : M → M → Prop)
 
 /-- A prefix tracker computes the scalar fold of an internally finite list of
-coordinate units, and returns the coefficient at any listed target tag. -/
+coordinate units. It returns the listed coefficient, or zero for an absent tag. -/
 theorem tracker_computes_coordinateFold (model : Models E ZF)
     {w n k domain scalars scalarSquare add mul zero one alphabet scalarEval
-      units tags coefficients word code target targetIndex targetCoefficient : M}
+      units tags coefficients word code target targetCoefficient : M}
     (hOmega : Realize E ![w] (omega 0)) (hn : E n w) (succK : SuccessorSpec E k n)
     (field : FieldTable E scalars scalarSquare add mul zero one)
     (scalarCart : Realize E ![scalarSquare, scalars, scalars] (cartesian 0 1 2))
@@ -40,8 +40,8 @@ theorem tracker_computes_coordinateFold (model : Models E ZF)
       EdgeSpec E coefficients i coefficient ∧ EdgeSpec E tags i coordinate ∧
       EdgeSpec E units coordinate unit ∧ EdgeSpec E word i letter ∧
       OrderedPairSpec E letter coefficient unit)
-    (targetIndexIn : E targetIndex n) (targetTag : EdgeSpec E tags targetIndex target)
-    (targetCoef : EdgeSpec E coefficients targetIndex targetCoefficient) :
+    (targetCase : (∃ i, E i n ∧ EdgeSpec E tags i target ∧ EdgeSpec E coefficients i targetCoefficient) ∨
+      (¬ HasTag E tags target n ∧ targetCoefficient = zero)) :
     WordFold E w alphabet scalarEval scalars zero code targetCoefficient := by
   classical
   obtain ⟨tracker, trackerMap, trackerSpec⟩ := exists_prefixTracker E model hOmega hn succK tagInj coefMap
@@ -117,8 +117,7 @@ theorem tracker_computes_coordinateFold (model : Models E ZF)
           letterPair, unitAt, field.scalarLaws.zeroAbsorbs coefficient coefIn,
           (field.scalarLaws.addGroup.2.2.2.2.1 old oldIn).2⟩
   have finalEdge : EdgeSpec E tracker n targetCoefficient :=
-    (trackerSpec n targetCoefficient).mpr ⟨(succK n).mpr (.inr rfl),
-      .inl ⟨targetIndex, targetIndexIn, targetTag, targetCoef⟩⟩
+    (trackerSpec n targetCoefficient).mpr ⟨(succK n).mpr (.inr rfl), targetCase⟩
   exact ⟨n, word, tracker, ⟨n, word, k, hn, codePair, wordMap, run⟩, codePair, finalEdge⟩
 
 end OAI.PartitionConsistency.InternalCoordinateTrackerFold

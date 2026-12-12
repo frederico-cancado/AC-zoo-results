@@ -58,7 +58,7 @@ theorem exists_uniformCharacterEigenfamilies (model : Models E ZF)
       have maps := ((realize_injection E ![units, domain, vectors] 0 1 2).mp unitInj).1
       exact ((realize_mapsTo E ![units, domain, vectors] 0 1 2).mp maps).2 coordinate unit hc edge
     · intro code coefficients combination fold
-      exact coordinate_units_independent E model omegaSpec field full space.productCart space.actionMap addSpec actionSpec
+      exact coordinate_units_independent E model omegaSpec field (fun f hf => (full f).mp hf) space.productCart space.actionMap addSpec actionSpec
         setup space.additiveGroup.1 zeroValues unitInj (fun coordinate unit edge => ((unitValues coordinate unit).mp edge).2.2)
         imageSpec combination fold
   obtain ⟨slices, slicesOn, slicesSpec⟩ := exists_uniformCharacterSlices E model coordinateProduct unitInj

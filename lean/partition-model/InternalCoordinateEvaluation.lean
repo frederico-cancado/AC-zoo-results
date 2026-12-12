@@ -28,12 +28,12 @@ private theorem realize_coordinateValue (coordinate f c : M) :
 itself an internal function graph. -/
 theorem exists_coordinateEvaluation (model : Models E ZF)
     {domain scalars vectors coordinate : M} (coordIn : E coordinate domain)
-    (full : ∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2)) :
+    (functions : ∀ f, E f vectors → Realize E ![f, domain, scalars] (mapsTo 0 1 2)) :
     ∃ evaluation, Realize E ![evaluation, vectors, scalars] (mapsTo 0 1 2) ∧
       ∀ f c, EdgeSpec E evaluation f c ↔ E f vectors ∧ EdgeSpec E f coordinate c := by
   have total (f : M) (hf : E f vectors) :
       ∃! c, Realize E (Fin.snoc (Fin.snoc ![coordinate] f) c) coordinateValue := by
-    have maps := (realize_mapsTo E ![f, domain, scalars] 0 1 2).mp ((full f).mp hf)
+    have maps := (realize_mapsTo E ![f, domain, scalars] 0 1 2).mp (functions f hf)
     obtain ⟨c, edge, unique⟩ := ((realize_functionOn E ![f, domain] 0 1).mp maps.1).2 coordinate coordIn
     refine ⟨c, ?_, fun other h => unique other ?_⟩
     · exact (realize_coordinateValue E coordinate f c).mpr edge
@@ -44,7 +44,7 @@ theorem exists_coordinateEvaluation (model : Models E ZF)
       ((edges f c).trans (and_congr_right fun _ => realize_coordinateValue E coordinate f c))
   refine ⟨evaluation, (realize_mapsTo E ![evaluation, vectors, scalars] 0 1 2).mpr ⟨graph, ?_⟩, spec⟩
   intro f c hf edge
-  have fm := (realize_mapsTo E ![f, domain, scalars] 0 1 2).mp ((full f).mp hf)
+  have fm := (realize_mapsTo E ![f, domain, scalars] 0 1 2).mp (functions f hf)
   exact fm.2 coordinate c coordIn ((spec f c).mp edge).2
 
 private def scalarCombinationStep : Formula 5 :=
@@ -64,7 +64,7 @@ fixed coordinate before adding its weighted contribution. -/
 theorem exists_scalarCombinationStep (model : Models E ZF)
     {domain scalars scalarSquare add mul vectors alphabet coordinate : M}
     (coordIn : E coordinate domain)
-    (full : ∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2))
+    (functions : ∀ f, E f vectors → Realize E ![f, domain, scalars] (mapsTo 0 1 2))
     (scalarCart : Realize E ![scalarSquare, scalars, scalars] (cartesian 0 1 2))
     (addMap : Realize E ![add, scalarSquare, scalars] (mapsTo 0 1 2))
     (mulMap : Realize E ![mul, scalarSquare, scalars] (mapsTo 0 1 2))
@@ -89,7 +89,7 @@ theorem exists_scalarCombinationStep (model : Models E ZF)
       ((realize_cartesian E ![product, scalars, alphabet] 0 1 2).mp productCart pair).mp hp
     obtain ⟨scalar, vector, ha, hv, letterOrder⟩ :=
       ((realize_cartesian E ![alphabet, scalars, vectors] 0 1 2).mp alphabetCart letter).mp hl
-    have vm := (realize_mapsTo E ![vector, domain, scalars] 0 1 2).mp ((full vector).mp hv)
+    have vm := (realize_mapsTo E ![vector, domain, scalars] 0 1 2).mp (functions vector hv)
     obtain ⟨coefficient, vc, uniqueC⟩ := ((realize_functionOn E ![vector, domain] 0 1).mp vm.1).2 coordinate coordIn
     have hc := vm.2 coordinate coefficient coordIn vc
     obtain ⟨scaled, ⟨scaledIn, scale⟩, uniqueScale⟩ := existsUnique_stepValue E model scalarCart mulMap ha hc
@@ -134,7 +134,7 @@ theorem exists_scalarCombinationStep (model : Models E ZF)
     obtain ⟨eqScalar, eqVector⟩ := orderedPair_injective E letterOrder' letterOrder
     subst scalar'
     subst vector'
-    have vm := (realize_mapsTo E ![vector, domain, scalars] 0 1 2).mp ((full vector).mp hv)
+    have vm := (realize_mapsTo E ![vector, domain, scalars] 0 1 2).mp (functions vector hv)
     exact output add addMap state scaled result hs
       (output mul mulMap scalar coefficient scaled ha (vm.2 coordinate coefficient coordIn vc) scale) sum
   refine ⟨product, op, productCart, maps, ?_⟩
@@ -166,7 +166,7 @@ theorem coordinate_wordFold_simulation (model : Models E ZF)
       alphabet vectorProduct vectorEval zeroVector zero coordinate evaluation scalarProduct scalarEval
       code vectorResult scalarResult : M}
     (hOmega : Realize E ![w] (omega 0)) (coordIn : E coordinate domain)
-    (full : ∀ f, E f vectors ↔ Realize E ![f, domain, scalars] (mapsTo 0 1 2))
+    (functions : ∀ f, E f vectors → Realize E ![f, domain, scalars] (mapsTo 0 1 2))
     (scalarCart : Realize E ![scalarSquare, scalars, scalars] (cartesian 0 1 2))
     (addMap : Realize E ![add, scalarSquare, scalars] (mapsTo 0 1 2))
     (mulMap : Realize E ![mul, scalarSquare, scalars] (mapsTo 0 1 2))
@@ -216,9 +216,9 @@ theorem coordinate_wordFold_simulation (model : Models E ZF)
     have scaledIn := output action actionProduct scalars vectors vectors scalar vector scaled actionCart actionMap scalarIn vectorIn scale
     have nextIn := output vectorEval vectorProduct vectors alphabet vectors state letter next setup.2.1 setup.2.2.1 stateIn letterIn vectorStep
     have scalarNextIn := output scalarEval scalarProduct scalars alphabet scalars value letter nextValue scalarCart' scalarMap valueIn letterIn scalarStep
-    have scaledMap := (realize_mapsTo E ![scaled, domain, scalars] 0 1 2).mp ((full scaled).mp scaledIn)
-    have nextMap := (realize_mapsTo E ![next, domain, scalars] 0 1 2).mp ((full next).mp nextIn)
-    have vectorMap := (realize_mapsTo E ![vector, domain, scalars] 0 1 2).mp ((full vector).mp vectorIn)
+    have scaledMap := (realize_mapsTo E ![scaled, domain, scalars] 0 1 2).mp (functions scaled scaledIn)
+    have nextMap := (realize_mapsTo E ![next, domain, scalars] 0 1 2).mp (functions next nextIn)
+    have vectorMap := (realize_mapsTo E ![vector, domain, scalars] 0 1 2).mp (functions vector vectorIn)
     have coefficientIn := vectorMap.2 coordinate coefficient coordIn vc
     obtain ⟨scaledCoordinate, scaledEdge, _⟩ :=
       ((realize_functionOn E ![scaled, domain] 0 1).mp scaledMap.1).2 coordinate coordIn
