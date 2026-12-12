@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `InternalIndexedFiniteStages` passed with 9,301 jobs on the documented pins.
+
 - The full partition-model `lake build Audit` including `compressedCharacters_inject_into_coordinates` passed with 9,300 jobs on the documented Lean 4.34.1, Mathlib, and OpenAI Math pins.
 
 - In `lean/linear-algebra`, `lake build FixedFieldProductProposals` and the full `lake build` both passed at `5eed360`. The later full build through `FixedFieldEnumeration` also passed under Lean 4.36.0.
@@ -317,3 +319,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalFiniteCompressedStagesComplete.exists_finiteCompressedCharacterStages_of_basis` constructs the finite compressed-character stages from an internal basis, linear operator family, and point-reachability system, using the proved general character bound instead of assuming it. Character eligibility, proposals, priority orders, allocation prerequisites, the final choice implication, and wider archive coverage remain open.
 
 `InternalCompressedCharacterCardinality.compressedCharacters_inject_into_coordinates` constructs an internal injection from a compressed-character set into its internally finite selected basis subset, under the displayed field, basis, coefficient, projection, and operator hypotheses. It combines the general rank theorem with `InternalFiniteCardinalBound.finite_target_injects_of_no_successor`. Eligibility and the remaining archive results are still open.
+
+`InternalIndexedFiniteStages.exists_priority_of_wellOrderedStages` constructs a priority well-order from finite stages indexed by point and parameter, assuming a well-order of parameters, coverage of the eligible set, and a linear tie-breaker. `exists_indexedFiniteStages` performs the ordinal reindexing, and `exists_priority_of_indexedStages` integrates the finite-stage priority theorem. The well-order of finite word families and eligible-character coverage remain to be derived from the fixed-field construction.

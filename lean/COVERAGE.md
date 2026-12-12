@@ -13,6 +13,8 @@ Source baseline for this register is AC-zoo-results commit [`74eb32d`](https://g
 
 For the fixed-field candidate, [`compressedCharacters_inject_into_coordinates`](partition-model/InternalCompressedCharacterCardinality.lean) proves the quantitative internal injection bound for compressed joint characters on any internally finite selected basis subset, under the hypotheses in its declaration. It uses [`finite_target_injects_of_no_successor`](partition-model/InternalFiniteCardinalBound.lean) and the internal finite-rank theorem. This does not establish eligibility, allocation, the final implication to choice, or equivalence of the basis encoding.
 
+[`exists_priority_of_wellOrderedStages`](partition-model/InternalIndexedFiniteStages.lean) combines finite stages with a supplied well-order of their parameters, coverage of the eligible set, and a linear tie-breaker to obtain a priority well-order. The word-family well-order and coverage are not discharged by that theorem.
+
 ## October 7 complete research report
 
 | Source section | Status |

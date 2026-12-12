@@ -1,3 +1,4 @@
+import InternalIndexedFiniteStages
 import InternalCompressedCharacterCardinality
 import InternalFiniteCardinalBound
 import InternalFiniteCompressedStagesComplete
@@ -1932,3 +1933,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedCharacterCardinality.compressedCharacters_inject_into_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedCharacterCardinality.compressedCharacters_inject_into_coordinates
+
+/-- info: 'OAI.PartitionConsistency.InternalIndexedFiniteStages.exists_indexedFiniteStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndexedFiniteStages.exists_indexedFiniteStages
+
+/-- info: 'OAI.PartitionConsistency.InternalIndexedFiniteStages.exists_priority_of_indexedStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndexedFiniteStages.exists_priority_of_indexedStages
+
+/-- info: 'OAI.PartitionConsistency.InternalIndexedFiniteStages.exists_priority_of_wellOrderedStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndexedFiniteStages.exists_priority_of_wellOrderedStages
