@@ -1260,3 +1260,12 @@ name = "InternalFiberSumMap"
 
 [[lean_lib]]
 name = "InternalFiberSumLinearity"
+
+[[lean_lib]]
+name = "InternalFiberSumCoordinates"
+
+[[lean_lib]]
+name = "InternalLinearKernelCosets"
+
+[[lean_lib]]
+name = "InternalKernelComplementFibers"

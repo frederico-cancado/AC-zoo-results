@@ -37,6 +37,8 @@ import InternalLinearMapKernel
 import InternalFiberSumGraph
 import InternalFiberSumMap
 import InternalFiberSumLinearity
+import InternalFiberSumCoordinates
+import InternalKernelComplementFibers
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3268,3 +3270,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiberSumLinearity.exists_fiberSumLinearMap_with_kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiberSumLinearity.exists_fiberSumLinearMap_with_kernel
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberSumCoordinates.fiberSumMap_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberSumCoordinates.fiberSumMap_coordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelCosets.equal_images_kernel_coset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelCosets.equal_images_kernel_coset
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberSumCoordinates.sameFiber_coordinates_kernel_coset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberSumCoordinates.sameFiber_coordinates_kernel_coset
+
+/-- info: 'OAI.PartitionConsistency.InternalKernelComplementFibers.exists_complement_constant_on_fibers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalKernelComplementFibers.exists_complement_constant_on_fibers
