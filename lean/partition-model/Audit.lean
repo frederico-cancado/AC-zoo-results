@@ -1,3 +1,4 @@
+import InternalAllocatedBlockSplitting
 import InternalConstructedBlockSplitting
 import InternalFunctionVectorSpaceSpecs
 import InternalBasisBlockSplitting
@@ -1436,3 +1437,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalConstructedBlockSplitting.exists_constructedBlockSplitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalConstructedBlockSplitting.exists_constructedBlockSplitting
+
+/-- info: 'OAI.PartitionConsistency.InternalAllocatedBlockSplitting.allocation_has_constructed_splitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalAllocatedBlockSplitting.allocation_has_constructed_splitting
