@@ -239,3 +239,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalSingletonCharacterBound.singleton_compressedCharacters_unique` proves that at most one compressed bit character occurs on a singleton basis subset, and `singleton_compressedCharacterSet_finite` proves the corresponding character set finite. `singletonWitness_bit_iff_diagonal_nonzero` identifies each character bit using the operator's diagonal coefficient. The general finite-dimensional bound remains open.
 
 `InternalSingletonCharacterBound.atMostOne_compressedCharacterSet_finite` combines the empty and singleton cases: if the compression subset contains at most one basis element, its compressed-character set is finite. The corresponding assertion for arbitrary internally finite subsets remains unproved.
+
+`InternalOperatorFunctionalComposition.exists_composedScalarFunctional` constructs the composition of an internal linear self-map and a scalar linear functional and proves it is linear. This supports coordinate-level operator calculations, but does not prove joint-eigenvector independence or the general character bound.

@@ -777,3 +777,6 @@ name = "InternalFieldCancellation"
 
 [[lean_lib]]
 name = "InternalSingletonCharacterBound"
+
+[[lean_lib]]
+name = "InternalOperatorFunctionalComposition"

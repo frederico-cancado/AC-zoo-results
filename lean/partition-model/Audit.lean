@@ -1,3 +1,4 @@
+import InternalOperatorFunctionalComposition
 import InternalSingletonCharacterBound
 import InternalSingletonSpan
 import InternalFieldCancellation
@@ -1618,3 +1619,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSingletonCharacterBound.atMostOne_compressedCharacterSet_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSingletonCharacterBound.atMostOne_compressedCharacterSet_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalOperatorFunctionalComposition.exists_composedScalarFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOperatorFunctionalComposition.exists_composedScalarFunctional
