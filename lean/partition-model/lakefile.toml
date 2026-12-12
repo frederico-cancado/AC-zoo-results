@@ -1128,3 +1128,9 @@ name = "InternalOmegaSquareCountable"
 
 [[lean_lib]]
 name = "InternalOmegaSuccessorProposalRecursion"
+
+[[lean_lib]]
+name = "InternalCountableHistories"
+
+[[lean_lib]]
+name = "InternalCountableProposalRecursion"

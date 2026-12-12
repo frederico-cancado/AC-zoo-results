@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `countableHistory_nonembedding`, `countableStages_all_nonembedding`, and `exists_countableStages_goodProposalRecursion` passed with 9,372 jobs on the documented pins. A per-character good run exists over a supplied ordinal whose members all inject into omega, under the theorem's explicit field, basis, eigenfamily and graph hypotheses. This does not cover uncountable histories, establish a full Hartogs-length or uniform run, or finish allocation, the fixed-field implication, basis-encoding equivalence or the archive audit.
+
 - The partition-model `lake build Audit` including `omegaSquare_injects_omega`, `finiteSubsets_omega_injects_omega`, `omegaSuccessor_all_nonembedding`, and `exists_omegaSuccessor_goodProposalRecursion` passed with 9,370 jobs on the documented pins. The label-product nonembedding now holds through the first infinite history, giving a per-character omega-plus-one run under the theorem's explicit field, basis, eigenfamily and graph hypotheses. Uniform longer runs, all later ordinal stages, allocation, the fixed-field implication, basis-encoding equivalence and the full archive audit remain open.
 
 - The partition-model `lake build Audit` including `finiteHistory_nonembedding`, `finite_times_omega_injects_omega`, and `injects_omega_of_finite_initialSegments` passed with 9,368 jobs on the documented pins. This proves the Hartogs label-product nonembedding at every internally finite history. Infinite histories, the Hartogs-length extension, allocation, the fixed-field implication, basis-encoding equivalence and the full archive audit remain open.

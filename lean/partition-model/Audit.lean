@@ -3,6 +3,8 @@ import InternalFiniteProducts
 import InternalCountableWellOrders
 import InternalOmegaSquareCountable
 import InternalOmegaSuccessorProposalRecursion
+import InternalCountableHistories
+import InternalCountableProposalRecursion
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2910,3 +2912,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalOmegaSuccessorProposalRecursion.exists_omegaSuccessor_goodProposalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalOmegaSuccessorProposalRecursion.exists_omegaSuccessor_goodProposalRecursion
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableHistories.finiteSubsets_inject_of_inject' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableHistories.finiteSubsets_inject_of_inject
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableHistories.countableHistory_labels_inject_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableHistories.countableHistory_labels_inject_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableHistories.countableHistory_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableHistories.countableHistory_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableHistories.countableOrdinal_all_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableHistories.countableOrdinal_all_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableHistories.countableStages_all_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableHistories.countableStages_all_nonembedding
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableProposalRecursion.exists_countableStages_goodProposalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableProposalRecursion.exists_countableStages_goodProposalRecursion
