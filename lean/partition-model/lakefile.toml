@@ -1242,3 +1242,12 @@ name = "InternalProductMapExtension"
 
 [[lean_lib]]
 name = "InternalRetractMapExtension"
+
+[[lean_lib]]
+name = "InternalLinearMapKernel"
+
+[[lean_lib]]
+name = "InternalFiberCoefficientSum"
+
+[[lean_lib]]
+name = "InternalFiberSumGraph"
