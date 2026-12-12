@@ -84,6 +84,11 @@ theorem combinationFold_split_taggedFamily (model : Models E ZF)
       Spanned E w scalars vectors selected zero alphabet eval leftValue ∧
       Spanned E w scalars vectors outside zero alphabet eval rightValue ∧
       StepValue E add leftValue rightValue result ∧
+      (∃ leftWord, Realize E ![leftWord, n, alphabet] (mapsTo 0 1 2) ∧
+        OrderedPairSpec E leftCode n leftWord ∧ ∀ i, E i n → ∃ a v letter,
+          EdgeSpec E left i a ∧ EdgeSpec E tags i v ∧ EdgeSpec E leftWord i letter ∧
+            OrderedPairSpec E letter a v) ∧
+      (∀ i v a, EdgeSpec E tags i v → EdgeSpec E left i a → a ≠ scalarZero → E v selected) ∧
       (∀ i v a, EdgeSpec E tags i v → EdgeSpec E coefficients i a → E v selected → EdgeSpec E left i a) := by
   classical
   obtain ⟨indices, indexSpec⟩ := exists_taggedIndexSet E model (n := n) (tags := tags) (selected := selected)
@@ -124,10 +129,8 @@ theorem combinationFold_split_taggedFamily (model : Models E ZF)
       ((realize_mapsTo E ![word', n, alphabet] 0 1 2).mp wm).1).2 i hi
     obtain ⟨_, a, v, ca, tv, lp⟩ := (we i letter).mp edge
     exact ⟨a, v, letter, ca, tv, edge, lp⟩
-  have lspan : Spanned E w scalars vectors selected zero alphabet eval leftValue := by
-    apply combination_nonzeroTags_spanned E model omegaSpec field space setup generatingSub hn leftMap tagsInj
-      leftWordMap leftPair (termsFor left leftWord leftWordMap leftWordEdges) lf
-    intro i v a tag coeff ne
+  have leftNonzero (i v a : M) (tag : EdgeSpec E tags i v) (coeff : EdgeSpec E left i a)
+      (ne : a ≠ scalarZero) : E v selected := by
     rcases ((leftEdges i a).mp coeff).2 with ⟨hi, _⟩ | ⟨_, azero⟩
     · obtain ⟨_, u, tu, hu⟩ := (indexSpec i).mp hi
       have iIn := edge_mem_domain E tagInfo.1 tag
@@ -135,6 +138,9 @@ theorem combinationFold_split_taggedFamily (model : Models E ZF)
       have eq := (unique u tu).trans (unique v tag).symm
       exact eq ▸ hu
     · exact (ne azero).elim
+  have lspan : Spanned E w scalars vectors selected zero alphabet eval leftValue := by
+    exact combination_nonzeroTags_spanned E model omegaSpec field space setup generatingSub hn leftMap tagsInj
+      leftWordMap leftPair (termsFor left leftWord leftWordMap leftWordEdges) lf leftNonzero
   have rspan : Spanned E w scalars vectors outside zero alphabet eval rightValue := by
     apply combination_nonzeroTags_spanned E model omegaSpec field space setup generatingSub hn rightMap tagsInj
       rightWordMap rightPair (termsFor right rightWord rightWordMap rightWordEdges) rf
@@ -145,7 +151,8 @@ theorem combinationFold_split_taggedFamily (model : Models E ZF)
       exact (outsideSpec v).mpr ⟨tagInfo.2 i v iIn tag, notSelected⟩
     · exact (ne azero).elim
   refine ⟨outside, left, right, leftCode, rightCode, leftValue, rightValue, outsideSpec,
-    leftComb, rightComb, lf, rf, lspan, rspan, sum, ?_⟩
+    leftComb, rightComb, lf, rf, lspan, rspan, sum, ⟨leftWord, leftWordMap, leftPair,
+      termsFor left leftWord leftWordMap leftWordEdges⟩, leftNonzero, ?_⟩
   intro i v a tag coeff selectedIn
   have iIn := edge_mem_domain E tagInfo.1 tag
   exact (leftEdges i a).mpr ⟨iIn, .inl ⟨(indexSpec i).mpr ⟨iIn, v, tag, selectedIn⟩, coeff⟩⟩

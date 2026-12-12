@@ -1,3 +1,4 @@
+import InternalIndependentSupportedCombination
 import InternalCombinationSupportedSpan
 import InternalCombinationMaskSplit
 import InternalProductOfInjections
@@ -3969,3 +3970,43 @@ info: 'OAI.PartitionConsistency.InternalCombinationSupportedSpan.combinationFold
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalCombinationSupportedSpan.combinationFold_split_taggedFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentSupportedCombination.supported_graph_has_aligned_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentSupportedCombination.supported_graph_has_aligned_realization
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentSupportedCombination.supported_zeroCombination_coefficients_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentSupportedCombination.supported_zeroCombination_coefficients_zero
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentSupportedCombination.zero_sum_disjoint_independent_spans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentSupportedCombination.zero_sum_disjoint_independent_spans
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentSupportedCombination.zeroCombination_selectedBlock_coeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentSupportedCombination.zeroCombination_selectedBlock_coeff_zero
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentSupportedCombination.canonicalRows_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentSupportedCombination.canonicalRows_independent
