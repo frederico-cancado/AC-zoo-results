@@ -855,3 +855,6 @@ name = "InternalCompressedFamilyEigen"
 
 [[lean_lib]]
 name = "InternalFiniteCompressedWitnesses"
+
+[[lean_lib]]
+name = "InternalFiniteCompressedIndependence"
