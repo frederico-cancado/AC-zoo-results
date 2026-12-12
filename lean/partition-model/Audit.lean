@@ -66,6 +66,7 @@ import InternalSupportLabelRanks
 import InternalFiniteIndependentSpan
 import InternalFiniteSupportGroups
 import InternalFiniteCoordinateIndependence
+import InternalFiniteCoordinateSpanning
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3384,3 +3385,19 @@ info: 'OAI.PartitionConsistency.InternalFiniteCoordinateIndependence.exists_inde
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFiniteCoordinateIndependence.exists_independent_finiteCoordinateUnits
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteCoordinateSpanning.finiteCoordinateUnits_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoordinateSpanning.finiteCoordinateUnits_span
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteCoordinateSpanning.exists_finiteCoordinateBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoordinateSpanning.exists_finiteCoordinateBasis

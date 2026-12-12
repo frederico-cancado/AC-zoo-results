@@ -8,6 +8,9 @@ name = "InternalFiniteSupportGroups"
 [[lean_lib]]
 name = "InternalFiniteCoordinateIndependence"
 
+[[lean_lib]]
+name = "InternalFiniteCoordinateSpanning"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
