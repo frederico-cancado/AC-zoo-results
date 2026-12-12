@@ -1,3 +1,4 @@
+import InternalLinearKernelDependence
 import InternalPastBlockProjections
 import InternalProjectedLabelFibers
 import InternalSupportLabelRanks
@@ -2345,3 +2346,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalPastBlockProjections.exists_dependent_pastBlockProjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalPastBlockProjections.exists_dependent_pastBlockProjection
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.linear_injectiveOnSpan_of_trivialKernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.linear_injectiveOnSpan_of_trivialKernel
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.nonzero_kernel_of_dependent_indexed_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.nonzero_kernel_of_dependent_indexed_image
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.linearMap_fixes_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.linearMap_fixes_span
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.bitEigen_on_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.bitEigen_on_span
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.exists_nonzero_vector_avoiding_pastBlocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.exists_nonzero_vector_avoiding_pastBlocks
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearKernelDependence.exists_nonzero_bitEigenvector_avoiding_pastBlocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearKernelDependence.exists_nonzero_bitEigenvector_avoiding_pastBlocks

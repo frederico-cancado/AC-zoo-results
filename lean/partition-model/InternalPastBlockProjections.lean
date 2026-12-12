@@ -33,6 +33,10 @@ theorem exists_pastBlockProjectedFamily (model : Models E ZF)
       (∀ v g, EdgeSpec E coefficientMap v g ↔ E v vectors ∧
         VectorCoefficientGraph E w scalars vectors basis scalarZero zero alphabet eval v g) ∧
       LinearMapSpec E scalars vectors add action projection ∧
+      (∀ vector result originalGraph masked, EdgeSpec E projection vector result →
+        EdgeSpec E coefficientMap vector originalGraph → EdgeSpec E coefficientMap result masked →
+        ∀ b a, EdgeSpec E masked b a ↔ E b basis ∧
+          ((E b selected ∧ EdgeSpec E originalGraph b a) ∨ (¬ E b selected ∧ a = scalarZero))) ∧
       Realize E ![projected, theta, vectors] (mapsTo 0 1 2) ∧
       (∀ i v, EdgeSpec E projected i v ↔ E i theta ∧ ∃ u,
         EdgeSpec E original i u ∧ EdgeSpec E projection u v) ∧
@@ -57,7 +61,7 @@ theorem exists_pastBlockProjectedFamily (model : Models E ZF)
   have projectedOn := ((realize_mapsTo E ![projected, theta, vectors] 0 1 2).mp projectedMap).1
   obtain ⟨family, familySpec⟩ := exists_image E model projectedOn (fun _ h => h)
   refine ⟨selected, finiteSpace, coefficientMap, projection, projected, family, selectedSpec, finiteSpec,
-    coeffMap, coeffSpec, linear, projectedMap, projectedSpec, familySpec, ?_⟩
+    coeffMap, coeffSpec, linear, law, projectedMap, projectedSpec, familySpec, ?_⟩
   intro i v graph support b hi projEdge graphEdge supportSpec bSupport
   obtain ⟨_, originalVector, originalEdge, projectionEdge⟩ := (projectedSpec i v).mp projEdge
   have originalInfo := (realize_mapsTo E ![original, theta, vectors] 0 1 2).mp originalMap
@@ -104,7 +108,7 @@ theorem exists_dependent_pastBlockProjection (model : Models E ZF)
       ¬ (Realize E ![projected, theta, vectors] (injection 0 1 2) ∧
         Independent E w scalars vectors family scalarZero zero alphabet eval) := by
   obtain ⟨selected, finiteSpace, coefficientMap, projection, projected, family, selectedSpec, finiteSpec,
-    coeffMap, coeffSpec, linear, projectedMap, projectedSpec, familySpec, covered⟩ :=
+    coeffMap, coeffSpec, linear, _, projectedMap, projectedSpec, familySpec, covered⟩ :=
     exists_pastBlockProjectedFamily E model omegaSpec field space setup basisSpec blocksOn originalMap
   have notIndependent := no_indexed_independence_of_labelRank_obstruction E model omegaSpec field space setup
     basisSpec finiteSpec coeffMap coeffSpec blocksOn blockFinite blockSub familySpec disjoint covered ordinalTheta obstruction
