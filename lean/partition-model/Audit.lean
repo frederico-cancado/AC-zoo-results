@@ -1,3 +1,4 @@
+import InternalCompressedRankBridge
 import InternalFiniteBoundImpliesFinite
 import InternalCompressedWitnessSpan
 import InternalFiniteCompressedIndependence
@@ -1808,3 +1809,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteBoundImpliesFinite.finite_of_no_finite_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteBoundImpliesFinite.finite_of_no_finite_injection
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedRankBridge.compressedCharacters_finite_of_rankBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedRankBridge.compressedCharacters_finite_of_rankBound

@@ -864,3 +864,6 @@ name = "InternalCompressedWitnessSpan"
 
 [[lean_lib]]
 name = "InternalFiniteBoundImpliesFinite"
+
+[[lean_lib]]
+name = "InternalCompressedRankBridge"
