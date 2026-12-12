@@ -1,3 +1,5 @@
+import InternalSingletonSpan
+import InternalFieldCancellation
 import InternalFiniteCoefficientRealization
 import InternalCoefficientGraphInjective
 import InternalCompressedWitnessUnique
@@ -1591,3 +1593,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteCoefficientRealization.exists_basisCoefficientBijection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteCoefficientRealization.exists_basisCoefficientBijection
+
+/-- info: 'OAI.PartitionConsistency.InternalSingletonSpan.singletonSupported_eq_scalar_multiple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingletonSpan.singletonSupported_eq_scalar_multiple
+
+/-- info: 'OAI.PartitionConsistency.InternalFieldCancellation.nonzero_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFieldCancellation.nonzero_mul_eq_zero
