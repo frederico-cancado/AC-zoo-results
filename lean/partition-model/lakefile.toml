@@ -1383,3 +1383,6 @@ name = "InternalCombinationSupportedSpan"
 
 [[lean_lib]]
 name = "InternalIndependentSupportedCombination"
+
+[[lean_lib]]
+name = "InternalCodedReplacementFamily"

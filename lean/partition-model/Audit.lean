@@ -1,3 +1,4 @@
+import InternalCodedReplacementFamily
 import InternalIndependentSupportedCombination
 import InternalCombinationSupportedSpan
 import InternalCombinationMaskSplit
@@ -4010,3 +4011,27 @@ info: 'OAI.PartitionConsistency.InternalIndependentSupportedCombination.canonica
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentSupportedCombination.canonicalRows_independent
+
+/--
+info: 'OAI.PartitionConsistency.InternalCodedReplacementFamily.exists_coded_independent_sameSpan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCodedReplacementFamily.exists_coded_independent_sameSpan
+
+/--
+info: 'OAI.PartitionConsistency.InternalCodedReplacementFamily.finiteSpace_has_coded_independent_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCodedReplacementFamily.finiteSpace_has_coded_independent_replacement
+
+/--
+info: 'OAI.PartitionConsistency.InternalCodedReplacementFamily.finiteSubspace_has_coded_ambientBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCodedReplacementFamily.finiteSubspace_has_coded_ambientBasis
