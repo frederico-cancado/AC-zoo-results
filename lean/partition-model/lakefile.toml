@@ -636,3 +636,6 @@ name = "InternalCoefficientDifference"
 
 [[lean_lib]]
 name = "InternalBasisCoordinateUniqueness"
+
+[[lean_lib]]
+name = "InternalBasisCoordinates"
