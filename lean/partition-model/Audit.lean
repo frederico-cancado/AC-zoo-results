@@ -1,3 +1,4 @@
+import InternalFiniteCompressedWitnesses
 import InternalCompressedFamilyEigen
 import InternalBitCharacterIndependence
 import InternalFiniteSeparatorIteration
@@ -1776,3 +1777,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedFamilyEigen.compressedWitness_family_eigen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedFamilyEigen.compressedWitness_family_eigen
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCompressedWitnesses.exists_finiteCompressedWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCompressedWitnesses.exists_finiteCompressedWitnesses
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCompressedWitnesses.finiteCompressedWitnesses_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCompressedWitnesses.finiteCompressedWitnesses_injective

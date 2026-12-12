@@ -852,3 +852,6 @@ name = "InternalCompressedOperatorFamily"
 
 [[lean_lib]]
 name = "InternalCompressedFamilyEigen"
+
+[[lean_lib]]
+name = "InternalFiniteCompressedWitnesses"
