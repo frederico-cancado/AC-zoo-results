@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `stageEligibility_iff_nonempty_compression_of_basis` passed with 9,308 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including `exists_uniformCompressedCharacterPriority` passed with 9,307 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including uniform indexed and first-stage graphs passed with 9,305 jobs on the documented pins.
@@ -337,3 +339,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalUniformIndexedStages.exists_uniformIndexedStages` collects ordinal-indexed stage graphs for all points from a supplied parameter enumeration. `InternalUniformFirstStage.exists_uniformFirstStageGraphs` collects first-successful-stage maps under the stated ordinal, finite-stage, and coverage hypotheses. Constructing the parameter well-order, the final uniform priority relations, and source-component eligibility remains open.
 
 `InternalUniformStagePriorityComplete.exists_uniformCompressedCharacterPriority` constructs the exact compressed finite stages together with one eligibility graph and one priority-well-order graph over the basis, assuming the stated internal basis and operator data, ordinal character indices, and a supplied well-order of finite word families. `InternalUniformPriority.exists_uniformPriority_of_finiteStages` provides the general uniform priority construction and does not assume finite first-stage fibers separately. The word-family well-order, equivalence with the manuscript’s nonempty-coordinate eligibility, source-component argument, proposal lists, and final implication remain open.
+
+`InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis` identifies the stage-defined eligible set with characters compressed on a nonempty finite subset of a finite-word reachable set, under the stated basis and graph specifications. The proof uses `InternalCompressedNonempty.compressedCharacter_has_coordinate`; a well-order of finite word families, the source-component argument, proposal lists, and the final implication remain open.

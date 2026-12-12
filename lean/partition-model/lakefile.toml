@@ -939,3 +939,6 @@ name = "InternalUniformPriority"
 
 [[lean_lib]]
 name = "InternalUniformStagePriorityComplete"
+
+[[lean_lib]]
+name = "InternalCompressedEligibilityMeaning"

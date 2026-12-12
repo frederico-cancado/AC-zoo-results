@@ -1,3 +1,4 @@
+import InternalCompressedEligibilityMeaning
 import InternalUniformStagePriorityComplete
 import InternalUniformPriority
 import InternalUniformFirstStage
@@ -2019,3 +2020,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformCompressedCharacterPriority' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalUniformStagePriorityComplete.exists_uniformCompressedCharacterPriority
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis
