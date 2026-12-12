@@ -642,3 +642,6 @@ name = "InternalBasisCoordinates"
 
 [[lean_lib]]
 name = "InternalBasisCoordinateAddition"
+
+[[lean_lib]]
+name = "InternalBasisCoordinateScaling"

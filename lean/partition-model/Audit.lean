@@ -1,3 +1,4 @@
+import InternalBasisCoordinateScaling
 import InternalBasisCoordinateAddition
 import InternalBasisCoordinates
 import InternalBasisCoordinateUniqueness
@@ -1225,3 +1226,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateAddition.basisCoordinate_preserves_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisCoordinateAddition.basisCoordinate_preserves_add
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.exists_vectorMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.exists_vectorMultiplier
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.combinationFold_scale_aligned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.combinationFold_scale_aligned
