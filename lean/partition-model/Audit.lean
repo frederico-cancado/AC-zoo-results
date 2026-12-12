@@ -74,6 +74,7 @@ import InternalCanonicalPivotCoordinates
 import InternalPivotRowNormalization
 import InternalFinitePivotWitnesses
 import InternalPivotEliminationOperation
+import InternalWordFoldInvariant
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3560,3 +3561,27 @@ info: 'OAI.PartitionConsistency.InternalPivotEliminationOperation.exists_pivotCl
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalPivotEliminationOperation.exists_pivotClearOperation
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordFoldInvariant.wordRun_preserves_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordFoldInvariant.wordRun_preserves_formula
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordFoldInvariant.wordFold_preserves_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordFoldInvariant.wordFold_preserves_formula
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordFoldInvariant.pivotClearFold_preserves_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordFoldInvariant.pivotClearFold_preserves_coordinate

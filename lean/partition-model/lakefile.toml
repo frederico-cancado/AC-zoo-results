@@ -32,6 +32,9 @@ name = "InternalFinitePivotWitnesses"
 [[lean_lib]]
 name = "InternalPivotEliminationOperation"
 
+[[lean_lib]]
+name = "InternalWordFoldInvariant"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
