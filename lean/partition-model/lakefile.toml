@@ -23,6 +23,9 @@ name = "InternalFiniteLinearSortedSupports"
 [[lean_lib]]
 name = "InternalCanonicalPivotCoordinates"
 
+[[lean_lib]]
+name = "InternalPivotRowNormalization"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true

@@ -71,6 +71,7 @@ import InternalCoordinateCoefficientValues
 import InternalUniformCoordinateSupportGroups
 import InternalFiniteLinearSortedSupports
 import InternalCanonicalPivotCoordinates
+import InternalPivotRowNormalization
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3501,3 +3502,19 @@ info: 'OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.normalizedPivo
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalCanonicalPivotCoordinates.normalizedPivotRow_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalPivotRowNormalization.pivot_has_normalized_leadingWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPivotRowNormalization.pivot_has_normalized_leadingWitness
+
+/--
+info: 'OAI.PartitionConsistency.InternalPivotRowNormalization.eliminate_normalizedPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPivotRowNormalization.eliminate_normalizedPivot
