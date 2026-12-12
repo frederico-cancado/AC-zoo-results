@@ -1,3 +1,6 @@
+import InternalFiniteCoefficientRealization
+import InternalCoefficientGraphInjective
+import InternalCompressedWitnessUnique
 import InternalCompressedNonempty
 import InternalCompressedCharacterStages
 import InternalCompressedCharacters
@@ -1564,3 +1567,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedNonempty.empty_has_no_compressedCharacter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedNonempty.empty_has_no_compressedCharacter
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedWitnessUnique.compressedWitness_has_nonzero_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedWitnessUnique.compressedWitness_has_nonzero_coordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedWitnessUnique.compressedWitness_character_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedWitnessUnique.compressedWitness_character_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientGraphInjective.combinationGraph_same_implies_equal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientGraphInjective.combinationGraph_same_implies_equal
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientGraphInjective.vectorCoefficientGraph_same_implies_equal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientGraphInjective.vectorCoefficientGraph_same_implies_equal
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCoefficientRealization.finiteCoefficientGraph_has_vector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoefficientRealization.finiteCoefficientGraph_has_vector
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCoefficientRealization.exists_basisCoefficientBijection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCoefficientRealization.exists_basisCoefficientBijection

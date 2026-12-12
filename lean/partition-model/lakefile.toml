@@ -759,3 +759,12 @@ name = "InternalCompressedCharacterStages"
 
 [[lean_lib]]
 name = "InternalCompressedNonempty"
+
+[[lean_lib]]
+name = "InternalCompressedWitnessUnique"
+
+[[lean_lib]]
+name = "InternalCoefficientGraphInjective"
+
+[[lean_lib]]
+name = "InternalFiniteCoefficientRealization"

@@ -227,3 +227,9 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalCompressedCharacterStages.exists_finiteCompressedCharacterStages` constructs the finite character stages from the point-reachability system, conditional on finiteness of each compressed-character set on a finite coordinate subset. Its exact `bound` hypothesis is not yet proved internally; consequently this theorem does not establish the eligibility or choice claims.
 
 `InternalCompressedNonempty.compressedCharacter_has_coordinate` proves that any compressed character has a nonzero basis coordinate in its specified subset; `empty_has_no_compressedCharacter` proves the empty-subset case. The general finite-dimensional character bound is not yet proved.
+
+`InternalCompressedWitnessUnique.compressedWitness_character_unique` proves that a single nonzero vector cannot witness two distinct compressed bit characters under the stated total operator and coordinate-map hypotheses. `compressedWitness_has_nonzero_coordinate` gives the nonzero coordinate used in the proof. This is weaker than independence of witnesses for distinct characters and does not prove the finite-dimensional bound.
+
+`InternalCoefficientGraphInjective.combinationGraph_same_implies_equal` and `vectorCoefficientGraph_same_implies_equal` prove that equal finite coefficient graphs have equal vector values, without an independence assumption. This is the converse direction to coefficient-graph uniqueness and supports the remaining compressed-vector algebra.
+
+`InternalFiniteCoefficientRealization.finiteCoefficientGraph_has_vector` realizes every finitely supported scalar graph on a generating set as a finite combination, without independence. `exists_basisCoefficientBijection` proves that a basis coefficient map is a bijection from the vector set onto the finitely supported scalar graphs on the basis. The latter is a set-level bijection; transport of its linear structure is not asserted here.
