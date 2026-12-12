@@ -1,3 +1,4 @@
+import InternalLeastDependentSubset
 import InternalFreshVectorCandidates
 import InternalLinearKernelDependence
 import InternalPastBlockProjections
@@ -2387,3 +2388,47 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFreshVectorCandidates.exists_nonempty_freshVectorCandidates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFreshVectorCandidates.exists_nonempty_freshVectorCandidates
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteSubsetSizeOrder.exists_sizeFirstFiniteSubsetOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteSubsetSizeOrder.exists_sizeFirstFiniteSubsetOrder
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteSubsetSizeOrder.exists_unique_firstCandidate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteSubsetSizeOrder.exists_unique_firstCandidate
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.realize_indexedDependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.realize_indexedDependent
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_collision
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_not_injective
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_dependent_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_dependent_image
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_indexedDependence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.finiteDependentSubset_of_indexedDependence
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.exists_ordinalMembershipWellOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.exists_ordinalMembershipWellOrder
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.exists_unique_least_dependentSubset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.exists_unique_least_dependentSubset
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.exists_leastSize_dependentSubset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.exists_leastSize_dependentSubset
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastDependentSubset.exists_least_dependent_pastBlockSubset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastDependentSubset.exists_least_dependent_pastBlockSubset

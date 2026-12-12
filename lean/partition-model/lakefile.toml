@@ -1056,3 +1056,9 @@ name = "InternalFreshEligibleBlocks"
 
 [[lean_lib]]
 name = "InternalFreshVectorCandidates"
+
+[[lean_lib]]
+name = "InternalFiniteSubsetSizeOrder"
+
+[[lean_lib]]
+name = "InternalLeastDependentSubset"
