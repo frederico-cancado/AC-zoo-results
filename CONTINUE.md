@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `finiteWords_wellorderable` and ordinal-label compressed priorities passed with 9,322 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including `fixedLengthWords_wellorderable` passed with 9,316 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including finite-subset sorted coding and the conditional word-family order passed with 9,312 jobs on the documented pins.
@@ -349,3 +351,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalSortedFiniteSubsets.exists_sortedCodeInjection` constructs an internal injection from finite subsets of an internal well-order into its finite words, by canonical increasing enumerations; it uses `InternalOrdinalPresentationUnique.ordinalPresentation_graph_unique`. `InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords` reduces the needed finite-word-family well-order to the explicitly assumed finite-word well-orderability principle, which remains unproved internally.
 
 `InternalFixedWordsWellorderable.fixedLengthWords_wellorderable` uses first-order induction in each ZF model to prove that every internally finite fixed-length word space over a well-orderable alphabet is well-orderable. The successor case uses `InternalFixedLengthWords.exists_appendSliceBijection` and `InternalWellOrderedProducts.exists_lexProductWellOrder`; `InternalWellOrderedStageFibers.exists_wellOrder_of_wellOrderedStageFibers` handles ordinal-indexed families with uniformly compared well-ordered fibers. These results do not yet construct the uniform comparison of all finite-length word slices, so the finite-word well-orderability principle remains open.
+
+`InternalFiniteWordsWellorderable.finiteWords_wellorderable` proves inside arbitrary ZF models that finite words over any well-orderable alphabet are well-orderable, including internally nonstandard finite lengths. `InternalFixedWordsLexOrder.exists_uniformFixedWordsLexOrder` supplies one comparison for all fixed-length slices, and `InternalWellOrderedStageFibers.exists_wellOrder_of_wellOrderedStageFibers` combines those slices by the internal length map. `InternalCompressedPriorityFromBasis.exists_uniformCompressedCharacterPriority_of_ordinal_labels` consequently constructs the compressed-stage eligibility and uniform priority graphs without assuming a word-family well-order. Source-component eligibility, long disjoint proposal lists, the allocation connection, the final choice implication, and wider archive coverage remain open.

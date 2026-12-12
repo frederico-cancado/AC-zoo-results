@@ -966,3 +966,21 @@ name = "InternalFixedLengthWords"
 
 [[lean_lib]]
 name = "InternalFixedWordsWellorderable"
+
+[[lean_lib]]
+name = "InternalWordLexSuccessor"
+
+[[lean_lib]]
+name = "InternalWellOrderTransport"
+
+[[lean_lib]]
+name = "InternalWordLexRelation"
+
+[[lean_lib]]
+name = "InternalFixedWordsLexOrder"
+
+[[lean_lib]]
+name = "InternalFiniteWordsWellorderable"
+
+[[lean_lib]]
+name = "InternalCompressedPriorityFromBasis"
