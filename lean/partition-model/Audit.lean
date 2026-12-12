@@ -3351,3 +3351,27 @@ info: 'OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_finite_exactS
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_finite_exactSupport_group
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_finiteFiber_supportMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_finiteFiber_supportMap
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_basisSupportMap_with_finiteFibers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_basisSupportMap_with_finiteFibers
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_uniform_basisSupportGroups' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportGroups.exists_uniform_basisSupportGroups
