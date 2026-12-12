@@ -1071,3 +1071,6 @@ name = "InternalIndependentImageKernel"
 
 [[lean_lib]]
 name = "InternalNormalizedProposalStep"
+
+[[lean_lib]]
+name = "InternalFirstDependentFormula"

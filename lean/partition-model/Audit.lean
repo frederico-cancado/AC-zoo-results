@@ -1,3 +1,4 @@
+import InternalFirstDependentFormula
 import InternalNormalizedProposalStep
 import InternalIndependentImageKernel
 import InternalMinimalDependentDeletion
@@ -263,6 +264,30 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstOrDefault' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstOrDefault
+
+/--
+info: 'OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstIndexedDependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstIndexedDependent
+
+/--
+info: 'OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstDependent_of_indexedDependence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFirstDependentFormula.existsUnique_firstDependent_of_indexedDependence
 
 /--
 info: 'OAI.PartitionConsistency.InternalNormalizedProposalStep.normalizedVector_nonzero' depends on axioms: [propext,
