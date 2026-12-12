@@ -1,3 +1,4 @@
+import InternalFiniteGraphSource
 import InternalCompressedPriorityFromBasis
 import InternalFixedWordsWellorderable
 import InternalWellOrderedStageFibers
@@ -2156,3 +2157,31 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedPriorityFromBasis.exists_uniformCompressedCharacterPriority_of_ordinal_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedPriorityFromBasis.exists_uniformCompressedCharacterPriority_of_ordinal_labels
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphReachability.realize_graphReach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphReachability.realize_graphReach
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphReachability.realize_sourceVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphReachability.realize_sourceVertex
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphReachability.exists_reachGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphReachability.exists_reachGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphReachability.exists_sourceVertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphReachability.exists_sourceVertices
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphAncestors.exists_ancestorCodeGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphAncestors.exists_ancestorCodeGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphSource.finite_graph_has_source' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphSource.finite_graph_has_source
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteGraphSource.exists_sourceBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteGraphSource.exists_sourceBlock

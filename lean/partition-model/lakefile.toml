@@ -984,3 +984,12 @@ name = "InternalFiniteWordsWellorderable"
 
 [[lean_lib]]
 name = "InternalCompressedPriorityFromBasis"
+
+[[lean_lib]]
+name = "InternalFiniteGraphReachability"
+
+[[lean_lib]]
+name = "InternalFiniteGraphAncestors"
+
+[[lean_lib]]
+name = "InternalFiniteGraphSource"
