@@ -1,3 +1,4 @@
+import InternalProposalRecursion
 import InternalProposalFormula
 import InternalProposalTailUnique
 import InternalCanonicalBasisProjection
@@ -268,6 +269,38 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalRecursion.exists_goodProposalRecursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalRecursion.exists_goodProposalRecursion
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalRecursion.proposalRecursion_has_goodBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalRecursion.proposalRecursion_has_goodBlocks
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalRecursion.proposalStep_preserves_validity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalRecursion.proposalStep_preserves_validity
+
+/--
+info: 'OAI.PartitionConsistency.InternalProposalRecursion.exists_proposalRecursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalProposalRecursion.exists_proposalRecursion
 
 /--
 info: 'OAI.PartitionConsistency.InternalProposalFormula.realize_proposalFormula_iff_witness' depends on axioms: [propext,

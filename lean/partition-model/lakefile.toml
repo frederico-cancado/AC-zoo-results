@@ -1086,3 +1086,6 @@ name = "InternalProposalTailUnique"
 
 [[lean_lib]]
 name = "InternalProposalFormula"
+
+[[lean_lib]]
+name = "InternalProposalRecursion"
