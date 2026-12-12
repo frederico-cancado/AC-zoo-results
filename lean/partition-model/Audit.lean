@@ -35,6 +35,7 @@ import InternalProductMapExtension
 import InternalRetractMapExtension
 import InternalLinearMapKernel
 import InternalFiberSumGraph
+import InternalFiberSumMap
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3242,3 +3243,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiberSumGraph.exists_fiberSumGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiberSumGraph.exists_fiberSumGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberSumFinite.nonzero_fiberSum_has_input' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberSumFinite.nonzero_fiberSum_has_input
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberSumFinite.exists_finiteFiberSumGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberSumFinite.exists_finiteFiberSumGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiberSumMap.exists_fiberSumMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiberSumMap.exists_fiberSumMap

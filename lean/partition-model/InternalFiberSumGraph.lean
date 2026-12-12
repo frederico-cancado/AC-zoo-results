@@ -34,11 +34,11 @@ private theorem realize_fiberMask (domain projection zero vector index masked : 
   · intro h x y
     exact ⟨(h x y).mp, fun hx hy => (h x y).mpr ⟨hx, hy⟩⟩
 
-private def fiberSum : Formula 9 :=
+def fiberSum : Formula 9 :=
   .ex ((rename ![0, 1, 2, 3, 7, 9] fiberMask).conj
     (rename ![4, 5, 6, 2, 0, 9, 8] coefficientSum))
 
-private theorem realize_fiberSum (domain projection zero vector w scalars add index result : M) :
+theorem realize_fiberSum (domain projection zero vector w scalars add index result : M) :
     Realize E ![domain, projection, zero, vector, w, scalars, add, index, result] fiberSum ↔
       ∃ masked, FiberMaskSpec E domain projection zero vector index masked ∧
         CoefficientSum E w scalars add zero domain masked result := by
