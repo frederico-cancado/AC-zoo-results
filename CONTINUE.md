@@ -1,5 +1,7 @@
 # Continue the AC ZOO formalization
 
+**Reading the progress notes:** Later named results supersede earlier statements that a step remained open. The overall fixed-field choice implication and full archive audit remain unverified.
+
 Work in [AC-zoo-results](https://github.com/frederico-cancado/AC-zoo-results) on `lean/archive-formalizations`. Use `git log -1 --oneline` to identify the current checkpoint. Read the [coverage register](lean/COVERAGE.md), the [Lean build guide](lean/README.md), the package READMEs, and the [publishing and rights notes](PUBLISHING_AND_RIGHTS.md) before editing.
 
 The objective is to locate and inventory the AC ZOO archives, formalize their proved results in Lean, and publish verified checkpoints on this branch. Use the published source versions and historical status records to distinguish completed arguments, conditional results, and open questions. Cite each checked result by its Lean declaration and preserve the root CC BY 4.0 license, the OpenAI construction attribution, and third-party rights notices.
@@ -175,3 +177,9 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalCoefficientSumLinearity.coefficientSum_add` and `coefficientSum_scale` prove that sums of finitely supported scalar graphs preserve pointwise addition and scalar multiplication. The proofs construct common finite support unions and use the zero-extension theorem. Applying these results to the independent-span coefficient-sum map remains open.
 
 `InternalSpanSumLinearity.exists_spanSumFunctional` constructs a scalar linear functional on the span of any independent set that sends each generator to one. Its named additivity and scalar-compatibility results are `spanCoefficientSum_add` and `spanCoefficientSum_scale`. The application to block indicators and the full fixed-field implication remain open.
+
+`InternalIndependentFunctionalExtension.independent_has_normalized_functional_of_bases` proves that the fixed-field basis hypothesis supplies an ambient scalar linear functional taking value one on every member of an independent set. This combines `exists_spanSumFunctional` with the compiled functional-extension theorem. Applying it to block indicators and the full fixed-field implication remain open.
+
+`InternalBlockNormalizedFunctional.finite_blocks_have_normalized_functional` applies the fixed-field basis hypothesis and the compiled independence of disjoint nonempty finite block indicators to construct an ambient scalar linear functional sending all those indicators to one. Connecting this functional to the existing conditional linear splitting and deriving the full fixed-field implication remain open.
+
+`InternalBasisBlockSplitting.exists_linearSplitting_of_bases` discharges the normalized-functional hypothesis of the conditional block splitting from the fixed-field basis hypothesis, for the explicitly supplied internal field, ambient and finite-support function-space structures, units, and disjoint nonempty finite blocks. Deriving the full fixed-field choice implication and completing the archive audit remain open.

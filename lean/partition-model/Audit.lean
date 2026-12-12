@@ -1,3 +1,6 @@
+import InternalBasisBlockSplitting
+import InternalBlockNormalizedFunctional
+import InternalIndependentFunctionalExtension
 import InternalSpanSumLinearity
 import InternalCoefficientSumLinearity
 import InternalCoefficientSumExtension
@@ -1403,3 +1406,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSpanSumLinearity.exists_spanSumFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSpanSumLinearity.exists_spanSumFunctional
+
+/-- info: 'OAI.PartitionConsistency.InternalIndependentFunctionalExtension.independent_has_normalized_functional_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalIndependentFunctionalExtension.independent_has_normalized_functional_of_bases
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockNormalizedFunctional.block_indicators_have_normalized_functional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockNormalizedFunctional.block_indicators_have_normalized_functional
+
+/-- info: 'OAI.PartitionConsistency.InternalBlockNormalizedFunctional.finite_blocks_have_normalized_functional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBlockNormalizedFunctional.finite_blocks_have_normalized_functional
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisBlockSplitting.exists_linearSplitting_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisBlockSplitting.exists_linearSplitting_of_bases

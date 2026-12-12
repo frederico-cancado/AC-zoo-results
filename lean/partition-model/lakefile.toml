@@ -684,3 +684,12 @@ name = "InternalCoefficientSumLinearity"
 
 [[lean_lib]]
 name = "InternalSpanSumLinearity"
+
+[[lean_lib]]
+name = "InternalIndependentFunctionalExtension"
+
+[[lean_lib]]
+name = "InternalBlockNormalizedFunctional"
+
+[[lean_lib]]
+name = "InternalBasisBlockSplitting"
