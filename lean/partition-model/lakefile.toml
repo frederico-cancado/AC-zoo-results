@@ -909,3 +909,6 @@ name = "InternalFiniteRank"
 
 [[lean_lib]]
 name = "InternalCompressedCharacterFinite"
+
+[[lean_lib]]
+name = "InternalFiniteCompressedStagesComplete"

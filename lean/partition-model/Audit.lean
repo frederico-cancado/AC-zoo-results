@@ -1,3 +1,4 @@
+import InternalFiniteCompressedStagesComplete
 import InternalCompressedCharacterFinite
 import InternalEmptySpan
 import InternalFiniteBijectionRemoval
@@ -1917,3 +1918,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedCharacterFinite.compressedCharacters_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedCharacterFinite.compressedCharacters_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCompressedStagesComplete.exists_finiteCompressedCharacterStages_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCompressedStagesComplete.exists_finiteCompressedCharacterStages_of_basis
