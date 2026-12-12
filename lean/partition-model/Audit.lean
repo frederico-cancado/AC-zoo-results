@@ -32,6 +32,7 @@ import InternalDiagonalSumLinearity
 import InternalDiagonalSingleValue
 import InternalCoordinateTranspose
 import InternalProductMapExtension
+import InternalRetractMapExtension
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3215,3 +3216,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProductMapExtension.bases_extend_linearMap_to_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProductMapExtension.bases_extend_linearMap_to_product
+
+/-- info: 'OAI.PartitionConsistency.InternalRetractMapExtension.product_zero_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRetractMapExtension.product_zero_spec
+
+/-- info: 'OAI.PartitionConsistency.InternalRetractMapExtension.bases_extend_linearMap_to_retract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRetractMapExtension.bases_extend_linearMap_to_retract
+
+/-- info: 'OAI.PartitionConsistency.InternalRetractMapExtension.bases_characterSpace_has_extension_property' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRetractMapExtension.bases_characterSpace_has_extension_property
