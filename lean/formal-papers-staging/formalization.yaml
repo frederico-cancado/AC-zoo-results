@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "cancado-fixed-field-bases"
+  description: "Lean 4 formalization of \"Bases over one fixed field and the axiom of choice\" (cancado-fixed-field-bases)."
+  authors:
+    - "Frederico Cançado"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Bases over one fixed field and the axiom of choice"
+    authors:
+      - "Frederico Cançado"
+    id: "cancado-fixed-field-bases"
+    type: "other"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "participated"
+    year: 2026
+    url: "https://github.com/frederico-cancado/AC-zoo-results/blob/74eb32d5a90f63ab8896a0d6ad2cd91f6c50abaa/articles/2026-12-07-fixed-field-bases/fixed-field-bases.md"
+    source_category: "other"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI GPT-6"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "unchecked"

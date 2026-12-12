@@ -166,6 +166,8 @@ The following working-source files are included in the pinned Lean 4.36.0 resear
 
 ## Formal Papers preflight
 
+The [staging package](formal-papers-staging/README.md) contains 20 typed intermediate modules from the fixed-field proof. The pinned Lean 4.36 package build, source and style checks, documentation linter, module-system check, and foundational-axiom audit passed for that typed scope. Its first-order proof and the manuscript equivalence remain outside this staging checkpoint; no upstream PR has been submitted.
+
 The 10 December 2026 recheck read the [current contribution guide at `7308d77`](https://github.com/google-deepmind/formal-papers/blob/7308d778fb017668cbed66cd6ebb2cd693f6d181/CONTRIBUTING.md). Its duplicate check applies to [the existing package at `1e81b72`](https://github.com/google-deepmind/formal-papers-2024/blob/1e81b725a9d6ad591f377edb9ec75d4f0bef2f54/arxiv/2407.14091/formalization.yaml), which formalizes v1 of Hao Huang and Yi Zhang's *On a d-degree Erdős–Ko–Rado Theorem*. The metadata continues to report zero admissions and lists `propext`, `Classical.choice`, and `Quot.sound`. The independent AC ZOO checkpoints belong on this archive's review branch.
 
 ## Additional checked allocation infrastructure
