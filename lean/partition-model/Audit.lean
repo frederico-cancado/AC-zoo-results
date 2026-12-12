@@ -72,6 +72,7 @@ import InternalUniformCoordinateSupportGroups
 import InternalFiniteLinearSortedSupports
 import InternalCanonicalPivotCoordinates
 import InternalPivotRowNormalization
+import InternalFinitePivotWitnesses
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3518,3 +3519,19 @@ info: 'OAI.PartitionConsistency.InternalPivotRowNormalization.eliminate_normaliz
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalPivotRowNormalization.eliminate_normalizedPivot
+
+/--
+info: 'OAI.PartitionConsistency.InternalFinitePivotWitnesses.exists_finite_leadingWitnessFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFinitePivotWitnesses.exists_finite_leadingWitnessFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalFinitePivotWitnesses.pivots_finite_of_finiteSupportBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFinitePivotWitnesses.pivots_finite_of_finiteSupportBound

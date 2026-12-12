@@ -26,6 +26,9 @@ name = "InternalCanonicalPivotCoordinates"
 [[lean_lib]]
 name = "InternalPivotRowNormalization"
 
+[[lean_lib]]
+name = "InternalFinitePivotWitnesses"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
