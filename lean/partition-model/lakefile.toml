@@ -747,3 +747,15 @@ name = "InternalFinitePowerGraph"
 
 [[lean_lib]]
 name = "InternalFinitePowerExistence"
+
+[[lean_lib]]
+name = "InternalCompressedCharacters"
+
+[[lean_lib]]
+name = "InternalFiniteCharacterStages"
+
+[[lean_lib]]
+name = "InternalCompressedCharacterStages"
+
+[[lean_lib]]
+name = "InternalCompressedNonempty"

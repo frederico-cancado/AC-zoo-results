@@ -1,3 +1,7 @@
+import InternalCompressedNonempty
+import InternalCompressedCharacterStages
+import InternalCompressedCharacters
+import InternalFiniteCharacterStages
 import InternalFinitePowerExistence
 import InternalFinitePowerGraph
 import InternalFinitePowerSet
@@ -1536,3 +1540,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFinitePowerExistence.derives_finitePowerSetExists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFinitePowerExistence.derives_finitePowerSetExists
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedCharacters.exists_compressedCharacterSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedCharacters.exists_compressedCharacterSet
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedCharacters.exists_compressedCharacterGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedCharacters.exists_compressedCharacterGraph
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteCharacterStages.exists_finiteCharacterStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteCharacterStages.exists_finiteCharacterStages
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedCharacterStages.exists_finiteCompressedCharacterStages' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedCharacterStages.exists_finiteCompressedCharacterStages
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedNonempty.compressedCharacter_has_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedNonempty.compressedCharacter_has_coordinate
+
+/-- info: 'OAI.PartitionConsistency.InternalCompressedNonempty.empty_has_no_compressedCharacter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCompressedNonempty.empty_has_no_compressedCharacter

@@ -277,3 +277,9 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalFinitePowerGraph.exists_reachableSubsetFamilies` constructs one internal graph assigning each point and finite word family the finite power set of its reachable set. Every member of each such output is itself a finite subset of the state set. Finiteness of the compressed joint-character sets and the subsequent eligibility argument remain open.
 
 `InternalFinitePowerExistence.derives_finitePowerSetExists` derives the closed first-order sentence that every finite set has a finite power set from ZF, using completeness and the arbitrary-model result. This is a supporting ZF theorem, not the fixed-field choice implication.
+
+`InternalCompressedCharacters.exists_compressedCharacterGraph` defines the bit-valued joint-character set for each supplied basis subset using nonzero supported vectors and restricted output coordinates. `InternalFiniteCharacterStages.exists_finiteCharacterStages` constructs finite unions for finite families of finite character sets, explicitly assuming those individual sets are finite. The compressed character bound itself remains open in the internal model.
+
+`InternalCompressedCharacterStages.exists_finiteCompressedCharacterStages` constructs the finite character stages from the point-reachability system, conditional on finiteness of each compressed-character set on a finite coordinate subset. Its exact `bound` hypothesis is not yet proved internally; consequently this theorem does not establish the eligibility or choice claims.
+
+`InternalCompressedNonempty.compressedCharacter_has_coordinate` proves that any compressed character has a nonzero basis coordinate in its specified subset; `empty_has_no_compressedCharacter` proves the empty-subset case. The general finite-dimensional character bound is not yet proved.
