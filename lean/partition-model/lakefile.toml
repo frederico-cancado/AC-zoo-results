@@ -660,3 +660,9 @@ name = "InternalFiniteCoefficientSum"
 
 [[lean_lib]]
 name = "InternalSpanCoefficientSum"
+
+[[lean_lib]]
+name = "InternalSingletonCoefficientSum"
+
+[[lean_lib]]
+name = "InternalGeneratorCombination"

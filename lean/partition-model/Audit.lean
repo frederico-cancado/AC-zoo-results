@@ -1305,3 +1305,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalSpanCoefficientSum.exists_spanCoefficientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalSpanCoefficientSum.exists_spanCoefficientSum
+
+/-- info: 'OAI.PartitionConsistency.InternalSingletonCoefficientSum.oneHot_coefficientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingletonCoefficientSum.oneHot_coefficientSum
+
+/-- info: 'OAI.PartitionConsistency.InternalGeneratorCombination.generator_has_oneHotCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalGeneratorCombination.generator_has_oneHotCoefficients
+
+/-- info: 'OAI.PartitionConsistency.InternalSpanCoefficientSum.spanCoefficientSum_generator_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSpanCoefficientSum.spanCoefficientSum_generator_one

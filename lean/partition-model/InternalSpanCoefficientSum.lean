@@ -1,5 +1,7 @@
 import InternalIndependentSpanCoordinates
 import InternalFiniteCoefficientSum
+import InternalSingletonCoefficientSum
+import InternalGeneratorCombination
 
 /-! The sum of coefficients as an internal function on an independent span. -/
 
@@ -8,7 +10,7 @@ namespace OAI.PartitionConsistency.InternalSpanCoefficientSum
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordFold InternalGroupTable InternalFunctionVectorSpace InternalFunctionSpaces InternalLinearBasis
 open InternalIndependentSubsets InternalLinearSpan InternalBasisCoordinates InternalIndependentSpanCoordinates
-open InternalFiniteCoefficientSum
+open InternalFiniteCoefficientSum InternalSingletonCoefficientSum InternalGeneratorCombination
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -76,6 +78,35 @@ theorem exists_spanCoefficientSum (model : Models E ZF)
     obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, fold⟩ := sum
     exact InternalZeroWordFold.wordFold_result_mem E fold
   exact ⟨coefficientMap, sumMap, coeffOn, maps, coeffSpec, spec⟩
+
+/-- The coefficient-sum function sends every member of an independent
+generating set to one. -/
+theorem spanCoefficientSum_generator_one (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      generating alphabet evalProduct eval span coefficientMap sumMap generator : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : InternalFields.FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (independent : Independent E w scalars vectors generating scalarZero zero alphabet eval)
+    (spanSpec : ∀ x, E x span ↔ E x vectors ∧ Spanned E w scalars vectors generating zero alphabet eval x)
+    (coeffSpec : ∀ vector graph, EdgeSpec E coefficientMap vector graph ↔ E vector span ∧
+      VectorCoefficientGraph E w scalars vectors generating scalarZero zero alphabet eval vector graph)
+    (sumSpec : ∀ vector value, EdgeSpec E sumMap vector value ↔ E vector span ∧
+      ∃ graph, EdgeSpec E coefficientMap vector graph ∧ CoefficientSum E w scalars scalarAdd scalarZero generating graph value)
+    (generatorIn : E generator generating) : EdgeSpec E sumMap generator one := by
+  obtain ⟨graph, graphSpec, graphMap, graphValues, support, finite, supportSpec⟩ :=
+    generator_has_oneHotCoefficients E model omegaSpec field space setup independent.1 generatorIn
+  have generatorSpan : E generator span := by
+    obtain ⟨code, ⟨coefficients, n, tags, word, hn, cm, ti, wm, pair, terms, assignment⟩, fold⟩ := graphSpec
+    have combination : Combination E w scalars generating alphabet code coefficients :=
+      ⟨n, tags, word, hn, cm, ti, wm, pair, terms⟩
+    exact (spanSpec generator).mpr ⟨independent.1 generator generatorIn, code, coefficients, combination, fold⟩
+  have graphEdge := (coeffSpec generator graph).mpr ⟨generatorSpan, graphSpec⟩
+  have sumOne := oneHot_coefficientSum E model omegaSpec field generatorIn graphMap graphValues finite supportSpec
+  exact (sumSpec generator one).mpr ⟨generatorSpan, graph, graphEdge, sumOne⟩
+
+#print axioms spanCoefficientSum_generator_one
 
 #print axioms exists_spanCoefficientSum
 
