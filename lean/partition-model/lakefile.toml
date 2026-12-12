@@ -1119,3 +1119,6 @@ name = "InternalConstructedOmegaProposals"
 
 [[lean_lib]]
 name = "InternalFiniteProducts"
+
+[[lean_lib]]
+name = "InternalCountableWellOrders"

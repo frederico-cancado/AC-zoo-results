@@ -1,5 +1,6 @@
 import InternalConstructedOmegaProposals
 import InternalFiniteProducts
+import InternalCountableWellOrders
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2843,3 +2844,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteProducts.finite_history_bounded_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteProducts.finite_history_bounded_labels
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.injects_omega_of_finite_initialSegments' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableWellOrders.injects_omega_of_finite_initialSegments
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.hartogs_nonembedding_of_finite_initialSegments' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableWellOrders.hartogs_nonembedding_of_finite_initialSegments
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.omega_times_finite_injects_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableWellOrders.omega_times_finite_injects_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.product_injects_swapped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableWellOrders.product_injects_swapped
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.finite_times_omega_injects_omega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableWellOrders.finite_times_omega_injects_omega
+
+/-- info: 'OAI.PartitionConsistency.InternalCountableWellOrders.finiteHistory_nonembedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCountableWellOrders.finiteHistory_nonembedding

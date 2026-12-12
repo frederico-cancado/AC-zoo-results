@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `finiteHistory_nonembedding`, `finite_times_omega_injects_omega`, and `injects_omega_of_finite_initialSegments` passed with 9,368 jobs on the documented pins. This proves the Hartogs label-product nonembedding at every internally finite history. Infinite histories, the Hartogs-length extension, allocation, the fixed-field implication, basis-encoding equivalence and the full archive audit remain open.
+
 - The partition-model `lake build Audit` including `finite_subsets_of_finite`, `finite_cartesian`, `omega_rectangle_finite`, and `finite_history_bounded_labels` passed with 9,367 jobs on the documented pins. These establish finite bounded label sets inside arbitrary ZF models. Countability and the infinite-stage cardinal bound, the Hartogs-length extension, allocation, the fixed-field implication, basis-encoding equivalence and the full archive audit remain open.
 
 - The partition-model `lake build Audit` including `bases_construct_uniformOmegaProposals` passed with 9,366 jobs on the documented pins. From the encoded field-basis hypothesis and a family of subsets of an internal ordinal, it constructs the product, auxiliary graphs, pointwise eligibility well-orders and uniform omega-indexed finite nonempty blocks disjoint within each character's list. The Hartogs-length extension, allocation, fixed-field implication, basis-encoding equivalence and full archive audit remain open.
