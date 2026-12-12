@@ -1083,3 +1083,6 @@ name = "InternalCanonicalBasisProjection"
 
 [[lean_lib]]
 name = "InternalProposalTailUnique"
+
+[[lean_lib]]
+name = "InternalProposalFormula"

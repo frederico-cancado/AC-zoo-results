@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including `realize_proposalFormula_iff_witness`, `existsUnique_totalProposalFormula`, and `uniqueOrDefault_correct_of_exists` passed with 9,356 jobs on the documented pins. The semantic proposal now has a checked first-order encoding and a total unique fallback rule under the stated structural assumptions. Instantiating ordinal recursion, proving valid histories and the required nonembedding remain open.
+
 - The partition-model `lake build Audit` including `normalizedProposalTail_unique`, `proposalWitness_block_unique`, and `existsUnique_fixedOrder_eligibleProposal` passed with 9,355 jobs on the documented pins. The semantic proposal predicate has a unique finite nonempty eligible block for valid histories under the stated assumptions, including ordinal nonembedding. First-order encoding of the predicate, a total stage for arbitrary histories, the nonembedding and recursion remain open.
 
 - The partition-model `lake build Audit` including `pastProjection_and_choice_unique` and the strengthened `exists_fixedOrder_normalized_freshEligibleBlock` passed with 9,354 jobs on the documented pins. The eligible-block theorem now records the canonical first-order union, projection and projected-family formulas; their values and the dependent-set choice are jointly unique under the stated hypotheses. The remaining vector and block uniqueness, complete stage, ordinal nonembedding and recursion remain open.

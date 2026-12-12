@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+[`InternalProposalFormula.realize_proposalFormula_iff_witness`](InternalProposalFormula.lean) encodes the semantic proposal predicate in first-order logic. [`existsUnique_totalProposalFormula`](InternalProposalFormula.lean) proves a unique value for arbitrary histories under its stated structural hypotheses, with a fallback when no proposal exists; [`uniqueOrDefault_correct_of_exists`](InternalProposalFormula.lean) checks that the fallback is bypassed when a proposal exists. The ordinal nonembedding, recursion and validity of the resulting histories remain open.
+
 [`InternalProposalTailUnique.existsUnique_fixedOrder_eligibleProposal`](InternalProposalTailUnique.lean) proves a unique finite nonempty eligible proposal for a valid history under its displayed hypotheses, including ordinal nonembedding. Its `ProposalWitness` is a Lean-level predicate; encoding it as a first-order stage, handling arbitrary histories and completing the recursion remain open.
 
 [`InternalFixedOrderMinimal.pastProjection_and_choice_unique`](InternalFixedOrderMinimal.lean) proves that the earlier-block union, its coordinate projection, the projected family and the fixed-order dependent-set choice agree across witnesses. The corresponding formulas are recorded in `exists_fixedOrder_normalized_freshEligibleBlock`. This does not yet establish uniqueness of all normalized-vector and block data, the complete stage formula, the ordinal nonembedding, or the recursion.
