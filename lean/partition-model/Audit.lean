@@ -5,6 +5,9 @@ import InternalOmegaSquareCountable
 import InternalOmegaSuccessorProposalRecursion
 import InternalCountableHistories
 import InternalCountableProposalRecursion
+import InternalUniformCountableProposals
+import InternalUniformCountableProductProposals
+import InternalConstructedCountableProposals
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2936,3 +2939,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCountableProposalRecursion.exists_countableStages_goodProposalRecursion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCountableProposalRecursion.exists_countableStages_goodProposalRecursion
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformCountableProposals.exists_uniformCountableStagesGoodProposalRuns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformCountableProposals.exists_uniformCountableStagesGoodProposalRuns
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformCountableProductProposals.exists_productUniformCountableStagesProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformCountableProductProposals.exists_productUniformCountableStagesProposals
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedCountableProposals.exists_constructedUniformCountableProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedCountableProposals.exists_constructedUniformCountableProposals
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedCountableProposals.bases_construct_uniformCountableProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedCountableProposals.bases_construct_uniformCountableProposals

@@ -1134,3 +1134,12 @@ name = "InternalCountableHistories"
 
 [[lean_lib]]
 name = "InternalCountableProposalRecursion"
+
+[[lean_lib]]
+name = "InternalUniformCountableProposals"
+
+[[lean_lib]]
+name = "InternalUniformCountableProductProposals"
+
+[[lean_lib]]
+name = "InternalConstructedCountableProposals"
