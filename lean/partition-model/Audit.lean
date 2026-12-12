@@ -1,3 +1,4 @@
+import InternalRankOneLinearMap
 import InternalCompressedRankBridge
 import InternalFiniteBoundImpliesFinite
 import InternalCompressedWitnessSpan
@@ -1813,3 +1814,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedRankBridge.compressedCharacters_finite_of_rankBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedRankBridge.compressedCharacters_finite_of_rankBound
+
+/-- info: 'OAI.PartitionConsistency.InternalRankOneLinearMap.exists_rankOneLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRankOneLinearMap.exists_rankOneLinearMap
+
+/-- info: 'OAI.PartitionConsistency.InternalRankOneLinearMap.rankOne_fixes_normalized_pivot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRankOneLinearMap.rankOne_fixes_normalized_pivot
+
+/-- info: 'OAI.PartitionConsistency.InternalRankOneLinearMap.rankOne_kills_kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRankOneLinearMap.rankOne_kills_kernel
+
+/-- info: 'OAI.PartitionConsistency.InternalRankOneLinearMap.exists_pivotElimination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalRankOneLinearMap.exists_pivotElimination

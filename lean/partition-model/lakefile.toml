@@ -867,3 +867,6 @@ name = "InternalFiniteBoundImpliesFinite"
 
 [[lean_lib]]
 name = "InternalCompressedRankBridge"
+
+[[lean_lib]]
+name = "InternalRankOneLinearMap"
