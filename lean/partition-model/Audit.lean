@@ -1,3 +1,8 @@
+import InternalPointFiniteReachability
+import InternalFiniteSingletonMap
+import InternalUniformFiniteReachability
+import InternalWordFoldAllStarts
+import InternalFiniteTransitionAction
 import InternalFiniteTransitionStep
 import InternalBasisTransitionFamily
 import InternalBasisTransitionGraph
@@ -1465,3 +1470,31 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFiniteTransitionStep.exists_finiteTransitionStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFiniteTransitionStep.exists_finiteTransitionStep
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteTransitionAction.exists_finiteTransitionAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteTransitionAction.exists_finiteTransitionAction
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteTransitionAction.exists_finiteWordTransition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteTransitionAction.exists_finiteWordTransition
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteTransitionAction.exists_finiteWordFamilyReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteTransitionAction.exists_finiteWordFamilyReachability
+
+/-- info: 'OAI.PartitionConsistency.InternalWordFoldAllStarts.exists_wordFoldAllStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWordFoldAllStarts.exists_wordFoldAllStarts
+
+/-- info: 'OAI.PartitionConsistency.InternalUniformFiniteReachability.exists_uniformFiniteReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalUniformFiniteReachability.exists_uniformFiniteReachability
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteSingletonMap.exists_finiteSingletonMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteSingletonMap.exists_finiteSingletonMap
+
+/-- info: 'OAI.PartitionConsistency.InternalPointFiniteReachability.exists_pointFiniteReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalPointFiniteReachability.exists_pointFiniteReachability

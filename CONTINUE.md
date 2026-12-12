@@ -199,3 +199,13 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalBasisTransitionFamily.exists_basisTransitions` assembles the canonical support map and the simultaneous finite transition graph directly from an internal basis and a family of self-maps.
 
 `InternalFiniteTransitionStep.exists_finiteTransitionStep` constructs the union of all transitions under one label from a finite set and proves it is finite and contained in the state set. The iteration over internally finite words and the eligibility/proposal argument remain open.
+
+`InternalFiniteTransitionAction.exists_finiteWordFamilyReachability` constructs an internal finite-set transition action and proves that a finite family of internally finite label words reaches a finite subset of the state set from any finite starting subset. The exact fold graph and step semantics are part of the theorem. Connecting this to the paper's eligibility sets and constructing proposals and priorities remain open.
+
+`InternalWordFoldAllStarts.exists_wordFoldAllStarts` constructs one internal evaluation graph for every starting state and internally finite word, supporting a uniform reachability construction.
+
+`InternalUniformFiniteReachability.exists_uniformFiniteReachability` constructs a single internal graph assigning a finite reachable state set to every finite starting set and finite family of internally finite words, under a supplied finite-set transition action. Its edge specification uses the shared word-fold evaluation graph. Relating these sets to eligible characters and constructing the proposal and priority data remain open.
+
+`InternalFiniteSingletonMap.exists_finiteSingletonMap` constructs the internal point-to-singleton map into the finite subsets of a set. It supplies the singleton starting sets used by point-based word reachability.
+
+`InternalPointFiniteReachability.exists_pointFiniteReachability` constructs the graph assigning each point and finite word family the output of the uniform reachability graph at that point's singleton; every output is finite and lies in the state set. The characteristic and eligibility properties required by the allocation argument remain open.

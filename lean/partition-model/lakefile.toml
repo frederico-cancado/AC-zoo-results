@@ -714,3 +714,18 @@ name = "InternalBasisTransitionFamily"
 
 [[lean_lib]]
 name = "InternalFiniteTransitionStep"
+
+[[lean_lib]]
+name = "InternalFiniteTransitionAction"
+
+[[lean_lib]]
+name = "InternalWordFoldAllStarts"
+
+[[lean_lib]]
+name = "InternalUniformFiniteReachability"
+
+[[lean_lib]]
+name = "InternalFiniteSingletonMap"
+
+[[lean_lib]]
+name = "InternalPointFiniteReachability"
