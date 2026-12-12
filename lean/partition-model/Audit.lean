@@ -1,3 +1,4 @@
+import InternalSingletonCharacterBound
 import InternalSingletonSpan
 import InternalFieldCancellation
 import InternalFiniteCoefficientRealization
@@ -1601,3 +1602,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalFieldCancellation.nonzero_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalFieldCancellation.nonzero_mul_eq_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalSingletonCharacterBound.singletonWitness_bit_iff_diagonal_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingletonCharacterBound.singletonWitness_bit_iff_diagonal_nonzero
+
+/-- info: 'OAI.PartitionConsistency.InternalSingletonCharacterBound.singleton_compressedCharacters_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingletonCharacterBound.singleton_compressedCharacters_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalSingletonCharacterBound.singleton_compressedCharacterSet_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingletonCharacterBound.singleton_compressedCharacterSet_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalSingletonCharacterBound.atMostOne_compressedCharacterSet_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSingletonCharacterBound.atMostOne_compressedCharacterSet_finite

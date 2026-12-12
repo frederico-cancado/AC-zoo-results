@@ -774,3 +774,6 @@ name = "InternalSingletonSpan"
 
 [[lean_lib]]
 name = "InternalFieldCancellation"
+
+[[lean_lib]]
+name = "InternalSingletonCharacterBound"
