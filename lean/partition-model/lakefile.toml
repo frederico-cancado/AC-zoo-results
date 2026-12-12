@@ -1113,3 +1113,6 @@ name = "InternalUniformCharacterEigenfamilies"
 
 [[lean_lib]]
 name = "InternalUniformProductProposals"
+
+[[lean_lib]]
+name = "InternalConstructedOmegaProposals"

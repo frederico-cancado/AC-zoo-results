@@ -1,3 +1,4 @@
+import InternalConstructedOmegaProposals
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -274,6 +275,22 @@ import InternalCharacterSlice
 import InternalOrdinalRecursion
 import InternalPowersetWellOrdering
 import InternalGeneratorMinimum
+
+/--
+info: 'OAI.PartitionConsistency.InternalConstructedOmegaProposals.bases_construct_uniformOmegaProposals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConstructedOmegaProposals.bases_construct_uniformOmegaProposals
+
+/--
+info: 'OAI.PartitionConsistency.InternalConstructedOmegaProposals.exists_constructedUniformOmegaProposals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConstructedOmegaProposals.exists_constructedUniformOmegaProposals
 
 /--
 info: 'OAI.PartitionConsistency.InternalUniformProductProposals.exists_productUniformOmegaProposals' depends on axioms: [propext,

@@ -1,5 +1,7 @@
 # The partition-principle model in Lean
 
+[`InternalConstructedOmegaProposals.bases_construct_uniformOmegaProposals`](InternalConstructedOmegaProposals.lean) constructs the product and auxiliary graphs from the encoded field-basis hypothesis and a family of subsets of an internal ordinal. It gives uniform omega-indexed lists of finite nonempty blocks, disjoint within each character's list, together with well-orders of pointwise eligible characters. The Hartogs-length extension, allocation, fixed-field implication and basis-encoding equivalence remain open.
+
 [`InternalUniformProductProposals.exists_productUniformOmegaProposals`](InternalUniformProductProposals.lean) derives the per-character eigenfamily data from supplied product coordinate-unit and projection specifications, then constructs the uniform omega-length good proposal runs. Its field, basis, product, reachability, eligibility and graph specifications remain explicit hypotheses; the full Hartogs-length result and allocation remain open.
 
 [`InternalUniformProposalRuns.exists_uniformOmegaGoodProposalRuns`](InternalUniformProposalRuns.lean) assembles omega-length proposal runs into one internal graph indexed by characters and verifies their block properties, under the stated per-slice eigenfamily and other structural hypotheses. [`exists_uniformCharacterSlices`](InternalUniformCharacterSlices.lean) separately constructs the internal graph of coordinate-unit slices. The full Hartogs-length result and the final allocation remain open.
