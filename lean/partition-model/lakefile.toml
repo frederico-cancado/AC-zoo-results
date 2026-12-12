@@ -1374,3 +1374,6 @@ name = "InternalEncodedSortedHistories"
 
 [[lean_lib]]
 name = "InternalProductOfInjections"
+
+[[lean_lib]]
+name = "InternalCombinationMaskSplit"

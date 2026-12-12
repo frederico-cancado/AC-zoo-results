@@ -1,3 +1,4 @@
+import InternalCombinationMaskSplit
 import InternalProductOfInjections
 import InternalEncodedSortedHistories
 import InternalFiniteHistoryCoding
@@ -3927,3 +3928,19 @@ info: 'OAI.PartitionConsistency.InternalProductOfInjections.canonicalRows_coded'
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalProductOfInjections.canonicalRows_coded
+
+/--
+info: 'OAI.PartitionConsistency.InternalCombinationMaskSplit.exists_complementaryCoefficientMasks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCombinationMaskSplit.exists_complementaryCoefficientMasks
+
+/--
+info: 'OAI.PartitionConsistency.InternalCombinationMaskSplit.combinationFold_split_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCombinationMaskSplit.combinationFold_split_indices
