@@ -13,6 +13,8 @@ import InternalCharacterHartogsRecursion
 import InternalUniformCharacterHartogsProposals
 import InternalUniformCharacterHartogsProductProposals
 import InternalConstructedCharacterHartogsProposals
+import InternalLeastOwnerHartogs
+import InternalOrderedOwnerAllocation
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -2992,3 +2994,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalConstructedCharacterHartogsProposals.bases_construct_uniformCharacterHartogsProposals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalConstructedCharacterHartogsProposals.bases_construct_uniformCharacterHartogsProposals
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastOwnerHartogs.ordinalCharacters_linearOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastOwnerHartogs.ordinalCharacters_linearOrder
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastOwnerHartogs.exists_leastOwnerMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastOwnerHartogs.exists_leastOwnerMap
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastOwnerHartogs.no_disjoint_blocks_at_ownerProductHartogs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastOwnerHartogs.no_disjoint_blocks_at_ownerProductHartogs
+
+/-- info: 'OAI.PartitionConsistency.InternalLeastOwnerHartogs.exists_unrejected_of_orderedOwnerCoverage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLeastOwnerHartogs.exists_unrejected_of_orderedOwnerCoverage
+
+/-- info: 'OAI.PartitionConsistency.InternalOrderedOwnerAllocation.exists_allocatedBlocks_orderedOwners' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrderedOwnerAllocation.exists_allocatedBlocks_orderedOwners
+
+/-- info: 'OAI.PartitionConsistency.InternalOrderedOwnerAllocation.exists_allocatedBlocks_ordinalCharacters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrderedOwnerAllocation.exists_allocatedBlocks_ordinalCharacters

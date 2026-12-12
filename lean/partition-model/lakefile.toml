@@ -1158,3 +1158,9 @@ name = "InternalUniformCharacterHartogsProductProposals"
 
 [[lean_lib]]
 name = "InternalConstructedCharacterHartogsProposals"
+
+[[lean_lib]]
+name = "InternalLeastOwnerHartogs"
+
+[[lean_lib]]
+name = "InternalOrderedOwnerAllocation"
