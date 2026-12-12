@@ -1726,3 +1726,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalLinearIsolator.isolator_forces_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalLinearIsolator.isolator_forces_coefficient_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearIsolator.independent_of_finite_isolators' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearIsolator.independent_of_finite_isolators

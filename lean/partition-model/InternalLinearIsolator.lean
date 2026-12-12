@@ -2,6 +2,7 @@ import InternalSingleTaggedFold
 import InternalLinearMapLetters
 import InternalScalarVectorCancellation
 import InternalAlignedCombinationAddition
+import InternalIndependentSubsets
 
 /-! Isolating one coefficient of an internal finite linear relation. -/
 
@@ -10,7 +11,7 @@ namespace OAI.PartitionConsistency.InternalLinearIsolator
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
 open InternalWordFold InternalWordInduction InternalFunctionVectorSpace InternalFields InternalLinearBasis InternalProjectionLinearity
 open InternalLinearMapZero InternalLinearMapLetters InternalScalarVectorCancellation InternalSingleTaggedFold
-open InternalAlignedCombinationAddition InternalCombinationReordering
+open InternalAlignedCombinationAddition InternalCombinationReordering InternalIndependentSubsets
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -95,6 +96,36 @@ theorem isolator_forces_coefficient_zero (model : Models E ZF)
   exact targetNe (nonzero_scalar_action_eq_zero E model field space
     (coeffInfo.2 targetIndex targetCoefficient targetIndexIn targetCoeff) nonzero targetIn targetScale)
 
+/-- A family is independent when every member of every internally finite
+injective list can be isolated by a linear endomorphism. -/
+theorem independent_of_finite_isolators (model : Models E ZF)
+    {w scalars scalarSquare scalarAdd scalarMul scalarZero one vectors square add zero product action
+      generating alphabet evalProduct eval : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (field : FieldTable E scalars scalarSquare scalarAdd scalarMul scalarZero one)
+    (space : VectorSpaceTable E scalars scalarAdd scalarMul scalarZero one vectors square add zero product action)
+    (setup : CombinationSetup E scalars vectors add action alphabet evalProduct eval)
+    (sub : ∀ v, E v generating → E v vectors)
+    (nonzero : ∀ v, E v generating → v ≠ zero)
+    (isolators : ∀ n tags targetIndex target, E n w →
+      Realize E ![tags, n, generating] (injection 0 1 2) → E targetIndex n → EdgeSpec E tags targetIndex target →
+      ∃ operator, LinearMapSpec E scalars vectors add action operator ∧ EdgeSpec E operator target target ∧
+        ∀ i vector, E i n → EdgeSpec E tags i vector → vector ≠ target → EdgeSpec E operator vector zero) :
+    Independent E w scalars vectors generating scalarZero zero alphabet eval := by
+  refine ⟨sub, ?_⟩
+  intro code coefficients combination zeroFold i c coefficientEdge
+  obtain ⟨n, tags, word, hn, coeffMap, tagsInj, wordMap, pair, terms⟩ := combination
+  have coeffInfo := (realize_mapsTo E ![coefficients, n, scalars] 0 1 2).mp coeffMap
+  have iIn := edge_mem_domain E coeffInfo.1 coefficientEdge
+  have tagsInfo := (realize_mapsTo E ![tags, n, generating] 0 1 2).mp
+    ((realize_injection E ![tags, n, generating] 0 1 2).mp tagsInj).1
+  obtain ⟨target, tagEdge, _⟩ := ((realize_functionOn E ![tags, n] 0 1).mp tagsInfo.1).2 i iIn
+  have targetGenerating := tagsInfo.2 i target iIn tagEdge
+  obtain ⟨operator, linear, fixed, kills⟩ := isolators n tags i target hn tagsInj iIn tagEdge
+  exact isolator_forces_coefficient_zero E model omegaSpec hn field space setup linear coeffMap tagsInj wordMap
+    pair terms zeroFold (sub target targetGenerating) (nonzero target targetGenerating) fixed kills iIn tagEdge coefficientEdge
+
 #print axioms isolator_forces_coefficient_zero
+#print axioms independent_of_finite_isolators
 
 end OAI.PartitionConsistency.InternalLinearIsolator
