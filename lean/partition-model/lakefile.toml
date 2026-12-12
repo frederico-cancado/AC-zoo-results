@@ -735,3 +735,6 @@ name = "InternalPointReachabilitySystem"
 
 [[lean_lib]]
 name = "InternalBasisReachability"
+
+[[lean_lib]]
+name = "InternalCharacterReachability"

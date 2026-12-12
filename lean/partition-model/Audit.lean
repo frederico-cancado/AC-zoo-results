@@ -1,3 +1,4 @@
+import InternalCharacterReachability
 import InternalBasisReachability
 import InternalPointReachabilitySystem
 import InternalPointFiniteReachability
@@ -1508,3 +1509,7 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisReachability.exists_basisReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisReachability.exists_basisReachability
+
+/-- info: 'OAI.PartitionConsistency.InternalCharacterReachability.exists_characterProductReachability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCharacterReachability.exists_characterProductReachability
