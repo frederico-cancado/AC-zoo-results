@@ -1,3 +1,4 @@
+import InternalNormalizeFunctional
 import InternalBasisCoordinateScaling
 import InternalBasisCoordinateAddition
 import InternalBasisCoordinates
@@ -1250,3 +1251,15 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateScaling.basis_linear_nonzero_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalBasisCoordinateScaling.basis_linear_nonzero_separation
+
+/-- info: 'OAI.PartitionConsistency.InternalNormalizeFunctional.basis_normalized_point_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalNormalizeFunctional.basis_normalized_point_separation
+
+/-- info: 'OAI.PartitionConsistency.InternalNormalizeFunctional.bases_normalized_point_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalNormalizeFunctional.bases_normalized_point_separation
+
+/-- info: 'OAI.PartitionConsistency.InternalNormalizeFunctional.scalarFunctional_extension_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalNormalizeFunctional.scalarFunctional_extension_of_bases
