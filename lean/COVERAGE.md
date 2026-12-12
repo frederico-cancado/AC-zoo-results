@@ -19,6 +19,8 @@ For the fixed-field candidate, [`compressedCharacters_inject_into_coordinates`](
 
 [`exists_uniformCompressedCharacterPriority`](partition-model/InternalUniformStagePriorityComplete.lean) constructs the exact compressed finite stages, their stage-defined eligible sets, and a uniform graph of priority well-orders, under the displayed field, basis, operator, ordinal-character and word-family well-order hypotheses. [`stageEligibility_iff_nonempty_compression_of_basis`](partition-model/InternalCompressedEligibilityMeaning.lean) identifies stage membership with a nonempty finite subset of a reachable set carrying the compressed character, under the displayed internal field and basis assumptions and exact graph specifications. The finite-word-family well-order, source-component eligibility, proposal lists, and final choice implication remain open.
 
+[`exists_sortedCodeInjection`](partition-model/InternalSortedFiniteSubsets.lean) constructs one internal injection from finite subsets of a well-ordered carrier to its finite words, using canonical order presentations. [`exists_wordFamilyOrder_of_finiteWords`](partition-model/InternalFiniteWordFamilyOrder.lean) reduces the finite-word-family order to the explicitly assumed principle that finite words over well-orderable sets are well-orderable. That finite-word principle remains unproved in this package.
+
 ## October 7 complete research report
 
 | Source section | Status |

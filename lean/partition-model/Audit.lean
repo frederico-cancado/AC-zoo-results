@@ -1,3 +1,4 @@
+import InternalFiniteWordFamilyOrder
 import InternalCompressedEligibilityMeaning
 import InternalUniformStagePriorityComplete
 import InternalUniformPriority
@@ -2028,3 +2029,31 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis
+
+/-- info: 'OAI.PartitionConsistency.InternalOrdinalPresentationUnique.ordinalPresentation_graph_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalOrdinalPresentationUnique.ordinalPresentation_graph_unique
+
+/-- info: 'OAI.PartitionConsistency.InternalWellOrderFromEmbedding.exists_wellOrder_of_wellorderable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalWellOrderFromEmbedding.exists_wellOrder_of_wellorderable
+
+/-- info: 'OAI.PartitionConsistency.InternalSortedFiniteSubsets.realize_sortedCode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSortedFiniteSubsets.realize_sortedCode
+
+/-- info: 'OAI.PartitionConsistency.InternalSortedFiniteSubsets.exists_unique_sortedCode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSortedFiniteSubsets.exists_unique_sortedCode
+
+/-- info: 'OAI.PartitionConsistency.InternalSortedFiniteSubsets.exists_sortedCodeInjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSortedFiniteSubsets.exists_sortedCodeInjection
+
+/-- info: 'OAI.PartitionConsistency.InternalSortedFiniteSubsets.finiteSubsets_wellorderable_of_words' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSortedFiniteSubsets.finiteSubsets_wellorderable_of_words
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords

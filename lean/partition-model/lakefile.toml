@@ -942,3 +942,15 @@ name = "InternalUniformStagePriorityComplete"
 
 [[lean_lib]]
 name = "InternalCompressedEligibilityMeaning"
+
+[[lean_lib]]
+name = "InternalOrdinalPresentationUnique"
+
+[[lean_lib]]
+name = "InternalSortedFiniteSubsets"
+
+[[lean_lib]]
+name = "InternalWellOrderFromEmbedding"
+
+[[lean_lib]]
+name = "InternalFiniteWordFamilyOrder"

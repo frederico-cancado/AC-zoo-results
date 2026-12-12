@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The partition-model `lake build Audit` including finite-subset sorted coding and the conditional word-family order passed with 9,312 jobs on the documented pins.
+
 - The partition-model `lake build Audit` including `stageEligibility_iff_nonempty_compression_of_basis` passed with 9,308 jobs on the documented pins.
 
 - The partition-model `lake build Audit` including `exists_uniformCompressedCharacterPriority` passed with 9,307 jobs on the documented pins.
@@ -341,3 +343,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalUniformStagePriorityComplete.exists_uniformCompressedCharacterPriority` constructs the exact compressed finite stages together with one eligibility graph and one priority-well-order graph over the basis, assuming the stated internal basis and operator data, ordinal character indices, and a supplied well-order of finite word families. `InternalUniformPriority.exists_uniformPriority_of_finiteStages` provides the general uniform priority construction and does not assume finite first-stage fibers separately. The word-family well-order, equivalence with the manuscript’s nonempty-coordinate eligibility, source-component argument, proposal lists, and final implication remain open.
 
 `InternalCompressedEligibilityMeaning.stageEligibility_iff_nonempty_compression_of_basis` identifies the stage-defined eligible set with characters compressed on a nonempty finite subset of a finite-word reachable set, under the stated basis and graph specifications. The proof uses `InternalCompressedNonempty.compressedCharacter_has_coordinate`; a well-order of finite word families, the source-component argument, proposal lists, and the final implication remain open.
+
+`InternalSortedFiniteSubsets.exists_sortedCodeInjection` constructs an internal injection from finite subsets of an internal well-order into its finite words, by canonical increasing enumerations; it uses `InternalOrdinalPresentationUnique.ordinalPresentation_graph_unique`. `InternalFiniteWordFamilyOrder.exists_wordFamilyOrder_of_finiteWords` reduces the needed finite-word-family well-order to the explicitly assumed finite-word well-orderability principle, which remains unproved internally.
