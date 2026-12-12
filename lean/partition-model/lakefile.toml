@@ -1368,3 +1368,6 @@ name = "InternalLinearSortedSupportInjection"
 
 [[lean_lib]]
 name = "InternalFiniteHistoryCoding"
+
+[[lean_lib]]
+name = "InternalEncodedSortedHistories"

@@ -1,3 +1,4 @@
+import InternalEncodedSortedHistories
 import InternalFiniteHistoryCoding
 import InternalLinearSortedSupportInjection
 import InternalJointMapInjection
@@ -3861,3 +3862,35 @@ info: 'OAI.PartitionConsistency.InternalFiniteHistoryCoding.injectiveHistories_w
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFiniteHistoryCoding.injectiveHistories_with_values_coded
+
+/--
+info: 'OAI.PartitionConsistency.InternalEncodedSortedHistories.existsUnique_encodedSortedHistory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalEncodedSortedHistories.existsUnique_encodedSortedHistory
+
+/--
+info: 'OAI.PartitionConsistency.InternalEncodedSortedHistories.exists_encodedSortedHistoryMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalEncodedSortedHistories.exists_encodedSortedHistoryMap
+
+/--
+info: 'OAI.PartitionConsistency.InternalEncodedSortedHistories.encodedSortedHistory_support_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalEncodedSortedHistories.encodedSortedHistory_support_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalEncodedSortedHistories.exists_encodedSortedHistoryInjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalEncodedSortedHistories.exists_encodedSortedHistoryInjection
