@@ -227,3 +227,5 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalIndependentCoefficientLaws.independentCoefficientGraph_add` and `independentCoefficientGraph_scale` establish the pointwise addition and scaling laws for coefficient graphs of vectors in the span of an independent set, without assuming it spans the ambient space. The remaining task is to combine these pointwise laws with finite-sum zero extension to prove that the span coefficient-sum map is linear.
 
 `InternalCoefficientSumExtension.coefficientSum_over_finite_superset` proves that an exact finite-support sum can be evaluated on any finite superset contained in the coefficient graph's domain. Linearity of the independent-span coefficient-sum map and the fixed-field implication remain open.
+
+`InternalCoefficientSumLinearity.coefficientSum_add` and `coefficientSum_scale` prove that sums of finitely supported scalar graphs preserve pointwise addition and scalar multiplication. The proofs construct common finite support unions and use the zero-extension theorem. Applying these results to the independent-span coefficient-sum map remains open.

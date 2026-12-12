@@ -1,3 +1,4 @@
+import InternalCoefficientSumLinearity
 import InternalCoefficientSumExtension
 import InternalIndependentCoefficientLaws
 import InternalFiniteIndexedPadding
@@ -1365,3 +1366,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoefficientSumExtension.coefficientSum_over_finite_superset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoefficientSumExtension.coefficientSum_over_finite_superset
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientSumLinearity.indexedFold_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientSumLinearity.indexedFold_restrict
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_add_on_finite_superset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_add_on_finite_superset
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_scale_on_finite_superset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_scale_on_finite_superset
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_add
+
+/-- info: 'OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_scale

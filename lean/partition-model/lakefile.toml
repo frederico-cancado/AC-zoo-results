@@ -678,3 +678,6 @@ name = "InternalIndependentCoefficientLaws"
 
 [[lean_lib]]
 name = "InternalCoefficientSumExtension"
+
+[[lean_lib]]
+name = "InternalCoefficientSumLinearity"
