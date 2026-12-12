@@ -1,3 +1,5 @@
+import InternalSupportLabelRanks
+import InternalFiniteIndependentSpan
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -2289,3 +2291,27 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalUniformSourceBlocks.uniformBlock_eligible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalUniformSourceBlocks.uniformBlock_eligible
+
+/-- info: 'OAI.PartitionConsistency.InternalSupportBlockLabels.exists_supportBlockLabels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSupportBlockLabels.exists_supportBlockLabels
+
+/-- info: 'OAI.PartitionConsistency.InternalSupportLabelRanks.exists_finiteFiberInjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSupportLabelRanks.exists_finiteFiberInjection
+
+/-- info: 'OAI.PartitionConsistency.InternalSupportLabelRanks.no_finiteFibers_of_no_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSupportLabelRanks.no_finiteFibers_of_no_injection
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteIndependentSpan.independent_in_finite_basisSpan_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteIndependentSpan.independent_in_finite_basisSpan_finite
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteIndependentSpan.finite_domain_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteIndependentSpan.finite_domain_of_injection
+
+/-- info: 'OAI.PartitionConsistency.InternalFiniteIndependentSpan.indexed_independent_in_finite_basisSpan_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalFiniteIndependentSpan.indexed_independent_in_finite_basisSpan_finite

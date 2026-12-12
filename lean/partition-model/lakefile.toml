@@ -1032,3 +1032,12 @@ name = "InternalSourceBlockEligibility"
 
 [[lean_lib]]
 name = "InternalUniformSourceBlocks"
+
+[[lean_lib]]
+name = "InternalSupportBlockLabels"
+
+[[lean_lib]]
+name = "InternalSupportLabelRanks"
+
+[[lean_lib]]
+name = "InternalFiniteIndependentSpan"
