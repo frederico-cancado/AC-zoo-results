@@ -35,6 +35,7 @@ import InternalProductMapExtension
 import InternalRetractMapExtension
 import InternalOrdinalBasisRetraction
 import InternalCodedKernelSection
+import InternalCodedSubspaceBasisReduction
 import InternalLinearMapKernel
 import InternalFiberSumGraph
 import InternalFiberSumMap
@@ -3333,3 +3334,11 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCodedKernelSection.codedKernelBasis_gives_codedSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCodedKernelSection.codedKernelBasis_gives_codedSection
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedSubspaceBasisReduction.codedSections_of_codedSubspaceBases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedSubspaceBasisReduction.codedSections_of_codedSubspaceBases
+
+/-- info: 'OAI.PartitionConsistency.InternalCodedSubspaceBasisReduction.AC_of_codedSubspaceBases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalCodedSubspaceBasisReduction.AC_of_codedSubspaceBases

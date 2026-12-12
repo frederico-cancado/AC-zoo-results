@@ -1296,3 +1296,6 @@ name = "InternalCodedBasisRetraction"
 
 [[lean_lib]]
 name = "InternalCodedKernelSection"
+
+[[lean_lib]]
+name = "InternalCodedSubspaceBasisReduction"
