@@ -20,6 +20,10 @@ import InternalProductAssociativity
 import InternalPaddedCharacterCodes
 import InternalConstructedProductData
 import InternalProductBasisAllocation
+import InternalBasisCoordinateIsomorphism
+import InternalConstructedBlockSplittingWithSpecs
+import InternalProductBasisIsomorphism
+import InternalProductCharacterRetraction
 import InternalUniformProductProposals
 import InternalUniformProposalRuns
 import InternalOmegaProposalRecursion
@@ -3103,3 +3107,31 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalProductBasisAllocation.bases_productBasis_with_allocatedSplitting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalProductBasisAllocation.bases_productBasis_with_allocatedSplitting
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.basisCoefficientMap_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.basisCoefficientMap_linear
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.linearInverse_of_bijection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.linearInverse_of_bijection
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.exists_basisCoordinateLinearIsomorphism' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.exists_basisCoordinateLinearIsomorphism
+
+/-- info: 'OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.linearBetween_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateIsomorphism.linearBetween_compose
+
+/-- info: 'OAI.PartitionConsistency.InternalConstructedBlockSplittingWithSpecs.exists_constructedBlockSplitting_withSpecs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalConstructedBlockSplittingWithSpecs.exists_constructedBlockSplitting_withSpecs
+
+/-- info: 'OAI.PartitionConsistency.InternalProductBasisIsomorphism.bases_productBasis_with_coordinateIsomorphism' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductBasisIsomorphism.bases_productBasis_with_coordinateIsomorphism
+
+/-- info: 'OAI.PartitionConsistency.InternalProductCharacterRetraction.bases_characterSpace_retracts_from_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalProductCharacterRetraction.bases_characterSpace_retracts_from_product
