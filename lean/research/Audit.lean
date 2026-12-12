@@ -13,6 +13,15 @@ import HartogsEnumeration
 import NormalFormSlices
 import PowerSetRootBounds
 import StableTorsorImages
+import AffineCharacters
+import Diagonals
+import MalcevFactors
+import PairLocal2SAT
+import PosetForcingLocality
+import Scott
+import ScottPresentation
+import SignedMargins
+import StableImages
 
 /-- info: 'ACZoo.FiniteTorsors.GroupSystem.lift_graph_from_bottom' does not depend on any axioms -/
 #guard_msgs in
@@ -137,3 +146,71 @@ import StableTorsorImages
 /-- info: 'ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_powerSubgroupCompactness' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ACZoo.FiniteTorsors.CosetConstraint.hasAssignmentGraph_of_powerSubgroupCompactness
+
+/-- info: 'MalcevFactors.rectangle_gives_abelian_heap' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MalcevFactors.rectangle_gives_abelian_heap
+
+/-- info: 'MalcevFactors.simple_nonabelian_quotient_factors' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MalcevFactors.simple_nonabelian_quotient_factors
+
+/-- info: 'PairLocal2SAT.each_pattern_has_solution' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms PairLocal2SAT.each_pattern_has_solution
+
+/-- info: 'PairLocal2SAT.no_pair_local_solution' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms PairLocal2SAT.no_pair_local_solution
+
+/-- info: 'Locality.amalgam' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Locality.amalgam
+
+/-- info: 'Locality.freshSwap' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Locality.freshSwap
+
+/-- info: 'Locality.oppositeDecisions' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Locality.oppositeDecisions
+
+/-- info: 'AffineCharacters.normalized_iff_unique_evaluation' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineCharacters.normalized_iff_unique_evaluation
+
+/-- info: 'AffineCharacters.character_extension_gives_coherent_graph' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineCharacters.character_extension_gives_coherent_graph
+
+/-- info: 'Diagonals.block_normalizer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Diagonals.block_normalizer
+
+/-- info: 'Scott.full_or_link' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Scott.full_or_link
+
+/-- info: 'Scott.scott_with_pair_data' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Scott.scott_with_pair_data
+
+/-- info: 'SignedMargins.global_family' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SignedMargins.global_family
+
+/-- info: 'SignedMargins.global_iterated_restriction' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SignedMargins.global_iterated_restriction
+
+/-- info: 'StableImages.attained' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms StableImages.attained
+
+/-- info: 'StableImages.stableTorsor' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms StableImages.stableTorsor
+
+/-- info: 'StableImages.StrictReduction.coherentGraph' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms StableImages.StrictReduction.coherentGraph

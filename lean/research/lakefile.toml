@@ -52,3 +52,30 @@ name = "CosetTorsorDiagrams"
 
 [[lean_lib]]
 name = "FiniteCosetCompactness"
+
+[[lean_lib]]
+name = "AffineCharacters"
+
+[[lean_lib]]
+name = "Diagonals"
+
+[[lean_lib]]
+name = "MalcevFactors"
+
+[[lean_lib]]
+name = "PairLocal2SAT"
+
+[[lean_lib]]
+name = "PosetForcingLocality"
+
+[[lean_lib]]
+name = "Scott"
+
+[[lean_lib]]
+name = "ScottPresentation"
+
+[[lean_lib]]
+name = "SignedMargins"
+
+[[lean_lib]]
+name = "StableImages"
