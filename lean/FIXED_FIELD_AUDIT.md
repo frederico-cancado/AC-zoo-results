@@ -26,6 +26,10 @@ The resulting object-language derivation is from ZF, without an AC axiom among i
 
 [`InternalVectorBridge.moduleStructure`](partition-model/InternalVectorBridge.lean) constructs a Lean module over that interpreted field from any encoded `VectorSpaceTable` in a model of ZF. [`group_add_spec`](partition-model/InternalVectorBridge.lean) and [`module_smul_spec`](partition-model/InternalVectorBridge.lean) match addition and scalar action to the encoded graphs; `group_zero_val` matches vector zero. These are classical metatheoretic interpretations of the external carriers, with guarded standard-axiom checks. They do not yet show that the internal finite-word basis specification is equivalent to a Lean basis, or that an external basis is represented by a set inside an arbitrary model. Models may have nonstandard internal finite lengths, so that comparison requires additional proof; this result does not prove `AC ⇒ B(F)` in ZF.
 
+## Basis-set representation in the concrete model
+
+[`InternalConcreteBasisBridge.exists_set_representing_basis`](partition-model/InternalConcreteBasisBridge.lean) shows that, for any encoded field and vector-space tables in the concrete `ZFSet.{0}` model, a set in that universe contains exactly the vectors of some external Lean basis of the interpreted module. [`internal_omega_mem_standard`](partition-model/InternalConcreteBasisBridge.lean) proves that each member of any internally specified omega in this concrete model is a standard natural numeral; [`mem_omega_iff_standard`](partition-model/InternalConcreteBasisBridge.lean) proves the corresponding fact for `ZFSet.omega`. These results use the Lean metatheory, and the basis-set construction uses classical choice. They do not yet prove that the represented set satisfies `BasisSpec`, or establish the universal basis hypothesis inside the model or in ZF.
+
 ## Proof correspondence and remaining checks
 
 The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:
@@ -38,4 +42,4 @@ The compiled theorem is a strong formal result about the project's explicitly en
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the field and vector-table bridges, `lake build Audit` completed with 9,462 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete basis-set bridge, `lake build Audit` completed with 9,463 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.

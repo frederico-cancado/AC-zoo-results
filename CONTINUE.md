@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The pinned guarded `lake build Audit` passed with 9,463 jobs after adding [`InternalConcreteBasisBridge.exists_set_representing_basis`](lean/partition-model/InternalConcreteBasisBridge.lean), which represents an external Lean basis by a set in the concrete `ZFSet.{0}` model. `internal_omega_mem_standard` shows that every member of its internally specified omega is a standard numeral. The internal finite-word `BasisSpec` correspondence, universal basis premise, converse in ZF, and full archive coverage remain open.
+
 - The pinned guarded `lake build Audit` passed with 9,462 jobs after adding [`InternalVectorBridge.moduleStructure`](lean/partition-model/InternalVectorBridge.lean). It interprets any internal vector-space table as a Lean module over the external field, and `group_add_spec`, `group_zero_val`, and `module_smul_spec` match its operations to the encoded graphs. This is a classical metatheoretic construction; it does not prove basis correspondence or the converse in ZF, especially for models with nonstandard internal finite lengths.
 
 - The pinned guarded `lake build Audit` passed with 9,461 jobs after adding [`InternalFieldBridge.fieldStructure`](lean/partition-model/InternalFieldBridge.lean). It constructs an ordinary Lean field on the external carrier of any internal field table in a model of ZF; `field_add_spec`, `field_mul_spec`, `field_zero_val` and `field_one_val` identify its operations and constants. The construction is metatheoretic and does not establish the basis correspondence, the converse implication in ZF, or full archive coverage.

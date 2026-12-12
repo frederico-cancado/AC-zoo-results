@@ -232,6 +232,7 @@ import InternalAntichains
 import InternalF2Witness
 import InternalFieldBridge
 import InternalVectorBridge
+import InternalConcreteBasisBridge
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4183,3 +4184,23 @@ info: 'OAI.PartitionConsistency.InternalVectorBridge.module_smul_spec' depends o
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalVectorBridge.module_smul_spec
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.exists_set_representing_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.exists_set_representing_basis
+
+/-- info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.mem_omega_iff_standard' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.mem_omega_iff_standard
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.internal_omega_mem_standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.internal_omega_mem_standard
