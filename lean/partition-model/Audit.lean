@@ -1,3 +1,4 @@
+import InternalLinearSpan
 import InternalNormalizeFunctional
 import InternalBasisCoordinateScaling
 import InternalBasisCoordinateAddition
@@ -1263,3 +1264,23 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalNormalizeFunctional.scalarFunctional_extension_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalNormalizeFunctional.scalarFunctional_extension_of_bases
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpan.exists_linearSpan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpan.exists_linearSpan
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpan.spanned_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpan.spanned_add
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpan.spanned_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpan.spanned_scale
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpan.spanned_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpan.spanned_zero
+
+/-- info: 'OAI.PartitionConsistency.InternalLinearSpan.exists_linearSpanSubspace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalLinearSpan.exists_linearSpanSubspace

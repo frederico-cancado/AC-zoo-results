@@ -648,3 +648,6 @@ name = "InternalBasisCoordinateScaling"
 
 [[lean_lib]]
 name = "InternalNormalizeFunctional"
+
+[[lean_lib]]
+name = "InternalLinearSpan"
