@@ -233,6 +233,7 @@ import InternalF2Witness
 import InternalFieldBridge
 import InternalVectorBridge
 import InternalConcreteBasisBridge
+import InternalConcreteWordBridge
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4260,3 +4261,27 @@ info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.encodeFiniteGraph_in
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.encodeFiniteGraph_injection_iff
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.wordFold_decoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.wordFold_decoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.wordFold_encoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.wordFold_encoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_mem_internal_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_mem_internal_omega

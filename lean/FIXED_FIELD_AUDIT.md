@@ -32,7 +32,11 @@ The resulting object-language derivation is from ZF, without an AC axiom among i
 
 ## Finite function graph correspondence
 
-For standard `n` in the concrete `ZFSet.{0}` model, [`numeralEquiv`](partition-model/InternalConcreteBasisBridge.lean) identifies the elements of the encoded numeral with `Fin n`. [`decode_encode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) and [`encode_decode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) prove that finite functions into a model set and their internal operation graphs round-trip. [`encodeFiniteGraph_injection_iff`](partition-model/InternalConcreteBasisBridge.lean) matches internal injectivity with ordinary injectivity. These named declarations are in the guarded audit. They establish finite-function coding, not yet the equivalence of finite word folds, spans, independence, or the full internal basis predicate.
+For standard `n` in the concrete `ZFSet.{0}` model, [`numeralEquiv`](partition-model/InternalConcreteBasisBridge.lean) identifies the elements of the encoded numeral with `Fin n`. [`decode_encode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) and [`encode_decode_finiteGraph`](partition-model/InternalConcreteBasisBridge.lean) prove that finite functions into a model set and their internal operation graphs round-trip. [`encodeFiniteGraph_injection_iff`](partition-model/InternalConcreteBasisBridge.lean) matches internal injectivity with ordinary injectivity. These named declarations are in the guarded audit. They establish finite-function coding, not by themselves the scalar-vector combination, span, independence, or full internal basis correspondence.
+
+## Concrete finite-word fold correspondence
+
+[`InternalConcreteBasisBridge.wordFold_decoded`](partition-model/InternalConcreteWordBridge.lean) shows that any internal `WordFold` in the concrete `ZFSet.{0}` model has a standard finite length and agrees with an ordinary `Fin.foldl` of the decoded letters, for a compatible update function. [`wordFold_encoded`](partition-model/InternalConcreteWordBridge.lean) proves the reverse construction: an ordinary finite word and its fold admit an internal word code and fold. The results retain their stated model, operation, and update hypotheses; they do not yet establish the scalar-vector combination, span, independence, or full basis-predicate correspondence.
 
 ## Proof correspondence and remaining checks
 
@@ -46,4 +50,4 @@ The compiled theorem is a strong formal result about the project's explicitly en
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete basis-set bridge, `lake build Audit` completed with 9,463 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete word-fold bridge, `lake build Audit` completed with 9,464 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
