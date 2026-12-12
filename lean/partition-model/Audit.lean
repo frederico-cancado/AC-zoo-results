@@ -1,3 +1,4 @@
+import InternalSpanSumLinearity
 import InternalCoefficientSumLinearity
 import InternalCoefficientSumExtension
 import InternalIndependentCoefficientLaws
@@ -1386,3 +1387,19 @@ info: 'OAI.PartitionConsistency.InternalWordCodes.derives_finiteWordsExist' depe
 /-- info: 'OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OAI.PartitionConsistency.InternalCoefficientSumLinearity.coefficientSum_scale
+
+/-- info: 'OAI.PartitionConsistency.InternalSpanSumLinearity.spanCoefficientGraph_properties' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSpanSumLinearity.spanCoefficientGraph_properties
+
+/-- info: 'OAI.PartitionConsistency.InternalSpanSumLinearity.spanCoefficientSum_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSpanSumLinearity.spanCoefficientSum_add
+
+/-- info: 'OAI.PartitionConsistency.InternalSpanSumLinearity.spanCoefficientSum_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSpanSumLinearity.spanCoefficientSum_scale
+
+/-- info: 'OAI.PartitionConsistency.InternalSpanSumLinearity.exists_spanSumFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OAI.PartitionConsistency.InternalSpanSumLinearity.exists_spanSumFunctional

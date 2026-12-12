@@ -681,3 +681,6 @@ name = "InternalCoefficientSumExtension"
 
 [[lean_lib]]
 name = "InternalCoefficientSumLinearity"
+
+[[lean_lib]]
+name = "InternalSpanSumLinearity"

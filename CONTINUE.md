@@ -173,3 +173,5 @@ The 10 December 2026 duplicate check found arXiv:2407.14091 already in Formal Pa
 `InternalCoefficientSumExtension.coefficientSum_over_finite_superset` proves that an exact finite-support sum can be evaluated on any finite superset contained in the coefficient graph's domain. Linearity of the independent-span coefficient-sum map and the fixed-field implication remain open.
 
 `InternalCoefficientSumLinearity.coefficientSum_add` and `coefficientSum_scale` prove that sums of finitely supported scalar graphs preserve pointwise addition and scalar multiplication. The proofs construct common finite support unions and use the zero-extension theorem. Applying these results to the independent-span coefficient-sum map remains open.
+
+`InternalSpanSumLinearity.exists_spanSumFunctional` constructs a scalar linear functional on the span of any independent set that sends each generator to one. Its named additivity and scalar-compatibility results are `spanCoefficientSum_add` and `spanCoefficientSum_scale`. The application to block indicators and the full fixed-field implication remain open.
