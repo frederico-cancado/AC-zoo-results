@@ -67,6 +67,7 @@ import InternalFiniteIndependentSpan
 import InternalFiniteSupportGroups
 import InternalFiniteCoordinateIndependence
 import InternalFiniteCoordinateSpanning
+import InternalCoordinateCoefficientValues
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3401,3 +3402,27 @@ info: 'OAI.PartitionConsistency.InternalFiniteCoordinateSpanning.exists_finiteCo
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFiniteCoordinateSpanning.exists_finiteCoordinateBasis
+
+/--
+info: 'OAI.PartitionConsistency.InternalCoordinateCoefficientValues.coordinateCoefficientGraph_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCoordinateCoefficientValues.coordinateCoefficientGraph_values
+
+/--
+info: 'OAI.PartitionConsistency.InternalCoordinateCoefficientValues.coordinateCoefficientSupport_matches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCoordinateCoefficientValues.coordinateCoefficientSupport_matches
+
+/--
+info: 'OAI.PartitionConsistency.InternalCoordinateCoefficientValues.exists_finite_exactCoordinateSupport_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCoordinateCoefficientValues.exists_finite_exactCoordinateSupport_group

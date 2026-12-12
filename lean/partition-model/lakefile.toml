@@ -11,6 +11,9 @@ name = "InternalFiniteCoordinateIndependence"
 [[lean_lib]]
 name = "InternalFiniteCoordinateSpanning"
 
+[[lean_lib]]
+name = "InternalCoordinateCoefficientValues"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
