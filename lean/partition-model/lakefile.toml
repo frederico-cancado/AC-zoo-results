@@ -1362,3 +1362,9 @@ name = "InternalLeadingCoordinateMap"
 
 [[lean_lib]]
 name = "InternalJointMapInjection"
+
+[[lean_lib]]
+name = "InternalLinearSortedSupportInjection"
+
+[[lean_lib]]
+name = "InternalFiniteHistoryCoding"

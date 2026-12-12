@@ -1,3 +1,5 @@
+import InternalFiniteHistoryCoding
+import InternalLinearSortedSupportInjection
 import InternalJointMapInjection
 import InternalLeadingCoordinateMap
 import InternalCanonicalRowSupportMap
@@ -3843,3 +3845,19 @@ info: 'OAI.PartitionConsistency.InternalJointMapInjection.canonical_rows_inject_
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalJointMapInjection.canonical_rows_inject_into_supports_times_domain
+
+/--
+info: 'OAI.PartitionConsistency.InternalLinearSortedSupportInjection.exists_linearSortedSupportInjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalLinearSortedSupportInjection.exists_linearSortedSupportInjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteHistoryCoding.injectiveHistories_with_values_coded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteHistoryCoding.injectiveHistories_with_values_coded
