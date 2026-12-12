@@ -77,6 +77,7 @@ import InternalPivotEliminationOperation
 import InternalWordFoldInvariant
 import InternalIndexedFoldInvariant
 import InternalNormalizedPivotRowExists
+import InternalNormalizedPivotRows
 import InternalUniformSourceBlocks
 import InternalSourceBlockEligibility
 import InternalSourceProjectionKernel
@@ -3635,3 +3636,43 @@ info: 'OAI.PartitionConsistency.InternalNormalizedPivotRowExists.existsUnique_no
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalNormalizedPivotRowExists.existsUnique_normalizedPivotRow
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRows.exists_normalizedPivotRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRows.exists_normalizedPivotRows
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRows.normalizedPivotRows_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRows.normalizedPivotRows_independent
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRows.combinationFold_in_subspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRows.combinationFold_in_subspace
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRows.normalizedPivotRows_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRows.normalizedPivotRows_span
+
+/--
+info: 'OAI.PartitionConsistency.InternalNormalizedPivotRows.exists_normalizedRowBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalNormalizedPivotRows.exists_normalizedRowBasis

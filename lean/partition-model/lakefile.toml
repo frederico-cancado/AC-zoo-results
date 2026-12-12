@@ -41,6 +41,9 @@ name = "InternalIndexedFoldInvariant"
 [[lean_lib]]
 name = "InternalNormalizedPivotRowExists"
 
+[[lean_lib]]
+name = "InternalNormalizedPivotRows"
+
 [leanOptions]
 autoImplicit = false
 warningAsError = true
