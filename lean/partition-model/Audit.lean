@@ -235,6 +235,7 @@ import InternalVectorBridge
 import InternalConcreteBasisBridge
 import InternalConcreteWordBridge
 import InternalConcreteCombinationBridge
+import InternalConcreteBasisEquivalence
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4342,3 +4343,83 @@ info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_an
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_sum_decoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_linearIndependent
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_span_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_span_eq_top
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_has_lean_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_has_lean_basis
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.linearIndependent_implies_internal_independence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.linearIndependent_implies_internal_independence
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.span_implies_internal_spanning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.span_implies_internal_spanning
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_iff_external' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.basisSpec_iff_external
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_internal_basis_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_internal_basis_exists
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_basesForField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_basesForField
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_joint_field_basis_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_joint_field_basis_witness
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_ZFC_joint_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_ZFC_joint_witness

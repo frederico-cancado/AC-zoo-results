@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The pinned guarded `lake build Audit` passed with 9,466 jobs after adding [`basisSpec_iff_external`](lean/partition-model/InternalConcreteBasisEquivalence.lean) and `concrete_ZFC_joint_witness`. The former matches the internal basis predicate with ordinary independence and spanning in the concrete model under its explicit hypotheses; the latter witnesses ZFC together with a nontrivial two-element field and the full encoded universal basis hypothesis. These use standard Lean axioms in the metatheory. The first-order converse in arbitrary ZF models, broader faithfulness audit and full archive coverage remain open.
+
 - The pinned guarded `lake build Audit` passed with 9,465 jobs after adding [`combination_decoded`](lean/partition-model/InternalConcreteCombinationBridge.lean), `combination_and_sum_decoded`, and `combination_and_sum_encoded`. In the concrete `ZFSet.{0}` model these decode internal finite combinations and represent ordinary injective finite scalar-vector sums internally, under explicit field, space and setup hypotheses. Span, independence, the full basis predicate, the converse in ZF and full archive coverage remain open.
 
 - The pinned guarded `lake build Audit` passed with 9,464 jobs after adding [`wordFold_decoded`](lean/partition-model/InternalConcreteWordBridge.lean) and `wordFold_encoded`. In the concrete `ZFSet.{0}` model these relate internal word folds in both directions to ordinary finite left folds, under explicit operation and update hypotheses. Span, independence, the full basis predicate, the converse in ZF, and full archive coverage remain open.
