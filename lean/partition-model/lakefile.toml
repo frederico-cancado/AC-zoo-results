@@ -1710,3 +1710,15 @@ name = "InternalFreeBlockPresentation"
 
 [[lean_lib]]
 name = "InternalPresentedBlockMarkerSystem"
+
+[[lean_lib]]
+name = "InternalCanonicalMarkerCenter"
+
+[[lean_lib]]
+name = "InternalConcatenationPositions"
+
+[[lean_lib]]
+name = "InternalMarkerCenterPosition"
+
+[[lean_lib]]
+name = "InternalChoiceFromMarkerSplits"

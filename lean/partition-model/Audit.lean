@@ -1,3 +1,7 @@
+import InternalChoiceFromMarkerSplits
+import InternalMarkerCenterPosition
+import InternalConcatenationPositions
+import InternalCanonicalMarkerCenter
 import InternalPresentedBlockMarkerSystem
 import InternalFreeBlockPresentation
 import InternalDecodeChoiceFromCenteredCodes
@@ -5454,3 +5458,43 @@ info: 'OAI.PartitionConsistency.InternalPresentedBlockMarkerSystem.exists_presen
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalPresentedBlockMarkerSystem.exists_presentedRankOneBlockMarkerSystem
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalMarkerCenter.existsUnique_leastMarkerCenter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalMarkerCenter.existsUnique_leastMarkerCenter
+
+/--
+info: 'OAI.PartitionConsistency.InternalCanonicalMarkerCenter.exists_uniformLeastMarkerCenters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCanonicalMarkerCenter.exists_uniformLeastMarkerCenters
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcatenationPositions.wordConcatenation_preserves_left_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcatenationPositions.wordConcatenation_preserves_left_position
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerCenterPosition.candidateCenter_locates_marker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerCenterPosition.candidateCenter_locates_marker
+
+/--
+info: 'OAI.PartitionConsistency.InternalChoiceFromMarkerSplits.exists_choiceGraph_of_splitCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalChoiceFromMarkerSplits.exists_choiceGraph_of_splitCodes
