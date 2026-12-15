@@ -14,6 +14,8 @@ This directory contains independently checkable steps from Frederico Cançado's 
 
 | Transcendence bases and multiple choice (2 December working note) | [`fieldSupport_spec`](linear-algebra/AlgebraicLeastSupport.lean) proves existence of a least finite algebraic support over generated intermediate fields, and `algebraicSupport_base_mul` verifies invariance under nonzero base-field scaling, in typed Mathlib. | Internalize the algebraic constructions and establish the stated ZF and ZFA choice implications. |
 
+The [mathlib review package](mathlib-review/README.md) isolates two small results on integer rotations and independent families with bounded support. It pins Lean 4.37.0.
+
 Run these commands from the repository root with Elan on `PATH`.
 
 ```sh
