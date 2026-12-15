@@ -19,6 +19,16 @@ open ACZoo.FiniteHallUltrafilter
 
 variable {α : Type*}
 
+/-- Proper ideals in an arbitrary Boolean algebra, written as sets. -/
+def ProperBooleanIdeal {B : Type*} [BooleanAlgebra B] (I : Set B) : Prop :=
+  ⊥ ∈ I ∧ (∀ a b, a ≤ b → b ∈ I → a ∈ I) ∧
+    (∀ a b, a ∈ I → b ∈ I → a ⊔ b ∈ I) ∧ ⊤ ∉ I
+
+/-- The prime ideal extension assertion for one Boolean algebra. -/
+def BooleanPrimeIdealExtension (B : Type*) [BooleanAlgebra B] : Prop :=
+  ∀ I : Set B, ProperBooleanIdeal I →
+    ∃ J, ProperBooleanIdeal J ∧ (∀ a b, a ⊓ b ∈ J → a ∈ J ∨ b ∈ J) ∧ I ⊆ J
+
 /-- A proper ideal of the Boolean algebra of subsets of a type. -/
 def ProperSetIdeal (I : Set (Set α)) : Prop :=
   ∅ ∈ I ∧ (∀ A B, A ⊆ B → B ∈ I → A ∈ I) ∧
@@ -32,6 +42,19 @@ def PrimeSetIdeal (I : Set (Set α)) : Prop :=
 def PowersetBPI (α : Type*) : Prop :=
   ∀ I : Set (Set α), ProperSetIdeal I →
     ∃ J, PrimeSetIdeal J ∧ I ⊆ J
+
+/-- The general Boolean-algebra formulation specializes to the powerset
+prime-ideal principle. -/
+theorem powersetBPI_of_booleanPrimeIdealExtension
+    (bpi : BooleanPrimeIdealExtension (Set α)) : PowersetBPI α := by
+  intro I ideal
+  have ideal' : ProperBooleanIdeal I := by
+    simpa [ProperBooleanIdeal, ProperSetIdeal] using ideal
+  obtain ⟨J, proper, prime, includes⟩ := bpi I ideal'
+  refine ⟨J, ?_, includes⟩
+  constructor
+  · simpa [ProperBooleanIdeal, ProperSetIdeal] using proper
+  · simpa using prime
 
 /-- A prime ideal contains exactly one of each complementary pair. -/
 theorem prime_compl_iff {I : Set (Set α)} (prime : PrimeSetIdeal I) (A : Set α) :
@@ -167,6 +190,24 @@ theorem algebraicFamilies_equipotent_of_powersetBPI
     spanBC spanCB (fun family => ultrafilterExtension_of_powersetBPI (bpiBC family))
     (fun family => ultrafilterExtension_of_powersetBPI (bpiCB family))
 
+/-- The Boolean prime ideal extension assertion on the two families of
+matching powersets suffices for the algebraic equipotence argument. -/
+theorem algebraicFamilies_equipotent_of_booleanPrimeIdeal
+    (K L : Type*) [Field K] [Field L] [Algebra K L] [DecidableEq L]
+    {B C : Set L} (independentB : AlgebraicIndepOn K id B)
+    (independentC : AlgebraicIndepOn K id C)
+    (spanBC : ∀ b ∈ B, IsAlgebraic (IntermediateField.adjoin K C) b)
+    (spanCB : ∀ c ∈ C, IsAlgebraic (IntermediateField.adjoin K B) c)
+    (bpiBC : ∀ family : B → Finset L,
+      BooleanPrimeIdealExtension (Set (PartialMatching family)))
+    (bpiCB : ∀ family : C → Finset L,
+      BooleanPrimeIdealExtension (Set (PartialMatching family))) :
+    Nonempty (B ≃ C) := by
+  classical
+  exact algebraicFamilies_equipotent_of_powersetBPI K L independentB independentC spanBC spanCB
+    (fun family => powersetBPI_of_booleanPrimeIdealExtension (bpiBC family))
+    (fun family => powersetBPI_of_booleanPrimeIdealExtension (bpiCB family))
+
 /-- info: 'ACZoo.PowersetPrimeIdeal.powersetBPI_iff_ultrafilterExtension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms powersetBPI_iff_ultrafilterExtension
@@ -174,5 +215,9 @@ theorem algebraicFamilies_equipotent_of_powersetBPI
 /-- info: 'ACZoo.PowersetPrimeIdeal.algebraicFamilies_equipotent_of_powersetBPI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms algebraicFamilies_equipotent_of_powersetBPI
+
+/-- info: 'ACZoo.PowersetPrimeIdeal.algebraicFamilies_equipotent_of_booleanPrimeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms algebraicFamilies_equipotent_of_booleanPrimeIdeal
 
 end ACZoo.PowersetPrimeIdeal
