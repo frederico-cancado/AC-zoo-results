@@ -10,7 +10,9 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
-- The pinned guarded `lake build Audit` passed with 9,464 jobs after adding [`wordFold_decoded`](lean/partition-model/InternalConcreteWordBridge.lean) and `wordFold_encoded`. In the concrete `ZFSet.{0}` model these relate internal word folds in both directions to ordinary finite left folds, under explicit operation and update hypotheses. Scalar-vector combination, span, independence, the full basis predicate, the converse in ZF, and full archive coverage remain open.
+- The pinned guarded `lake build Audit` passed with 9,465 jobs after adding [`combination_decoded`](lean/partition-model/InternalConcreteCombinationBridge.lean), `combination_and_sum_decoded`, and `combination_and_sum_encoded`. In the concrete `ZFSet.{0}` model these decode internal finite combinations and represent ordinary injective finite scalar-vector sums internally, under explicit field, space and setup hypotheses. Span, independence, the full basis predicate, the converse in ZF and full archive coverage remain open.
+
+- The pinned guarded `lake build Audit` passed with 9,464 jobs after adding [`wordFold_decoded`](lean/partition-model/InternalConcreteWordBridge.lean) and `wordFold_encoded`. In the concrete `ZFSet.{0}` model these relate internal word folds in both directions to ordinary finite left folds, under explicit operation and update hypotheses. Span, independence, the full basis predicate, the converse in ZF, and full archive coverage remain open.
 
 - The pinned guarded `lake build Audit` passed with 9,463 jobs after adding finite-function correspondence in [`InternalConcreteBasisBridge`](lean/partition-model/InternalConcreteBasisBridge.lean): `numeralEquiv`, `decode_encode_finiteGraph`, `encode_decode_finiteGraph`, and `encodeFiniteGraph_injection_iff`. For the concrete model these relate internal finite graph maps to ordinary `Fin n` functions, including injectivity. Scalar-vector combination, spanning, independence, the full basis predicate, the converse in ZF, and full archive coverage remain open.
 

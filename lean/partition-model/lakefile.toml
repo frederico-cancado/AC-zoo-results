@@ -1410,3 +1410,6 @@ name = "InternalConcreteBasisBridge"
 
 [[lean_lib]]
 name = "InternalConcreteWordBridge"
+
+[[lean_lib]]
+name = "InternalConcreteCombinationBridge"

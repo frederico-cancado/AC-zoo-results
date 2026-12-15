@@ -38,6 +38,10 @@ For standard `n` in the concrete `ZFSet.{0}` model, [`numeralEquiv`](partition-m
 
 [`InternalConcreteBasisBridge.wordFold_decoded`](partition-model/InternalConcreteWordBridge.lean) shows that any internal `WordFold` in the concrete `ZFSet.{0}` model has a standard finite length and agrees with an ordinary `Fin.foldl` of the decoded letters, for a compatible update function. [`wordFold_encoded`](partition-model/InternalConcreteWordBridge.lean) proves the reverse construction: an ordinary finite word and its fold admit an internal word code and fold. The results retain their stated model, operation, and update hypotheses; they do not yet establish the scalar-vector combination, span, independence, or full basis-predicate correspondence.
 
+## Concrete scalar-vector combination correspondence
+
+[`InternalConcreteCombinationBridge.combination_decoded`](partition-model/InternalConcreteCombinationBridge.lean) decodes an internal combination in the concrete `ZFSet.{0}` model into a finite coefficient family and an injectively indexed vector family, identifying each word letter's components. [`combination_and_sum_decoded`](partition-model/InternalConcreteCombinationBridge.lean) interprets an internal combination and its fold as an ordinary finite sum of scalar multiples, with injectively indexed vectors. In the other direction, [`combination_and_sum_encoded`](partition-model/InternalConcreteCombinationBridge.lean) represents any injectively indexed finite family of basis vectors and coefficients by an internal combination and fold with the same finite-sum value. These results use the stated internal field, vector-space, and combination-setup hypotheses and standard Lean metatheoretic axioms. They do not yet prove the whole `BasisSpec` equivalence or the converse implication in ZF.
+
 ## Proof correspondence and remaining checks
 
 The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:
@@ -50,4 +54,4 @@ The compiled theorem is a strong formal result about the project's explicitly en
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete word-fold bridge, `lake build Audit` completed with 9,464 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the concrete combination bridge, `lake build Audit` completed with 9,465 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.

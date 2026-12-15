@@ -234,6 +234,7 @@ import InternalFieldBridge
 import InternalVectorBridge
 import InternalConcreteBasisBridge
 import InternalConcreteWordBridge
+import InternalConcreteCombinationBridge
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4285,3 +4286,59 @@ info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_mem_internal
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.numeral_mem_internal_omega
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combinationFold_decoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combinationFold_decoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combinationFold_encoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combinationFold_encoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_encoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_encoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_fold_encoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_fold_encoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_sum_encoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_sum_encoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_decoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_decoded
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_sum_decoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcreteCombinationBridge.combination_and_sum_decoded
