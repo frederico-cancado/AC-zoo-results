@@ -1434,3 +1434,6 @@ name = "InternalIndependentStageOwners"
 
 [[lean_lib]]
 name = "InternalIndependentOrdinalStages"
+
+[[lean_lib]]
+name = "InternalNonzeroScaleSpan"
