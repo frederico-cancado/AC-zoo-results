@@ -1,6 +1,6 @@
 name = "ac-zoo-linear-algebra"
 version = "0.1.0"
-defaultTargets = ["AlgebraicLeastSupport", "FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "FixedFieldAllocation", "FixedFieldSections", "FixedFieldEnumeration", "LinearEquationCompactness", "ClosureFromTorsors"]
+defaultTargets = ["FiniteHallUltrafilter", "AlgebraicLeastSupport", "FixedFieldExtensions", "FixedFieldBlockSplitting", "FixedFieldKernelSupports", "FixedFieldSupportRank", "FixedFieldCanonicalRows", "FixedFieldCanonicalBasis", "FixedFieldSupportPivotCode", "FixedFieldJointCharacters", "FixedFieldMinimalDependence", "FixedFieldProjectionLabels", "FixedFieldCanonicalDependence", "FixedFieldOrdinalLabels", "FixedFieldLongProposals", "FixedFieldHartogsProposals", "FixedFieldProductProposals", "FixedFieldAllocation", "FixedFieldSections", "FixedFieldEnumeration", "LinearEquationCompactness", "ClosureFromTorsors"]
 
 [leanOptions]
 warningAsError = true
@@ -79,3 +79,6 @@ name = "LinearEquationCompactness"
 
 [[lean_lib]]
 name = "AlgebraicLeastSupport"
+
+[[lean_lib]]
+name = "FiniteHallUltrafilter"

@@ -13,6 +13,7 @@ lake exe cache get Mathlib.Algebra.DirectSum.Module Mathlib.Data.Finset.Max Math
   Mathlib.LinearAlgebra.LinearIndependent.Lemmas Mathlib.LinearAlgebra.Quotient.Basic \
   Mathlib.Order.Prod.Lex.Basic Mathlib.Order.Sum.Order \
   Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis Mathlib.Combinatorics.Matroid.Circuit \
+  Mathlib.Combinatorics.Hall.Finite Mathlib.Order.Filter.Ultrafilter.Basic \
   Mathlib.FieldTheory.IsAlgClosed.Basic \
   Mathlib.FieldTheory.SplittingField.IsSplittingField
 lake build
@@ -42,4 +43,4 @@ The [closure assembly proof](CoherentClosureIsomorphism.lean) constructs directe
 
 [LinearEquationCompactness.lean](LinearEquationCompactness.lean) checks the algebraic-closure supplement’s equivalences between scalar extension, separation of a nonzero vector, and compactness of linear equations over a field in the same universe. One direction factors through the span of coefficient vectors. The converse solves each finite subsystem on a single finitely generated subspace and applies compactness to the additivity, scalar, and prescribed-value equations. These are typed Mathlib results with ambient classical axioms.
 
-[AlgebraicLeastSupport.lean](AlgebraicLeastSupport.lean) proves the least finite algebraic-support lemma from the transcendence-bases working note, its invariance under nonzero base-field scaling, the finite Hall inequalities for these supports, and a conditional equipotence result under the explicitly stated finite-Hall-choice principle. The implication from BPI to that principle is not formalized here. This is a typed Mathlib proof with classical metatheoretic axioms; it does not establish the note’s ZF or ZFA choice equivalence.
+[AlgebraicLeastSupport.lean](AlgebraicLeastSupport.lean) proves the least finite algebraic-support lemma from the transcendence-bases working note, its invariance under nonzero base-field scaling, the finite Hall inequalities for these supports, and a conditional equipotence result under the explicitly stated finite-Hall-choice principle. [FiniteHallUltrafilter.lean](FiniteHallUltrafilter.lean) derives that principle from an explicit ultrafilter-extension hypothesis and applies it to algebraic families. The internal ZF/ZFA interpretation and identification with BPI remain unformalized. This is a typed Mathlib proof with classical metatheoretic axioms; it does not establish the note’s ZF or ZFA choice equivalence.

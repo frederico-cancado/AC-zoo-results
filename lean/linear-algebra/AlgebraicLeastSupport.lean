@@ -201,7 +201,7 @@ theorem finite_support_hall [DecidableEq L]
 
 /-- Simultaneous representatives for a finite-valued family satisfying the
 finite Hall condition. This is an explicit hypothesis, not a proof of BPI. -/
-def FiniteHallChoice (ι β : Type*) [DecidableEq β] : Prop :=
+@[expose] def FiniteHallChoice (ι β : Type*) [DecidableEq β] : Prop :=
   ∀ family : ι → Finset β, (∀ F : Finset ι, F.card ≤ (F.biUnion family).card) →
     ∃ f : ι → β, Function.Injective f ∧ ∀ i, f i ∈ family i
 
