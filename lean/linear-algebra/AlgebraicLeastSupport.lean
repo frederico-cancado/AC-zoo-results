@@ -137,6 +137,104 @@ theorem algebraicSupport_base_mul (S : Set L) (x : L) (c : K) (hc : c ≠ 0) :
     algebraicSupport K L S (algebraMap K L c * x) = algebraicSupport K L S x :=
   algebraicSupport_eq_of_same_algebraicity K L fun T _ => isAlgebraic_base_mul_iff K L T x c hc
 
+/-- An algebraically independent set whose elements are algebraic over a
+generated field has cardinality at most the size of the generating set. -/
+theorem independent_cardinal_le_of_algebraic {I T : Set L}
+    (independent : AlgebraicIndepOn K id I)
+    (algebraic : ∀ x ∈ I, IsAlgebraic (IntermediateField.adjoin K T) x) :
+    Cardinal.mk I ≤ Cardinal.mk T := by
+  let M := AlgebraicIndependent.matroid K L
+  have hI : M.Indep I := AlgebraicIndependent.matroid_indep_iff.mpr independent
+  have contained : I ⊆ M.closure T := by
+    intro x hx
+    exact (mem_matroidClosure_iff K L T x).mpr
+      ((isAlgebraic_adjoin_iff K L T x).mpr (algebraic x hx))
+  calc
+    Cardinal.mk I ≤ M.cRk (M.closure T) := hI.cardinalMk_le_cRk_of_subset contained
+    _ = M.cRk T := M.cRk_closure T
+    _ ≤ Cardinal.mk T := M.cRk_le_cardinalMk T
+
+/-- The family of least supports appearing in a finite set satisfies Hall's
+cardinality inequality. All sets here live in the typed classical metatheory. -/
+theorem finite_support_hall [DecidableEq L]
+    {B C : Set L} (independentB : AlgebraicIndepOn K id B)
+    (independentC : AlgebraicIndepOn K id C)
+    (spanning : ∀ b ∈ B, IsAlgebraic (IntermediateField.adjoin K C) b) :
+    ∃ supports : B → Finset L,
+      (∀ b : B, ↑(supports b) = algebraicSupport K L C b.1) ∧
+      ∀ F : Finset B, F.card ≤ (F.biUnion supports).card := by
+  classical
+  let supports (b : B) : Finset L :=
+    ((fieldSupport_spec K L independentC (spanning b b.2)).2.1).toFinset
+  have spec (b : B) : ↑(supports b) = algebraicSupport K L C b.1 := by
+    simp [supports]
+  refine ⟨supports, spec, ?_⟩
+  intro F
+  let I : Finset L := F.image Subtype.val
+  let U : Finset L := F.biUnion supports
+  have ISub : (↑I : Set L) ⊆ B := by
+    intro x hx
+    obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hx
+    exact b.2
+  have IInd : AlgebraicIndepOn K id (↑I : Set L) := independentB.mono ISub
+  have alg : ∀ x ∈ (↑I : Set L), IsAlgebraic (IntermediateField.adjoin K (↑U : Set L)) x := by
+    intro x hx
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hx
+    have sub : algebraicSupport K L C b.1 ⊆ (↑U : Set L) := by
+      intro y hy
+      apply Finset.mem_biUnion.mpr
+      exact ⟨b, hb, by change y ∈ (↑(supports b) : Set L); rw [spec]; exact hy⟩
+    have closure : b.1 ∈ (AlgebraicIndependent.matroid K L).closure
+        (algebraicSupport K L C b.1) :=
+      (mem_matroidClosure_iff K L _ _).mpr
+        ((isAlgebraic_adjoin_iff K L _ _).mpr
+          (fieldSupport_spec K L independentC (spanning b b.2)).2.2.1)
+    exact (isAlgebraic_adjoin_iff K L _ _).mp
+      ((mem_matroidClosure_iff K L _ _).mp
+        ((AlgebraicIndependent.matroid K L).closure_subset_closure sub closure))
+  have card := independent_cardinal_le_of_algebraic K L IInd alg
+  have cardFinsets : I.card ≤ U.card := by
+    simp only [Finset.coe_sort_coe, Cardinal.mk_coe_finset] at card
+    exact_mod_cast card
+  have cardImage : I.card = F.card := Finset.card_image_iff.mpr Subtype.val_injective.injOn
+  simpa [cardImage, U] using cardFinsets
+
+/-- Simultaneous representatives for a finite-valued family satisfying the
+finite Hall condition. This is an explicit hypothesis, not a proof of BPI. -/
+def FiniteHallChoice (ι β : Type*) [DecidableEq β] : Prop :=
+  ∀ family : ι → Finset β, (∀ F : Finset ι, F.card ≤ (F.biUnion family).card) →
+    ∃ f : ι → β, Function.Injective f ∧ ∀ i, f i ∈ family i
+
+/-- Finite Hall choice turns the algebraic least supports into an injection
+from one independent family to the other. -/
+theorem injection_of_finiteHallChoice [DecidableEq L]
+    {B C : Set L} (independentB : AlgebraicIndepOn K id B)
+    (independentC : AlgebraicIndepOn K id C)
+    (spanning : ∀ b ∈ B, IsAlgebraic (IntermediateField.adjoin K C) b)
+    (hall : FiniteHallChoice B L) : Nonempty (B ↪ C) := by
+  obtain ⟨supports, supportSpec, inequalities⟩ :=
+    finite_support_hall K L independentB independentC spanning
+  obtain ⟨f, injective, chosen⟩ := hall supports inequalities
+  have inC (b : B) : f b ∈ C := by
+    have memSupport : f b ∈ algebraicSupport K L C b.1 := by
+      rw [← supportSpec b]
+      exact chosen b
+    exact (fieldSupport_spec K L independentC (spanning b b.2)).1 memSupport
+  exact ⟨⟨fun b => ⟨f b, inC b⟩, fun x y h => injective (congrArg Subtype.val h)⟩⟩
+
+/-- Under finite Hall choice in each direction, two supplied independent
+algebraically spanning families are equipotent. -/
+theorem equipotent_of_finiteHallChoice [DecidableEq L]
+    {B C : Set L} (independentB : AlgebraicIndepOn K id B)
+    (independentC : AlgebraicIndepOn K id C)
+    (spanBC : ∀ b ∈ B, IsAlgebraic (IntermediateField.adjoin K C) b)
+    (spanCB : ∀ c ∈ C, IsAlgebraic (IntermediateField.adjoin K B) c)
+    (hallBC : FiniteHallChoice B L) (hallCB : FiniteHallChoice C L) :
+    Nonempty (B ≃ C) := by
+  obtain ⟨forward⟩ := injection_of_finiteHallChoice K L independentB independentC spanBC hallBC
+  obtain ⟨backward⟩ := injection_of_finiteHallChoice K L independentC independentB spanCB hallCB
+  exact Function.Embedding.antisymm forward backward
+
 /-- info: 'ACZoo.AlgebraicLeastSupport.algebraicSupport_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms algebraicSupport_spec
@@ -148,5 +246,13 @@ theorem algebraicSupport_base_mul (S : Set L) (x : L) (c : K) (hc : c ≠ 0) :
 /-- info: 'ACZoo.AlgebraicLeastSupport.algebraicSupport_base_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms algebraicSupport_base_mul
+
+/-- info: 'ACZoo.AlgebraicLeastSupport.finite_support_hall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms finite_support_hall
+
+/-- info: 'ACZoo.AlgebraicLeastSupport.equipotent_of_finiteHallChoice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms equipotent_of_finiteHallChoice
 
 end ACZoo.AlgebraicLeastSupport
