@@ -179,8 +179,9 @@ theorem sectionPrefixSpelling_reduced (sectionMap : Y → X) (sectionLaw : ∀ y
 
 /-- The section gives a free Schreier basis of the exact kernel, without assuming a well-order on `X`. -/
 noncomputable def kernelBasisOfSection (sectionMap : Y → X) (sectionLaw : ∀ y, r (sectionMap y) = y) :
-    FreeBasis (kernel r) :=
-  freeBasis (sectionTransversal r sectionMap sectionLaw) (sectionPrefixSpelling r sectionMap sectionLaw)
+    FreeBasis (kernel r) := by
+  classical
+  exact freeBasis (sectionTransversal r sectionMap sectionLaw) (sectionPrefixSpelling r sectionMap sectionLaw)
 
 theorem kernel_free_of_section (h : HasSection r) : Nonempty (FreeBasis (kernel r)) := by
   obtain ⟨sectionMap, sectionLaw⟩ := h

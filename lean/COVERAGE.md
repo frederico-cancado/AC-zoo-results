@@ -195,6 +195,8 @@ The [article](../articles/2026-10-14-algebraic-closures/algebraic_closures.tex) 
 
 ## Nielsen–Schreier and fixed-field bases
 
+[The typed Nielsen–Schreier equivalences](nielsen-schreier/NielsenSchreierChoice.lean) compile in Lean 4.36.0. `ACZoo.NielsenSchreier.nielsenSchreier_iff_choice` proves that subgroup freeness and normal-subgroup freeness are each equivalent to functional choice in a common universe, given propositional excluded middle and unique choice for already single-valued graphs. `graphChoice_of_normal` constructs the selecting graph from normal-subgroup freeness and propositional decisions. `subgroupFreeness_of_choice` needs only functional choice. All three guarded checks report `propext` and `Quot.sound`. See the [package guide](nielsen-schreier/README.md) for definitions and inspection commands. This establishes the typed equivalences. An internal derivation of the Nielsen–Schreier equivalence from first-order ZF remains open.
+
 **Basis-encoding correction.** The candidate basis predicate introduced at `adea1b2` and present through `2b58b9c` incorrectly required coefficients of a zero combination to equal the vector zero, rather than the scalar zero. Basis-dependent results in those checkpoints were conditional on that incorrect predicate and did not establish claims about the intended basis hypothesis. The predicate and dependent declarations now distinguish the two zeros; the independent coordinate-unit theorem already did so. The corrected audit passes, but a full equivalence audit of the basis encoding remains open.
 
 

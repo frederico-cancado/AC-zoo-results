@@ -60,13 +60,16 @@ theorem edgeLabel_representative (g a : FreeGroup Generator) :
 abbrev PositiveEdge (T : Transversal H) := {ga : FreeGroup Generator × Generator //
   T.representative ga.1 = ga.1 ∧ edgeLabel T.representative ga.1 (FreeGroup.ofGenerator ga.2) ≠ 1}
 
+-- The only decision needed to record a positive edge is equality in the ambient group.
+variable [DecidableEq (FreeGroup Generator)]
+
 /-- A positive traversal records its canonical edge, or the identity if its label is trivial. -/
 noncomputable def positiveRecord (g : FreeGroup Generator) (a : Generator) : FreeGroup (PositiveEdge T) := by
-  classical
   exact if h : edgeLabel T.representative g (FreeGroup.ofGenerator a) = 1 then 1 else
     FreeGroup.ofGenerator ⟨(T.representative g, a), representative_idempotent T g,
       fun h' => h ((edgeLabel_representative T g (FreeGroup.ofGenerator a)).symm.trans h')⟩
 
+omit [DecidableEq (FreeGroup Generator)] in
 private theorem edgeLabel_coset {g h : FreeGroup Generator} (same : RightCoset H g h) (a : FreeGroup Generator) :
     edgeLabel T.representative g a = edgeLabel T.representative h a := by
   unfold edgeLabel
@@ -74,7 +77,6 @@ private theorem edgeLabel_coset {g h : FreeGroup Generator} (same : RightCoset H
 
 theorem positiveRecord_coset {g h : FreeGroup Generator} (same : RightCoset H g h) (a : Generator) :
     positiveRecord T g a = positiveRecord T h a := by
-  classical
   have labels := edgeLabel_coset T same (FreeGroup.ofGenerator a)
   by_cases trivial : edgeLabel T.representative g (FreeGroup.ofGenerator a) = 1
   · rw [positiveRecord, dite_eq_left trivial, positiveRecord, dite_eq_left (labels.symm.trans trivial)]
@@ -85,6 +87,7 @@ theorem positiveRecord_coset {g h : FreeGroup Generator} (same : RightCoset H g 
 
 private abbrev letterValue (a : SignedLetter Generator) : FreeGroup Generator := FreeGroup.classOf [a]
 
+omit [DecidableEq (FreeGroup Generator)] in
 private theorem letterValue_inverse (a : SignedLetter Generator) : letterValue a.inverse = (letterValue a)⁻¹ := rfl
 
 /-- A negative traversal is the inverse symbol of the corresponding positive traversal. -/
@@ -170,7 +173,6 @@ theorem record_inverse (g x : FreeGroup Generator) : record T (g * x) x⁻¹ = (
 
 private theorem positiveRecord_of_label_one (g : FreeGroup Generator) (a : Generator)
     (h : edgeLabel T.representative g (FreeGroup.ofGenerator a) = 1) : positiveRecord T g a = 1 := by
-  classical
   rw [positiveRecord, dite_eq_left h]
 
 private theorem stepRecord_of_label_one (g : FreeGroup Generator) (a : SignedLetter Generator)
@@ -241,7 +243,6 @@ noncomputable def leastPrefixSpelling [DecidableEq Generator]
 
 private theorem positiveRecord_canonical (edge : PositiveEdge T) :
     positiveRecord T edge.val.1 edge.val.2 = FreeGroup.ofGenerator edge := by
-  classical
   rw [positiveRecord, dite_eq_right edge.property.2]
   exact congrArg FreeGroup.ofGenerator (Subtype.ext (Prod.ext edge.property.1 rfl))
 
@@ -276,6 +277,7 @@ instance : Mul (Member H) where
 instance : Inv (Member H) where
   inv x := ⟨x.val⁻¹, H.inv x.property⟩
 
+omit [DecidableEq (FreeGroup Generator)] in
 theorem member_laws : GroupLaws (Member H) where
   assoc x y z := Subtype.ext (FreeGroup.laws.assoc x.val y.val z.val)
   one_mul x := Subtype.ext (FreeGroup.laws.one_mul x.val)
@@ -293,6 +295,9 @@ variable (T)
 def evaluate : FreeGroup (PositiveEdge T) → Member H :=
   FreeGroup.lift member_laws (evaluateEdge (T := T))
 
+section Evaluation
+omit [DecidableEq (FreeGroup Generator)]
+
 theorem evaluate_one : evaluate T 1 = 1 := FreeGroup.lift_one _ _
 
 theorem evaluate_mul (x y : FreeGroup (PositiveEdge T)) : evaluate T (x * y) = evaluate T x * evaluate T y :=
@@ -304,9 +309,10 @@ theorem evaluate_inv (x : FreeGroup (PositiveEdge T)) : evaluate T x⁻¹ = (eva
 theorem evaluate_ofGenerator (e : PositiveEdge T) : evaluate T (FreeGroup.ofGenerator e) = evaluateEdge e :=
   FreeGroup.lift_ofGenerator _ _ e
 
+end Evaluation
+
 private theorem evaluate_positiveRecord (g : FreeGroup Generator) (a : Generator) :
     (evaluate T (positiveRecord T g a)).val = edgeLabel T.representative g (FreeGroup.ofGenerator a) := by
-  classical
   by_cases trivial : edgeLabel T.representative g (FreeGroup.ofGenerator a) = 1
   · rw [positiveRecord_of_label_one T g a trivial, evaluate_one, trivial]
     rfl
@@ -336,6 +342,7 @@ private theorem evaluate_pathRecord_labels (g : FreeGroup Generator) (word : Lis
     change (evaluate T (stepRecord T g a)).val * (evaluate T (pathRecord T (g * letterValue a) word)).val = _
     rw [evaluate_stepRecord, ih]
 
+omit [DecidableEq (FreeGroup Generator)] in
 private theorem wordProduct_letterValue (word : List (SignedLetter Generator)) :
     wordProduct (word.map letterValue) = FreeGroup.classOf word := by
   induction word with
@@ -356,6 +363,7 @@ noncomputable def rewrite : Member H → FreeGroup (PositiveEdge T) := fun x => 
 
 theorem rewrite_one : rewrite T 1 = 1 := rfl
 
+omit [DecidableEq (FreeGroup Generator)] in
 private theorem rightCoset_one_of_mem {g : FreeGroup Generator} (h : H.mem g) : RightCoset H g 1 := by
   unfold RightCoset
   rwa [inverse_one FreeGroup.laws, FreeGroup.laws.mul_one]
@@ -410,17 +418,13 @@ noncomputable def freeBasis (tree : PrefixSpelling T) : FreeBasis H where
   evaluate_rewrite := evaluate_rewrite T
   rewrite_evaluate := rewrite_evaluate T tree
 
-/-- The typed Schreier theorem from a well-ordered signed alphabet and decidable generator equality. -/
+/-- The typed Schreier theorem from a well-ordered signed alphabet with generator and group equality decidable. -/
 noncomputable def freeBasisOfWellOrder [DecidableEq Generator]
     {less : SignedLetter Generator → SignedLetter Generator → Prop} (wellFounded : WellFounded less)
     (total : ∀ a b, less a b ∨ a = b ∨ less b a) (H : Subgroup (FreeGroup Generator)) : FreeBasis H :=
   freeBasis (leastTransversal wellFounded total H) (leastPrefixSpelling wellFounded total H)
 
-/--
-info: 'ACZoo.NielsenSchreier.FreeWord.Schreier.Rewriting.pathRecord_equivalent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
+/-- info: 'ACZoo.NielsenSchreier.FreeWord.Schreier.Rewriting.pathRecord_equivalent' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms pathRecord_equivalent
 
