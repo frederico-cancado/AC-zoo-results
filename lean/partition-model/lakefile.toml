@@ -1464,3 +1464,9 @@ name = "InternalSeededGreedyRecursion"
 
 [[lean_lib]]
 name = "InternalSeededGreedyInvariants"
+
+[[lean_lib]]
+name = "InternalSeededGreedyIndependence"
+
+[[lean_lib]]
+name = "InternalSeededGreedyBasis"
