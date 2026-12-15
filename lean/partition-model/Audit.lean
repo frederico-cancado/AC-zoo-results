@@ -1,3 +1,5 @@
+import InternalWeightTupleEvaluation
+import InternalRotationWeightSelection
 import InternalRotationWeightTuples
 import InternalPointwiseWordMapRange
 import InternalPointwiseWordMap
@@ -5825,3 +5827,19 @@ info: 'OAI.PartitionConsistency.InternalRotationWeightTuples.exists_rotationWeig
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalRotationWeightTuples.exists_rotationWeightTuples
+
+/--
+info: 'OAI.PartitionConsistency.InternalRotationWeightSelection.unique_rotation_of_injectiveWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRotationWeightSelection.unique_rotation_of_injectiveWeights
+
+/--
+info: 'OAI.PartitionConsistency.InternalWeightTupleEvaluation.rotationTupleFold_eq_sourceWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWeightTupleEvaluation.rotationTupleFold_eq_sourceWeight

@@ -654,3 +654,7 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalPointwiseWordMapRange.mappedRotation_preserves_occurs` shows that the mapped rotation and mapped source have exactly the same occurring values. This supplies the common-range ingredient for lexicographic selection once length preservation and the actual weight map have been established.
 
 `InternalRotationWeightTuples.exists_rotationWeightTuples` constructs the internal family of pointwise images of every rotation under a supplied letter map, together with a source tuple and the common-occurring-values property. It does not yet show the tuples have equal lengths or distinct values for distinct rotations.
+
+`InternalRotationWeightSelection.unique_rotation_of_injectiveWeights` combines the actual rotation and tuple families with lexicographic selection to obtain a uniquely selected rotation. It assumes all rotations have the source length and that the supplied pointwise weight map distinguishes rotations; the weight-one argument for these hypotheses remains open.
+
+`InternalWeightTupleEvaluation.rotationTupleFold_eq_sourceWeight` proves that, for a supplied commutative group and letter-value map, the fold of a mapped rotation tuple equals the source word's group evaluation. It does not construct the integer weight map or establish the weight-one distinctness argument.
