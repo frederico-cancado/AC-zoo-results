@@ -1,3 +1,4 @@
+import InternalBasisBijectionFaithfulness
 import InternalBooleanEquivalence
 import InternalBooleanCones
 import InternalBooleanDecisionFilter
@@ -5097,3 +5098,11 @@ info: 'OAI.PartitionConsistency.InternalBooleanEquivalence.derives_booleanBPIIff
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBooleanEquivalence.derives_booleanBPIIffUltrafilterExtension
+
+/--
+info: 'OAI.PartitionConsistency.InternalBasisBijectionFaithfulness.basisSpec_iff_coordinateBijection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBasisBijectionFaithfulness.basisSpec_iff_coordinateBijection
