@@ -179,4 +179,57 @@ theorem boundedMultipleSelection_of_ordinalBoundedCover (model : Models E ZF)
   obtain ⟨i, piece, hi, edge, hxPiece⟩ := covers x ((unionSpec x).mpr ⟨row, hrow, hx⟩)
   exact ⟨i, hi, piece, x, edge, hx, hxPiece⟩
 
+
+/-- Bounded selection for sets of rows also works for a set-indexed family:
+repeated rows share their chosen subchoice, without any additional choice. -/
+theorem boundedSelection_for_indexedFamily (model : Models E ZF)
+    {bound indices family : M} (selection : BoundedMultipleSelection E bound)
+    (familyGraph : Realize E ![family, indices] (functionOn 0 1))
+    (nonempty : ∀ i row, E i indices → EdgeSpec E family i row → ∃ x, E x row) :
+    ∃ chosen, Realize E ![chosen, indices] (functionOn 0 1) ∧
+      ∀ i sub, E i indices → EdgeSpec E chosen i sub →
+        ∃ row, EdgeSpec E family i row ∧ (∃ x, E x sub) ∧
+          (∀ x, E x sub → E x row) ∧
+            ∃ inject, Realize E ![inject, sub, bound] (injection 0 1 2) := by
+  have familyFunc := (realize_functionOn E ![family, indices] 0 1).mp familyGraph
+  obtain ⟨rows, rowSpec⟩ := exists_image E model familyGraph (fun _ h => h)
+  have rowsNonempty (row : M) (hr : E row rows) : ∃ x, E x row := by
+    obtain ⟨i, hi, edge⟩ := (rowSpec row).mp hr
+    exact nonempty i row hi edge
+  obtain ⟨selected, selectedGraph, selectSpec⟩ := selection rows rowsNonempty
+  have selectedFunc := (realize_functionOn E ![selected, rows] 0 1).mp selectedGraph
+  have total (i : M) (hi : E i indices) :
+      ∃! sub, Realize E (Fin.snoc (Fin.snoc ![family, selected] i) sub) composition := by
+    obtain ⟨row, hrow, uniqueRow⟩ := familyFunc.2 i hi
+    have rowIn : E row rows := (rowSpec row).mpr ⟨i, hi, hrow⟩
+    obtain ⟨sub, hsub, uniqueSub⟩ := selectedFunc.2 row rowIn
+    refine ⟨sub, (realize_composition E family selected i sub).mpr ⟨row, hrow, hsub⟩, ?_⟩
+    intro other hOther
+    obtain ⟨row', hrow', hother⟩ := (realize_composition E family selected i other).mp hOther
+    have sameRow : row' = row := uniqueRow row' hrow'
+    subst row'
+    exact uniqueSub other hother
+  obtain ⟨chosen, graph, edges⟩ := exists_functionGraph E model composition ![family, selected] indices total
+  refine ⟨chosen, graph, ?_⟩
+  intro i sub hi hChosen
+  have formula := ((edges i sub).mp ((realize_edge E ![chosen, i, sub] 0 1 2).mpr hChosen)).2
+  obtain ⟨row, hrow, hsub⟩ := (realize_composition E family selected i sub).mp formula
+  have rowIn : E row rows := (rowSpec row).mpr ⟨i, hi, hrow⟩
+  exact ⟨row, hrow, selectSpec row sub rowIn hsub⟩
+
+
+/-- An ordinal-bounded-cover principle yields bounded subchoices for every
+internal set-indexed family of nonempty sets. -/
+theorem indexed_boundedSelection_of_ordinalBoundedCover (model : Models E ZF)
+    {bound indices family : M} (cover : OrdinalBoundedCover E bound)
+    (familyGraph : Realize E ![family, indices] (functionOn 0 1))
+    (nonempty : ∀ i row, E i indices → EdgeSpec E family i row → ∃ x, E x row) :
+    ∃ chosen, Realize E ![chosen, indices] (functionOn 0 1) ∧
+      ∀ i sub, E i indices → EdgeSpec E chosen i sub →
+        ∃ row, EdgeSpec E family i row ∧ (∃ x, E x sub) ∧
+          (∀ x, E x sub → E x row) ∧
+            ∃ inject, Realize E ![inject, sub, bound] (injection 0 1 2) := by
+  exact boundedSelection_for_indexedFamily E model
+    (boundedMultipleSelection_of_ordinalBoundedCover E model cover) familyGraph nonempty
+
 end OAI.PartitionConsistency.InternalOrdinalCoverSelections

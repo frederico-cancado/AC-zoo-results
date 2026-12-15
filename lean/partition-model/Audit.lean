@@ -4692,3 +4692,19 @@ info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.boundedMultipleSe
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.boundedMultipleSelection_of_ordinalBoundedCover
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.boundedSelection_for_indexedFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.boundedSelection_for_indexedFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.indexed_boundedSelection_of_ordinalBoundedCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.indexed_boundedSelection_of_ordinalBoundedCover
