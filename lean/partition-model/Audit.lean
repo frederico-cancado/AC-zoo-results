@@ -254,6 +254,7 @@ import InternalSeededGreedyRecursion
 import InternalSeededGreedyInvariants
 import InternalSeededGreedyIndependence
 import InternalSeededGreedyBasis
+import InternalBasisSingletonBlocks
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4641,3 +4642,11 @@ info: 'OAI.PartitionConsistency.InternalSeededGreedyBasis.basis_extending_seed_o
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSeededGreedyBasis.basis_extending_seed_of_ordinal_surjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBasisSingletonBlocks.basis_with_disjoint_singleton_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBasisSingletonBlocks.basis_with_disjoint_singleton_blocks

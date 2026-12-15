@@ -34,13 +34,15 @@
 
 [`InternalFixedFieldBasisEquivalence.basesForField_of_AC`](partition-model/InternalFixedFieldBasisEquivalence.lean) proves the encoded Choice-to-bases direction in every model of ZF. [`derives_fixedFieldBasisIffAC`](partition-model/InternalFixedFieldBasisEquivalence.lean) derives the encoded equivalence from first-order ZF via completeness. The guarded audit passed 9,480 jobs; manuscript correspondence and full archive coverage remain open.
 
-[`InternalSeededGreedyRecursion.exists_seeded_greedy_recursion`](partition-model/InternalSeededGreedyRecursion.lean) constructs a first-order greedy recursion that begins from an internal seed family. The later seeded basis theorem establishes independence and spanning; the application to the manuscript's disjoint-block lemma remains open.
+[`InternalSeededGreedyRecursion.exists_seeded_greedy_recursion`](partition-model/InternalSeededGreedyRecursion.lean) constructs a first-order greedy recursion that begins from an internal seed family. The later seeded basis and singleton-block theorems establish the relevant independence, spanning and disjoint-block conclusion.
 
 [`InternalSeededGreedyInvariants.seed_in_stage`](partition-model/InternalSeededGreedyInvariants.lean) proves that each seeded stage contains every seed vector; `stages_increasing` proves monotonicity. The later seeded basis theorem establishes independence and spanning.
 
-[`InternalSeededGreedyIndependence.all_seeded_stages_independent`](partition-model/InternalSeededGreedyIndependence.lean) proves every seeded stage independent when the seed is independent, under the displayed internal field, vector-space and enumeration hypotheses. The later seeded basis theorem handles the final union and spanning; the application to the disjoint-block lemma remains open.
+[`InternalSeededGreedyIndependence.all_seeded_stages_independent`](partition-model/InternalSeededGreedyIndependence.lean) proves every seeded stage independent when the seed is independent, under the displayed internal field, vector-space and enumeration hypotheses. The later seeded basis and singleton-block theorems handle the final union, spanning and disjoint-block conclusion.
 
-[`InternalSeededGreedyBasis.basis_extending_seed_of_ordinal_surjection`](partition-model/InternalSeededGreedyBasis.lean) constructs an internal basis containing a given independent family when the vector carrier admits an ordinal surjection. The application to the source's disjoint-block lemma remains to be formalized.
+[`InternalSeededGreedyBasis.basis_extending_seed_of_ordinal_surjection`](partition-model/InternalSeededGreedyBasis.lean) constructs an internal basis containing a given independent family when the vector carrier admits an ordinal surjection. The following singleton-block theorem applies this to the source's disjoint-block conclusion.
+
+[`InternalBasisSingletonBlocks.basis_with_disjoint_singleton_blocks`](partition-model/InternalBasisSingletonBlocks.lean) proves the source's disjoint-block conclusion for any internal index set under the fixed-field basis hypothesis, by deriving Choice and extending coordinate units to a basis. The internal blocks are singletons; this is a different route from the manuscript's allocation proof.
 
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
