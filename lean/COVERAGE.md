@@ -26,6 +26,8 @@
 
 [`InternalGreedyBasisRecursion.exists_greedy_recursion`](partition-model/InternalGreedyBasisRecursion.lean) constructs an internal graph of greedy stage values along any ordinal using a first-order step that adjoins an enumerated vector when it is outside the earlier span. The stage invariants, spanning conclusion, and derivation of Choice-to-bases are not yet proved.
 
+[`InternalGreedyStageInvariants.stages_increasing`](partition-model/InternalGreedyStageInvariants.lean) proves that each greedy stage is contained in the vector carrier and that earlier stages are contained in later stages. Independence of all stages and the spanning conclusion remain open.
+
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
 [`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) turns an encoded field table in a model of ZF into an ordinary Lean field on its external carrier. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) match the induced operations to the internal graphs; `field_zero_val` and `field_one_val` match the constants. This metatheoretic result does not yet cover internal bases and does not prove `AC ⇒ B(F)` inside ZF.
