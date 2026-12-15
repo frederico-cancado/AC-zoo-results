@@ -1,3 +1,4 @@
+import InternalBasisCoordinateFaithfulness
 import InternalZeroOneMetric
 import InternalDiscreteCoverEquivalence
 import InternalSetupFaithfulness
@@ -4941,3 +4942,19 @@ info: 'OAI.PartitionConsistency.InternalZeroOneMetric.zeroOneMetricCover_iff_bou
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalZeroOneMetric.zeroOneMetricCover_iff_boundedMultipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBasisCoordinateFaithfulness.vectorCoordinateGraph_finitelySupported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateFaithfulness.vectorCoordinateGraph_finitelySupported
+
+/--
+info: 'OAI.PartitionConsistency.InternalBasisCoordinateFaithfulness.basisSpec_iff_uniqueCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBasisCoordinateFaithfulness.basisSpec_iff_uniqueCoordinates

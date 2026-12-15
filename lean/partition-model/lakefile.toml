@@ -1509,3 +1509,6 @@ name = "InternalDiscreteCoverEquivalence"
 
 [[lean_lib]]
 name = "InternalZeroOneMetric"
+
+[[lean_lib]]
+name = "InternalBasisCoordinateFaithfulness"
