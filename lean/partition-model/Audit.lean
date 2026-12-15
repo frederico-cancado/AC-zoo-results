@@ -236,6 +236,7 @@ import InternalConcreteBasisBridge
 import InternalConcreteWordBridge
 import InternalConcreteCombinationBridge
 import InternalConcreteBasisEquivalence
+import InternalFullChoiceGraphs
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4423,3 +4424,19 @@ info: 'OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_ZFC_joint_w
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalConcreteBasisBridge.concrete_ZFC_joint_witness
+
+/--
+info: 'OAI.PartitionConsistency.InternalFullChoiceGraphs.surjection_has_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFullChoiceGraphs.surjection_has_section
+
+/--
+info: 'OAI.PartitionConsistency.InternalFullChoiceGraphs.all_sets_wellorderable_of_AC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFullChoiceGraphs.all_sets_wellorderable_of_AC

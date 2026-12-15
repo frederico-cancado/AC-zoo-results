@@ -1416,3 +1416,6 @@ name = "InternalConcreteCombinationBridge"
 
 [[lean_lib]]
 name = "InternalConcreteBasisEquivalence"
+
+[[lean_lib]]
+name = "InternalFullChoiceGraphs"
