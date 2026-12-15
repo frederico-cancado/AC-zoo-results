@@ -1755,3 +1755,9 @@ name = "InternalStrippedMarkerAppend"
 
 [[lean_lib]]
 name = "InternalStrippedBlockWitness"
+
+[[lean_lib]]
+name = "InternalMarkerConjugateReduction"
+
+[[lean_lib]]
+name = "InternalConcatenationReducedPrefix"

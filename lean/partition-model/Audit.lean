@@ -1,3 +1,5 @@
+import InternalConcatenationReducedPrefix
+import InternalMarkerConjugateReduction
 import InternalStrippedBlockWitness
 import InternalStrippedMarkerAppend
 import InternalStrippedMarkerPrefix
@@ -5605,3 +5607,27 @@ info: 'OAI.PartitionConsistency.InternalStrippedBlockWitness.nonidentity_blockVa
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalStrippedBlockWitness.nonidentity_blockValue_has_strippedWitness
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerConjugateReduction.markerConjugate_is_symmetricWordReduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerConjugateReduction.markerConjugate_is_symmetricWordReduction
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerConjugateReduction.reduced_symmetricWord_supplies_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerConjugateReduction.reduced_symmetricWord_supplies_center
+
+/--
+info: 'OAI.PartitionConsistency.InternalConcatenationReducedPrefix.wordConcatenation_reduced_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalConcatenationReducedPrefix.wordConcatenation_reduced_left
