@@ -1788,3 +1788,21 @@ name = "InternalMarkerBlockCenter"
 
 [[lean_lib]]
 name = "InternalChoiceFromBlockLetters"
+
+[[lean_lib]]
+name = "InternalChoiceFromSelectedConjugates"
+
+[[lean_lib]]
+name = "InternalChoiceFromDefinableConjugates"
+
+[[lean_lib]]
+name = "InternalFiniteAlphabetLexMinimum"
+
+[[lean_lib]]
+name = "InternalFiniteWordRangeLexMinimum"
+
+[[lean_lib]]
+name = "InternalInjectiveWeightSelection"
+
+[[lean_lib]]
+name = "InternalDefinableWeightSelection"

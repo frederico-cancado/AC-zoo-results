@@ -1,3 +1,9 @@
+import InternalDefinableWeightSelection
+import InternalInjectiveWeightSelection
+import InternalFiniteWordRangeLexMinimum
+import InternalFiniteAlphabetLexMinimum
+import InternalChoiceFromDefinableConjugates
+import InternalChoiceFromSelectedConjugates
 import InternalChoiceFromBlockLetters
 import InternalMarkerBlockCenter
 import InternalStrippedMarkerCenter
@@ -5701,3 +5707,51 @@ info: 'OAI.PartitionConsistency.InternalChoiceFromBlockLetters.exists_choiceGrap
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalChoiceFromBlockLetters.exists_choiceGraph_of_somePrefixHit
+
+/--
+info: 'OAI.PartitionConsistency.InternalChoiceFromSelectedConjugates.choice_of_selectedConjugateCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalChoiceFromSelectedConjugates.choice_of_selectedConjugateCodes
+
+/--
+info: 'OAI.PartitionConsistency.InternalChoiceFromDefinableConjugates.choice_of_definableConjugates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalChoiceFromDefinableConjugates.choice_of_definableConjugates
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteAlphabetLexMinimum.finiteAlphabet_fixedWords_have_unique_lexLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteAlphabetLexMinimum.finiteAlphabet_fixedWords_have_unique_lexLeast
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteWordRangeLexMinimum.fixedWords_have_lexLeast_of_commonFiniteRange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteWordRangeLexMinimum.fixedWords_have_lexLeast_of_commonFiniteRange
+
+/--
+info: 'OAI.PartitionConsistency.InternalInjectiveWeightSelection.injectiveWeights_have_unique_lexSelected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalInjectiveWeightSelection.injectiveWeights_have_unique_lexSelected
+
+/--
+info: 'OAI.PartitionConsistency.InternalDefinableWeightSelection.realize_selectedByWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDefinableWeightSelection.realize_selectedByWeight
