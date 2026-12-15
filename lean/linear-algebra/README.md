@@ -12,6 +12,7 @@ lake exe cache get Mathlib.Algebra.DirectSum.Module Mathlib.Data.Finset.Max Math
   Mathlib.LinearAlgebra.Finsupp.Supported \
   Mathlib.LinearAlgebra.LinearIndependent.Lemmas Mathlib.LinearAlgebra.Quotient.Basic \
   Mathlib.Order.Prod.Lex.Basic Mathlib.Order.Sum.Order \
+  Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis Mathlib.Combinatorics.Matroid.Circuit \
   Mathlib.FieldTheory.IsAlgClosed.Basic \
   Mathlib.FieldTheory.SplittingField.IsSplittingField
 lake build
@@ -40,3 +41,5 @@ The [joint-character proof](FixedFieldJointCharacters.lean) shows that the simul
 The [closure assembly proof](CoherentClosureIsomorphism.lean) constructs directed finite splitting-field stages from lists of polynomials, verifies that local isomorphisms restrict surjectively, and glues compatible local isomorphism graphs. [The torsor construction](ClosureFromTorsors.lean) applies graph-valued torsor compactness to these stages and yields a global isomorphism graph for supplied algebraic closures in the same carrier universe. These Mathlib formulations use the ambient classical metatheory. Guarded axiom checks identify the dependencies. The internal ZF statements still require interpreting the structures and hypotheses inside the set-theoretic model.
 
 [LinearEquationCompactness.lean](LinearEquationCompactness.lean) checks the algebraic-closure supplement’s equivalences between scalar extension, separation of a nonzero vector, and compactness of linear equations over a field in the same universe. One direction factors through the span of coefficient vectors. The converse solves each finite subsystem on a single finitely generated subspace and applies compactness to the additivity, scalar, and prescribed-value equations. These are typed Mathlib results with ambient classical axioms.
+
+[AlgebraicLeastSupport.lean](AlgebraicLeastSupport.lean) proves the least finite algebraic-support lemma from the transcendence-bases working note and its invariance under nonzero base-field scaling. This is a typed Mathlib proof with classical metatheoretic axioms; it does not establish the note’s ZF or ZFA choice equivalence.
