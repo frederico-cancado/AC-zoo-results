@@ -1,3 +1,9 @@
+import InternalPresentedBlockMarkerSystem
+import InternalFreeBlockPresentation
+import InternalDecodeChoiceFromCenteredCodes
+import InternalCenteredMarkerChoice
+import InternalDecodeChoiceFromCodes
+import InternalFirstBlockGenerator
 import InternalBlockHomWordWitness
 import InternalBlockWordWitness
 import InternalRankOneBlockMarkerSystem
@@ -5384,3 +5390,67 @@ info: 'OAI.PartitionConsistency.InternalBlockHomWordWitness.nonidentity_blockHom
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBlockHomWordWitness.nonidentity_blockHom_contains_blockGenerator
+
+/--
+info: 'OAI.PartitionConsistency.InternalFirstBlockGenerator.existsUnique_firstBlockGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFirstBlockGenerator.existsUnique_firstBlockGenerator
+
+/--
+info: 'OAI.PartitionConsistency.InternalFirstBlockGenerator.existsUnique_firstBlockBeforeMarker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFirstBlockGenerator.existsUnique_firstBlockBeforeMarker
+
+/--
+info: 'OAI.PartitionConsistency.InternalFirstBlockGenerator.exists_choiceGraph_of_decodableWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFirstBlockGenerator.exists_choiceGraph_of_decodableWords
+
+/--
+info: 'OAI.PartitionConsistency.InternalDecodeChoiceFromCodes.exists_choiceGraph_of_decodableCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDecodeChoiceFromCodes.exists_choiceGraph_of_decodableCodes
+
+/--
+info: 'OAI.PartitionConsistency.InternalCenteredMarkerChoice.exists_choiceGraph_of_centeredWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalCenteredMarkerChoice.exists_choiceGraph_of_centeredWords
+
+/--
+info: 'OAI.PartitionConsistency.InternalDecodeChoiceFromCenteredCodes.exists_choiceGraph_of_centeredCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDecodeChoiceFromCenteredCodes.exists_choiceGraph_of_centeredCodes
+
+/--
+info: 'OAI.PartitionConsistency.InternalFreeBlockPresentation.exists_freeBlockPresentation_with_finiteSupports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFreeBlockPresentation.exists_freeBlockPresentation_with_finiteSupports
+
+/--
+info: 'OAI.PartitionConsistency.InternalPresentedBlockMarkerSystem.exists_presentedRankOneBlockMarkerSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPresentedBlockMarkerSystem.exists_presentedRankOneBlockMarkerSystem

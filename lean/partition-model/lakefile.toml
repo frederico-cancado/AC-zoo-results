@@ -1692,3 +1692,21 @@ name = "InternalBlockWordWitness"
 
 [[lean_lib]]
 name = "InternalBlockHomWordWitness"
+
+[[lean_lib]]
+name = "InternalFirstBlockGenerator"
+
+[[lean_lib]]
+name = "InternalDecodeChoiceFromCodes"
+
+[[lean_lib]]
+name = "InternalCenteredMarkerChoice"
+
+[[lean_lib]]
+name = "InternalDecodeChoiceFromCenteredCodes"
+
+[[lean_lib]]
+name = "InternalFreeBlockPresentation"
+
+[[lean_lib]]
+name = "InternalPresentedBlockMarkerSystem"
