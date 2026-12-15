@@ -1,3 +1,9 @@
+import InternalBlockHomWordWitness
+import InternalBlockWordWitness
+import InternalRankOneBlockMarkerSystem
+import InternalBlockMarkerClassFamily
+import InternalFiniteSupportUnitFamily
+import InternalRankOneKernelOrbitSystem
 import InternalUniformFiberMarkerClasses
 import InternalFiberMarkerClass
 import InternalKernelConjugacyFibers
@@ -5330,3 +5336,51 @@ info: 'OAI.PartitionConsistency.InternalUniformFiberMarkerClasses.exists_uniform
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalUniformFiberMarkerClasses.exists_uniformFiberKernelOrbits
+
+/--
+info: 'OAI.PartitionConsistency.InternalRankOneKernelOrbitSystem.exists_rankOneUniformKernelOrbitSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRankOneKernelOrbitSystem.exists_rankOneUniformKernelOrbitSystem
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportUnitFamily.exists_finiteSupportUnitFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportUnitFamily.exists_finiteSupportUnitFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalBlockMarkerClassFamily.exists_blockMarkerClassFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBlockMarkerClassFamily.exists_blockMarkerClassFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalRankOneBlockMarkerSystem.exists_rankOneBlockMarkerSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRankOneBlockMarkerSystem.exists_rankOneBlockMarkerSystem
+
+/--
+info: 'OAI.PartitionConsistency.InternalBlockWordWitness.nonidentity_evaluation_contains_blockGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBlockWordWitness.nonidentity_evaluation_contains_blockGenerator
+
+/--
+info: 'OAI.PartitionConsistency.InternalBlockHomWordWitness.nonidentity_blockHom_contains_blockGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBlockHomWordWitness.nonidentity_blockHom_contains_blockGenerator

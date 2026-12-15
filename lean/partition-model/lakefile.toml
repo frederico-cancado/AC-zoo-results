@@ -1674,3 +1674,21 @@ name = "InternalFiberMarkerClass"
 
 [[lean_lib]]
 name = "InternalUniformFiberMarkerClasses"
+
+[[lean_lib]]
+name = "InternalRankOneKernelOrbitSystem"
+
+[[lean_lib]]
+name = "InternalFiniteSupportUnitFamily"
+
+[[lean_lib]]
+name = "InternalBlockMarkerClassFamily"
+
+[[lean_lib]]
+name = "InternalRankOneBlockMarkerSystem"
+
+[[lean_lib]]
+name = "InternalBlockWordWitness"
+
+[[lean_lib]]
+name = "InternalBlockHomWordWitness"
