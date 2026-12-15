@@ -240,6 +240,7 @@ import InternalFullChoiceGraphs
 import InternalIndependentEmpty
 import InternalIndependentFiniteCapture
 import InternalIndependentStageCapture
+import InternalIndependentStageOwners
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4499,3 +4500,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentStageCapture.independent_of_o
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentStageCapture.independent_of_owned_monotone_stages
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentStageOwners.exists_least_stage_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentStageOwners.exists_least_stage_owner
