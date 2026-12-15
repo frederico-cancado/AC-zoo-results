@@ -245,6 +245,7 @@ import InternalIndependentOrdinalStages
 import InternalNonzeroScaleSpan
 import InternalSingleActiveCombination
 import InternalIndependentAdjoin
+import InternalGreedyBasisRecursion
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4552,3 +4553,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentAdjoin.independent_adjoin_out
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentAdjoin.independent_adjoin_outside_span
+
+/--
+info: 'OAI.PartitionConsistency.InternalGreedyBasisRecursion.exists_greedy_recursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalGreedyBasisRecursion.exists_greedy_recursion
