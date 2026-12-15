@@ -23,7 +23,7 @@ universe u v
 variable {ι : Type u} {β : Type v} [DecidableEq ι] [DecidableEq β]
 
 /-- The ultrafilter-extension principle for one underlying set. -/
-def UltrafilterExtension (α : Type*) : Prop :=
+@[expose] def UltrafilterExtension (α : Type*) : Prop :=
   ∀ F : Filter α, F.NeBot → ∃ U : Ultrafilter α, (U : Filter α) ≤ F
 
 /-- A matching on a finite collection of indices. -/
