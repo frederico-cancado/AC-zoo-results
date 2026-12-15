@@ -1566,3 +1566,24 @@ name = "InternalGroupConjugation"
 
 [[lean_lib]]
 name = "InternalFreeBlockConjugates"
+
+[[lean_lib]]
+name = "InternalFreeRankOne"
+
+[[lean_lib]]
+name = "InternalFreeMarkerWeight"
+
+[[lean_lib]]
+name = "InternalGroupBridge"
+
+[[lean_lib]]
+name = "InternalGroupInnerHom"
+
+[[lean_lib]]
+name = "InternalFreeRankOneCentral"
+
+[[lean_lib]]
+name = "InternalConjugateWeight"
+
+[[lean_lib]]
+name = "InternalFreeRankOneKernel"

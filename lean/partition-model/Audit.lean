@@ -1,3 +1,10 @@
+import InternalFreeRankOneKernel
+import InternalConjugateWeight
+import InternalFreeRankOneCentral
+import InternalGroupInnerHom
+import InternalGroupBridge
+import InternalFreeMarkerWeight
+import InternalFreeRankOne
 import InternalFreeBlockConjugates
 import InternalGroupConjugation
 import InternalFreeBlockKernels
@@ -5126,3 +5133,19 @@ info: 'OAI.PartitionConsistency.InternalFreeBlockConjugates.exists_freeBlockKern
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFreeBlockConjugates.exists_freeBlockKernel_with_conjugates_in_ZF
+
+/--
+info: 'OAI.PartitionConsistency.InternalFreeRankOneCentral.rankOneGroup_commutative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFreeRankOneCentral.rankOneGroup_commutative
+
+/--
+info: 'OAI.PartitionConsistency.InternalFreeRankOneKernel.exists_rankOneBlockKernel_with_markerWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFreeRankOneKernel.exists_rankOneBlockKernel_with_markerWeight
