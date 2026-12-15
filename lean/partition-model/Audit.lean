@@ -4465,3 +4465,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentEmpty.empty_independent' depe
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentEmpty.empty_independent
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentEmpty.exists_empty_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentEmpty.exists_empty_independent
