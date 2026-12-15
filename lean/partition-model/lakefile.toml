@@ -1722,3 +1722,36 @@ name = "InternalMarkerCenterPosition"
 
 [[lean_lib]]
 name = "InternalChoiceFromMarkerSplits"
+
+[[lean_lib]]
+name = "InternalMarkerPrefixBlockWitness"
+
+[[lean_lib]]
+name = "InternalReducedAppendProduct"
+
+[[lean_lib]]
+name = "InternalStripKernelConjugator"
+
+[[lean_lib]]
+name = "InternalReducedTerminalMarker"
+
+[[lean_lib]]
+name = "InternalMarkerOnlyWords"
+
+[[lean_lib]]
+name = "InternalMarkerSuffixStripping"
+
+[[lean_lib]]
+name = "InternalMarkerSuffixDecomposition"
+
+[[lean_lib]]
+name = "InternalMarkerNoncancellation"
+
+[[lean_lib]]
+name = "InternalStrippedMarkerPrefix"
+
+[[lean_lib]]
+name = "InternalStrippedMarkerAppend"
+
+[[lean_lib]]
+name = "InternalStrippedBlockWitness"

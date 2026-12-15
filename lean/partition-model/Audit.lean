@@ -1,3 +1,14 @@
+import InternalStrippedBlockWitness
+import InternalStrippedMarkerAppend
+import InternalStrippedMarkerPrefix
+import InternalMarkerNoncancellation
+import InternalMarkerSuffixDecomposition
+import InternalMarkerSuffixStripping
+import InternalMarkerOnlyWords
+import InternalReducedTerminalMarker
+import InternalReducedAppendProduct
+import InternalStripKernelConjugator
+import InternalMarkerPrefixBlockWitness
 import InternalChoiceFromMarkerSplits
 import InternalMarkerCenterPosition
 import InternalConcatenationPositions
@@ -5498,3 +5509,99 @@ info: 'OAI.PartitionConsistency.InternalChoiceFromMarkerSplits.exists_choiceGrap
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalChoiceFromMarkerSplits.exists_choiceGraph_of_splitCodes
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerCenterPosition.givenMarkerSplit_locates_marker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerCenterPosition.givenMarkerSplit_locates_marker
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerPrefixBlockWitness.nonidentity_symmetricPrefix_has_blockGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerPrefixBlockWitness.nonidentity_symmetricPrefix_has_blockGenerator
+
+/--
+info: 'OAI.PartitionConsistency.InternalReducedAppendProduct.reducedProduct_is_groupProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalReducedAppendProduct.reducedProduct_is_groupProduct
+
+/--
+info: 'OAI.PartitionConsistency.InternalStripKernelConjugator.strip_kernel_stabilizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStripKernelConjugator.strip_kernel_stabilizer
+
+/--
+info: 'OAI.PartitionConsistency.InternalReducedTerminalMarker.reduced_append_signedMarker_preserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalReducedTerminalMarker.reduced_append_signedMarker_preserves
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerOnlyWords.markerOnly_append_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerOnlyWords.markerOnly_append_iff
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerSuffixStripping.strip_markerOnly_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerSuffixStripping.strip_markerOnly_suffix
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerSuffixDecomposition.reducedWord_has_markerSuffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerSuffixDecomposition.reducedWord_has_markerSuffix
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerNoncancellation.append_marker_to_stripped_prefix_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerNoncancellation.append_marker_to_stripped_prefix_reduced
+
+/--
+info: 'OAI.PartitionConsistency.InternalStrippedMarkerPrefix.exists_strippedMarkerPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStrippedMarkerPrefix.exists_strippedMarkerPrefix
+
+/--
+info: 'OAI.PartitionConsistency.InternalStrippedMarkerAppend.exists_strippedPrefix_with_reducedMarkerAppend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStrippedMarkerAppend.exists_strippedPrefix_with_reducedMarkerAppend
+
+/--
+info: 'OAI.PartitionConsistency.InternalStrippedBlockWitness.nonidentity_blockValue_has_strippedWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStrippedBlockWitness.nonidentity_blockValue_has_strippedWitness
