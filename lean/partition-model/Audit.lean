@@ -1,3 +1,4 @@
+import InternalPowersetDuality
 import InternalTwoField
 import InternalBasisCoordinateFaithfulness
 import InternalZeroOneMetric
@@ -4973,3 +4974,11 @@ info: 'OAI.PartitionConsistency.InternalTwoField.derives_someFieldBasesIffAC' de
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalTwoField.derives_someFieldBasesIffAC
+
+/--
+info: 'OAI.PartitionConsistency.InternalPowersetDuality.powersetBPI_iff_ultrafilterExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPowersetDuality.powersetBPI_iff_ultrafilterExtension
