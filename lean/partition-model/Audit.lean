@@ -1,3 +1,6 @@
+import InternalUniformFiberMarkerClasses
+import InternalFiberMarkerClass
+import InternalKernelConjugacyFibers
 import InternalRankOneSurjectiveSystem
 import InternalBlockDirectSumSurjectivity
 import InternalFiniteSupportGroupDecomposition
@@ -5295,3 +5298,27 @@ info: 'OAI.PartitionConsistency.InternalRankOneSurjectiveSystem.exists_surjectiv
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalRankOneSurjectiveSystem.exists_surjectiveRankOneDirectSumSystem
+
+/--
+info: 'OAI.PartitionConsistency.InternalKernelConjugacyFibers.fiberMarkerClass_iff_kernelOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalKernelConjugacyFibers.fiberMarkerClass_iff_kernelOrbit
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiberMarkerClass.exists_fiberMarkerClass_as_kernelOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiberMarkerClass.exists_fiberMarkerClass_as_kernelOrbit
+
+/--
+info: 'OAI.PartitionConsistency.InternalUniformFiberMarkerClasses.exists_uniformFiberMarkerClasses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalUniformFiberMarkerClasses.exists_uniformFiberMarkerClasses

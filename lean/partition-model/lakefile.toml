@@ -1665,3 +1665,12 @@ name = "InternalBlockDirectSumSurjectivity"
 
 [[lean_lib]]
 name = "InternalRankOneSurjectiveSystem"
+
+[[lean_lib]]
+name = "InternalKernelConjugacyFibers"
+
+[[lean_lib]]
+name = "InternalFiberMarkerClass"
+
+[[lean_lib]]
+name = "InternalUniformFiberMarkerClasses"
