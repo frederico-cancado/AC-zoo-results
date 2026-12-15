@@ -24,9 +24,11 @@
 
 [`InternalIndependentAdjoin.independent_adjoin_outside_span`](partition-model/InternalIndependentAdjoin.lean) proves that adjoining a vector outside the span of an internal independent family preserves independence in every model of ZF, under the displayed field, space and combination-setup hypotheses. Constructing the transfinite family, proving it spans, and deriving the general Choice-to-bases implication remain open.
 
-[`InternalGreedyBasisRecursion.exists_greedy_recursion`](partition-model/InternalGreedyBasisRecursion.lean) constructs an internal graph of greedy stage values along any ordinal using a first-order step that adjoins an enumerated vector when it is outside the earlier span. The stage invariants, spanning conclusion, and derivation of Choice-to-bases are not yet proved.
+[`InternalGreedyBasisRecursion.exists_greedy_recursion`](partition-model/InternalGreedyBasisRecursion.lean) constructs an internal graph of greedy stage values along any ordinal using a first-order step that adjoins an enumerated vector when it is outside the earlier span. Spanning and the derivation of Choice-to-bases are not yet proved.
 
-[`InternalGreedyStageInvariants.stages_increasing`](partition-model/InternalGreedyStageInvariants.lean) proves that each greedy stage is contained in the vector carrier and that earlier stages are contained in later stages. Independence of all stages and the spanning conclusion remain open.
+[`InternalGreedyStageInvariants.stages_increasing`](partition-model/InternalGreedyStageInvariants.lean) proves that each greedy stage is contained in the vector carrier and that earlier stages are contained in later stages. The spanning conclusion remains open.
+
+[`InternalGreedyIndependence.all_greedy_stages_independent`](partition-model/InternalGreedyIndependence.lean) proves by internal ordinal induction that every greedy stage is independent, under its displayed field, space, setup and enumeration-map hypotheses. The final union and spanning argument remain open.
 
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 

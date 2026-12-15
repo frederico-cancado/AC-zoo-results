@@ -247,6 +247,7 @@ import InternalSingleActiveCombination
 import InternalIndependentAdjoin
 import InternalGreedyBasisRecursion
 import InternalGreedyStageInvariants
+import InternalGreedyIndependence
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4570,3 +4571,11 @@ info: 'OAI.PartitionConsistency.InternalGreedyStageInvariants.stages_increasing'
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalGreedyStageInvariants.stages_increasing
+
+/--
+info: 'OAI.PartitionConsistency.InternalGreedyIndependence.all_greedy_stages_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalGreedyIndependence.all_greedy_stages_independent
