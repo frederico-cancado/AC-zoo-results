@@ -1,3 +1,4 @@
+import InternalInverseReducedWords
 import InternalConcatenationReducedPrefix
 import InternalMarkerConjugateReduction
 import InternalStrippedBlockWitness
@@ -5631,3 +5632,11 @@ info: 'OAI.PartitionConsistency.InternalConcatenationReducedPrefix.wordConcatena
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalConcatenationReducedPrefix.wordConcatenation_reduced_left
+
+/--
+info: 'OAI.PartitionConsistency.InternalInverseReducedWords.inverseWord_preserves_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalInverseReducedWords.inverseWord_preserves_reduced

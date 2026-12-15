@@ -624,3 +624,5 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 
 
 `InternalBasisBijectionFaithfulness.basisSpec_iff_coordinateBijection` proves, for the stated field, vector-space and combination-setup assumptions in every ZF model, that the basis predicate is equivalent to an internal bijective coordinate map onto all internally finitely supported scalar graphs. The graph is explicitly related to the combination predicate. This strengthens the documented internal correspondence; independent source-to-encoding review remains open.
+
+`InternalInverseReducedWords.inverseWord_preserves_reduced` proves that the internal inverse fold of a reduced word is reduced, under the stated inverse-operation hypotheses, in every model of ZF. Its proof uses `InternalReducedPrepend.prepend_singleton_reduced` and internal first- and last-letter lemmas. This is one ingredient towards reducedness of the symmetric marker-conjugate spelling; the boundary noncancellation and the remaining Nielsen–Schreier argument are still open.

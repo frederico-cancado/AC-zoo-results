@@ -1761,3 +1761,15 @@ name = "InternalMarkerConjugateReduction"
 
 [[lean_lib]]
 name = "InternalConcatenationReducedPrefix"
+
+[[lean_lib]]
+name = "InternalWordFirstLast"
+
+[[lean_lib]]
+name = "InternalReducedPrepend"
+
+[[lean_lib]]
+name = "InternalInverseFirstLast"
+
+[[lean_lib]]
+name = "InternalInverseReducedWords"
