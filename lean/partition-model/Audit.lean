@@ -244,6 +244,7 @@ import InternalIndependentStageOwners
 import InternalIndependentOrdinalStages
 import InternalNonzeroScaleSpan
 import InternalSingleActiveCombination
+import InternalIndependentAdjoin
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4543,3 +4544,11 @@ info: 'OAI.PartitionConsistency.InternalSingleActiveCombination.combination_one_
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSingleActiveCombination.combination_one_active_value
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentAdjoin.independent_adjoin_outside_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentAdjoin.independent_adjoin_outside_span

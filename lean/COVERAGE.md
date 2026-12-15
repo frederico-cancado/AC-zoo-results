@@ -8,7 +8,7 @@
 
 [`InternalFullChoiceGraphs.derives_AC_iff_allSetsWellorderable`](partition-model/InternalFullChoiceGraphs.lean) derives the equivalence of encoded Choice and well-orderability of every set from first-order ZF, using the internal well-ordering theorem and its existing reverse implication.
 
-[`InternalIndependentEmpty.empty_independent`](partition-model/InternalIndependentEmpty.lean) proves that an internally empty set satisfies the encoded independence predicate; `exists_empty_independent` obtains such a set in each ZF model. This is only the initial case for a basis construction; independence under extensions and suitable unions and the construction itself remain to be proved.
+[`InternalIndependentEmpty.empty_independent`](partition-model/InternalIndependentEmpty.lean) proves that an internally empty set satisfies the encoded independence predicate; `exists_empty_independent` obtains such a set in each ZF model. This is the initial case for a basis construction, whose assembly remains open.
 
 [`InternalIndependentFiniteCapture.independent_of_finite_capture`](partition-model/InternalIndependentFiniteCapture.lean) proves independence of a family when each internally finite list of distinct family elements is contained in an internally independent set. `basis_of_spanning_and_finite_capture` derives the encoded basis predicate when the family also spans. Both assume the capture property; proving it and spanning for the intended recursive construction remains open.
 
@@ -16,11 +16,13 @@
 
 [`InternalIndependentStageOwners.exists_least_stage_owner`](partition-model/InternalIndependentStageOwners.lean) constructs the internal graph assigning the least ordinal-indexed stage to each element of a covered family. Applying it to a recursive basis construction and proving spanning and extension remain open.
 
-[`InternalIndependentOrdinalStages.independent_of_ordinal_stages`](partition-model/InternalIndependentOrdinalStages.lean) proves independence of a covered, increasing ordinal-indexed family of internally independent stages. It constructs the required reverse ordinal order and least-stage assignment; constructing the stages, the extension step, and spanning remain open.
+[`InternalIndependentOrdinalStages.independent_of_ordinal_stages`](partition-model/InternalIndependentOrdinalStages.lean) proves independence of a covered, increasing ordinal-indexed family of internally independent stages. It constructs the required reverse ordinal order and least-stage assignment; constructing the recursive stages and proving spanning remain open.
 
-[`InternalNonzeroScaleSpan.spanned_of_nonzero_multiple`](partition-model/InternalNonzeroScaleSpan.lean) proves that a vector belongs to an internal span whenever a nonzero scalar multiple does. `multiple_in_span_of_outside` shows that a multiple of a vector outside that span can belong to the span only with zero scalar and zero value. These are ingredients of the remaining independence-extension argument, which is not yet established.
+[`InternalNonzeroScaleSpan.spanned_of_nonzero_multiple`](partition-model/InternalNonzeroScaleSpan.lean) proves that a vector belongs to an internal span whenever a nonzero scalar multiple does. `multiple_in_span_of_outside` shows that a multiple of a vector outside that span can belong to the span only with zero scalar and zero value. These support the independence-extension argument below.
 
-[`InternalSingleActiveCombination.combination_one_active_value`](partition-model/InternalSingleActiveCombination.lean) evaluates an internally finite linear combination with all coefficients zero except at one given position. The general independence-extension theorem and the basis construction remain open.
+[`InternalSingleActiveCombination.combination_one_active_value`](partition-model/InternalSingleActiveCombination.lean) evaluates an internally finite linear combination with all coefficients zero except at one given position. It supports the independence-extension argument below; the full basis construction remains open.
+
+[`InternalIndependentAdjoin.independent_adjoin_outside_span`](partition-model/InternalIndependentAdjoin.lean) proves that adjoining a vector outside the span of an internal independent family preserves independence in every model of ZF, under the displayed field, space and combination-setup hypotheses. Constructing the transfinite family, proving it spans, and deriving the general Choice-to-bases implication remain open.
 
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
