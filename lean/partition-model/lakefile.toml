@@ -1491,3 +1491,6 @@ name = "InternalBoundedOrdinalChoice"
 
 [[lean_lib]]
 name = "InternalBoundedChoiceEquivalence"
+
+[[lean_lib]]
+name = "InternalBoundedChoiceMonotonicity"

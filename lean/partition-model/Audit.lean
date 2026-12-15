@@ -1,3 +1,4 @@
+import InternalBoundedChoiceMonotonicity
 import InternalBoundedChoiceEquivalence
 import InternalBoundedSelectionEquivalence
 import InternalBoundedRemovalRecursion
@@ -4807,3 +4808,19 @@ info: 'OAI.PartitionConsistency.InternalBoundedChoiceEquivalence.derives_bounded
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBoundedChoiceEquivalence.derives_boundedPrinciplesIffAC
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedChoiceMonotonicity.boundedOrdinalChoice_of_larger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedChoiceMonotonicity.boundedOrdinalChoice_of_larger
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedChoiceMonotonicity.derives_multipleSelectionMonotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedChoiceMonotonicity.derives_multipleSelectionMonotone
