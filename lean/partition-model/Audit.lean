@@ -1,3 +1,4 @@
+import InternalBoundedRemovalRecursion
 import InternalOrdinalCoverSelections
 import InternalFixedFieldConsequences
 import InternalFixedFieldChoiceComplete
@@ -4708,3 +4709,43 @@ info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.indexed_boundedSe
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.indexed_boundedSelection_of_ordinalBoundedCover
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedRemovalRecursion.exists_removalRun_of_multipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedRemovalRecursion.exists_removalRun_of_multipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedRemovalRecursion.removal_stages_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedRemovalRecursion.removal_stages_disjoint
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedRemovalRecursion.exists_emptyRemovalStage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedRemovalRecursion.exists_emptyRemovalStage
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedRemovalRecursion.ordinalNonemptyBoundedPartition_of_multipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedRemovalRecursion.ordinalNonemptyBoundedPartition_of_multipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedRemovalRecursion.ordinalNonemptyBoundedPartition_iff_boundedMultipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedRemovalRecursion.ordinalNonemptyBoundedPartition_iff_boundedMultipleSelection

@@ -1479,3 +1479,6 @@ name = "InternalFixedFieldConsequences"
 
 [[lean_lib]]
 name = "InternalOrdinalCoverSelections"
+
+[[lean_lib]]
+name = "InternalBoundedRemovalRecursion"
