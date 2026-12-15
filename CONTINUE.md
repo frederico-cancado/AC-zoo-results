@@ -1,6 +1,6 @@
 # Continue the AC ZOO formalization
 
-**Current status:** [`derives_fixedFieldBasisImpliesAC`](lean/partition-model/InternalFixedFieldChoiceComplete.lean) derives the encoded fixed-field basis-to-Choice implication from first-order ZF, with standard Lean axioms in the metatheory. The encoding-to-manuscript correspondence and the converse direction of the manuscript’s equivalence need further verification; the full archive audit remains open. Later named results supersede historical notes below.
+**Current status:** [`derives_fixedFieldBasisIffAC`](lean/partition-model/InternalFixedFieldBasisEquivalence.lean) derives the encoded equivalence between the fixed-field basis principle and Choice from first-order ZF. The guarded audit passes with standard Lean axioms in the metatheory. The full encoding-to-manuscript correspondence and broader archive coverage still require verification; historical checkpoint notes below describe earlier states.
 
 Work in [AC-zoo-results](https://github.com/frederico-cancado/AC-zoo-results) on `lean/archive-formalizations`. Use `git log -1 --oneline` to identify the current checkpoint. Read the [coverage register](lean/COVERAGE.md), the [Lean build guide](lean/README.md), the package READMEs, and the [publishing and rights notes](PUBLISHING_AND_RIGHTS.md) before editing.
 
@@ -9,6 +9,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 **Basis-encoding correction.** The candidate basis predicate introduced at `adea1b2` and present through `2b58b9c` incorrectly required coefficients of a zero combination to equal the vector zero, rather than the scalar zero. Basis-dependent results in those checkpoints were conditional on that incorrect predicate and did not establish claims about the intended basis hypothesis. The predicate and dependent declarations now distinguish the two zeros; the independent coordinate-unit theorem already did so. The corrected audit passes, but a full equivalence audit of the basis encoding remains open.
 
 ## Verified builds
+
+- The pinned guarded `lake build Audit` passed 9,480 jobs after adding [`derives_fixedFieldBasisIffAC`](lean/partition-model/InternalFixedFieldBasisEquivalence.lean), the first-order ZF derivation of both encoded directions. The manuscript correspondence and full archive coverage still need verification.
 
 - The pinned guarded `lake build Audit` passed with 9,466 jobs after adding [`basisSpec_iff_external`](lean/partition-model/InternalConcreteBasisEquivalence.lean) and `concrete_ZFC_joint_witness`. The former matches the internal basis predicate with ordinary independence and spanning in the concrete model under its explicit hypotheses; the latter witnesses ZFC together with a nontrivial two-element field and the full encoded universal basis hypothesis. These use standard Lean axioms in the metatheory. The first-order converse in arbitrary ZF models, broader faithfulness audit and full archive coverage remain open.
 

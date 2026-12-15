@@ -1452,3 +1452,9 @@ name = "InternalGreedyStageInvariants"
 
 [[lean_lib]]
 name = "InternalGreedyIndependence"
+
+[[lean_lib]]
+name = "InternalGreedyBasis"
+
+[[lean_lib]]
+name = "InternalFixedFieldBasisEquivalence"

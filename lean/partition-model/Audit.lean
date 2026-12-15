@@ -248,6 +248,8 @@ import InternalIndependentAdjoin
 import InternalGreedyBasisRecursion
 import InternalGreedyStageInvariants
 import InternalGreedyIndependence
+import InternalGreedyBasis
+import InternalFixedFieldBasisEquivalence
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4579,3 +4581,27 @@ info: 'OAI.PartitionConsistency.InternalGreedyIndependence.all_greedy_stages_ind
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalGreedyIndependence.all_greedy_stages_independent
+
+/--
+info: 'OAI.PartitionConsistency.InternalGreedyBasis.basis_of_ordinal_surjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalGreedyBasis.basis_of_ordinal_surjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldBasisEquivalence.basesForField_of_AC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldBasisEquivalence.basesForField_of_AC
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldBasisEquivalence.derives_fixedFieldBasisIffAC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldBasisEquivalence.derives_fixedFieldBasisIffAC
