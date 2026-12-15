@@ -1,3 +1,4 @@
+import InternalTwoField
 import InternalBasisCoordinateFaithfulness
 import InternalZeroOneMetric
 import InternalDiscreteCoverEquivalence
@@ -4958,3 +4959,17 @@ info: 'OAI.PartitionConsistency.InternalBasisCoordinateFaithfulness.basisSpec_if
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBasisCoordinateFaithfulness.basisSpec_iff_uniqueCoordinates
+
+/--
+info: 'OAI.PartitionConsistency.InternalTwoField.exists_twoField' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalTwoField.exists_twoField
+
+/--
+info: 'OAI.PartitionConsistency.InternalTwoField.derives_someFieldBasesIffAC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalTwoField.derives_someFieldBasesIffAC

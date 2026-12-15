@@ -20,6 +20,8 @@ The resulting object-language derivation is from ZF, without an AC axiom among i
 
 ## Concrete field witness
 
+[`InternalTwoField.exists_twoField`](partition-model/InternalTwoField.lean) constructs a two-element field table in **every** model of ZF, using internal finite operation tables. [`derives_someFieldBasesIffAC`](partition-model/InternalTwoField.lean) derives the encoded equivalence between Choice and the existence of a field all of whose vector spaces have bases from first-order ZF. This resolves nonvacuity of the existential-field formulation within the formal model; the independent source-to-encoding review remains open.
+
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs an explicit two-element field table in the concrete `ZFSet` membership model, using Boolean XOR and conjunction. [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) applies the internal construction to give a finitely supported vector space for every internal coordinate set. Both declarations pass the guarded axiom audit with the standard Lean metatheoretic axioms. These two declarations alone do not establish the universal basis hypothesis or the converse implication; the later concrete-model witness below adds the former for this model.
 
 ## Field-table interpretation

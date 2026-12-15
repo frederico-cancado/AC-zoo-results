@@ -4,6 +4,8 @@
 
 [`InternalFixedFieldConsequences.AC_of_some_field_with_bases`](partition-model/InternalFixedFieldConsequences.lean) formalizes the preprint's existential-field consequence in every model of ZF. [`derives_someFieldBasesImpliesAC`](partition-model/InternalFixedFieldConsequences.lean) also derives its displayed first-order encoding from ZF via completeness. [`exists_space_without_basis_of_not_AC`](partition-model/InternalFixedFieldConsequences.lean) extracts, for each internal field when internal Choice fails, an internal vector-space presentation and compatible finite-combination setup with no encoded basis. Both inherit the same encoding and metatheoretic limitations as the equivalence.
 
+[`InternalTwoField.exists_twoField`](partition-model/InternalTwoField.lean) constructs a two-element field in every ZF model, and [`derives_someFieldBasesIffAC`](partition-model/InternalTwoField.lean) derives the encoded existential-field equivalence with Choice from first-order ZF. These results use the displayed internal field and basis encodings.
+
 [`InternalFullChoiceGraphs.surjection_has_section`](partition-model/InternalFullChoiceGraphs.lean) proves that every internal surjection has an internal section in any model of ZF satisfying the encoded Axiom of Choice. [`all_sets_wellorderable_of_AC`](partition-model/InternalFullChoiceGraphs.lean) then proves that every internal set is well-orderable, including in externally ill-founded models. These are ingredients for the later checked converse; neither theorem alone constructs bases.
 
 [`InternalFullChoiceGraphs.derives_AC_implies_ACwo`](partition-model/InternalFullChoiceGraphs.lean) derives the encoded implication from full Choice to ordinal-indexed Choice from first-order ZF via completeness.

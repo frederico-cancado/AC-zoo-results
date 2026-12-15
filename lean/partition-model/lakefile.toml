@@ -1512,3 +1512,6 @@ name = "InternalZeroOneMetric"
 
 [[lean_lib]]
 name = "InternalBasisCoordinateFaithfulness"
+
+[[lean_lib]]
+name = "InternalTwoField"
