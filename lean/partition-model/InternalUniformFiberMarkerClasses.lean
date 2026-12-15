@@ -5,7 +5,8 @@ import InternalFiberMarkerClass
 namespace OAI.PartitionConsistency.InternalUniformFiberMarkerClasses
 
 open Formula SetLanguage InternalGraphs InternalSlices InternalAntichains InternalGraphOperations
-  InternalWordFold InternalFiberMarkerClass
+  InternalWordFold InternalFiberMarkerClass InternalGroupTable InternalGroupConjugation
+  InternalEvaluationHomomorphism
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -51,5 +52,39 @@ theorem exists_uniformFiberMarkerClasses (model : Models E ZF)
   obtain ⟨profileIn, markerSpec⟩ := (spec profile markerClass).mp edge
   obtain ⟨_, candidateSpec, q, qIn⟩ := exists_nonempty_fiberMarkerClass E model surjective conjugatesMap profileIn
   exact ⟨q, (markerSpec q).mpr ((candidateSpec q).mp qIn)⟩
+
+/-- The uniform family consists of nonempty kernel conjugacy orbits. The
+representative can be chosen separately for each proof of a profile's orbit
+property; no selection function on the family is assumed. -/
+theorem exists_uniformFiberKernelOrbits (model : Models E ZF)
+    {source sourceSquare sourceOp sourceOne target targetSquare targetOp targetOne profiles kernel
+      marker conjugates : M}
+    (sourceGroup : GroupTable E source sourceSquare sourceOp sourceOne)
+    (targetGroup : GroupTable E target targetSquare targetOp targetOne)
+    (profileHom : GroupHomomorphism E source target sourceOp targetOp sourceOne targetOne profiles)
+    (kernelSpec : ∀ x, E x kernel ↔ E x source ∧ EdgeSpec E profiles x targetOne)
+    (surjective : ∀ p, E p target → ∃ g, E g source ∧ EdgeSpec E profiles g p)
+    (markerIn : E marker source)
+    (conjugatesMap : Realize E ![conjugates, source, kernel] (mapsTo 0 1 2))
+    (conjugatesSpec : ∀ g q, EdgeSpec E conjugates g q ↔ E g source ∧
+      Conjugates E source sourceOp sourceOne marker g q) :
+    ∃ family, Realize E ![family, target] (functionOn 0 1) ∧
+      (∀ profile markerClass, EdgeSpec E family profile markerClass ↔ E profile target ∧
+        ∀ q, E q markerClass ↔ E q kernel ∧
+          ∃ g, E g source ∧ EdgeSpec E profiles g profile ∧ EdgeSpec E conjugates g q) ∧
+      ∀ profile markerClass, EdgeSpec E family profile markerClass → ∃ representative,
+        E representative markerClass ∧ ∀ q, E q markerClass ↔ E q kernel ∧
+          ∃ k, E k kernel ∧ Conjugates E source sourceOp sourceOne representative k q := by
+  obtain ⟨family, familyOn, familySpec, _⟩ :=
+    exists_uniformFiberMarkerClasses E model surjective conjugatesMap
+  refine ⟨family, familyOn, familySpec, ?_⟩
+  intro profile markerClass edge
+  obtain ⟨profileIn, markerSpec⟩ := (familySpec profile markerClass).mp edge
+  obtain ⟨otherClass, representative, repIn, otherSpec, orbit⟩ :=
+    exists_fiberMarkerClass_as_kernelOrbit E model sourceGroup targetGroup profileHom kernelSpec
+      surjective markerIn conjugatesMap conjugatesSpec profileIn
+  have same : otherClass = markerClass := model_extensionality E model fun q =>
+    (otherSpec q).trans (markerSpec q).symm
+  exact ⟨representative, same ▸ repIn, same ▸ orbit⟩
 
 end OAI.PartitionConsistency.InternalUniformFiberMarkerClasses
