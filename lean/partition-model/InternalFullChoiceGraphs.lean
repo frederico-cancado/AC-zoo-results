@@ -2,6 +2,7 @@ import InternalOrdinalChoice
 import InternalGraphOperations
 import InternalAntichains
 import InternalPartialEnumeration
+import InternalPowersetWellOrdering
 
 /-! Choice graphs for definable families in arbitrary models of ZF. -/
 
@@ -9,6 +10,7 @@ namespace OAI.PartitionConsistency.InternalFullChoiceGraphs
 
 open Formula SetLanguage InternalGraphs InternalGraphOperations InternalOrdinalChoice InternalAntichains
 open InternalSlices InternalPartialEnumeration
+open InternalPowersetWellOrdering
 
 variable {M : Type*} (E : M → M → Prop)
 
@@ -163,6 +165,48 @@ theorem derives_AC_implies_ACwo :
     obtain ⟨_, _, _, member, model⟩ := Completeness.exists_countable_model consistent
     have zf : Models member ZF := fun p hp => model p (Set.mem_insert_of_mem _ hp)
     exact model sentence.neg (Set.mem_insert _ _) (realize_AC_implies_ACwo member zf)
+  have derivation : ∃ n, Derives (T.at n) .bot := by
+    by_contra h
+    exact inconsistent (fun n contradiction => h ⟨n, contradiction⟩)
+  obtain ⟨n, contradiction⟩ := derivation
+  refine ⟨n, Derives.classical (contradiction.weaken ?_)⟩
+  rintro _ ⟨q, hq, rfl⟩
+  rcases Set.mem_insert_iff.mp hq with rfl | hq
+  · exact Set.mem_insert _ _
+  · exact Set.mem_insert_of_mem _ ⟨q, hq, rfl⟩
+
+/-- The first-order sentence saying that every set admits an injection into
+an ordinal. -/
+def allSetsWellorderable : Sentence := .all (wellorderable 0)
+
+theorem realize_allSetsWellorderable : Realize E Fin.elim0 allSetsWellorderable ↔
+    ∀ target, Realize E ![target] (wellorderable 0) := by
+  have env (target : M) : Fin.snoc (Fin.elim0 : Fin 0 → M) target = ![target] := by
+    funext i
+    fin_cases i
+    rfl
+  simp [allSetsWellorderable, Realize, env]
+
+/-- Full Choice and the internal well-orderability of all sets are equivalent
+in every model of ZF. -/
+theorem realize_AC_iff_allSetsWellorderable (model : Models E ZF) :
+    Realize E Fin.elim0 (AC.iff allSetsWellorderable) := by
+  change (Realize E Fin.elim0 AC → Realize E Fin.elim0 allSetsWellorderable) ∧
+    (Realize E Fin.elim0 allSetsWellorderable → Realize E Fin.elim0 AC)
+  exact ⟨fun choice => (realize_allSetsWellorderable E).mpr (all_sets_wellorderable_of_AC E model choice),
+    fun order => realize_AC_of_all_sets_wellorderable E model ((realize_allSetsWellorderable E).mp order)⟩
+
+/-- A finite first-order ZF derivation of Choice's well-ordering equivalent. -/
+theorem derives_AC_iff_allSetsWellorderable :
+    ∃ n, Derives (ZF.at n) (rename Fin.elim0 (AC.iff allSetsWellorderable)) := by
+  classical
+  let sentence := AC.iff allSetsWellorderable
+  let T : Theory := insert sentence.neg ZF
+  have inconsistent : ¬ Consistent T := by
+    intro consistent
+    obtain ⟨_, _, _, member, model⟩ := Completeness.exists_countable_model consistent
+    have zf : Models member ZF := fun p hp => model p (Set.mem_insert_of_mem _ hp)
+    exact model sentence.neg (Set.mem_insert _ _) (realize_AC_iff_allSetsWellorderable member zf)
   have derivation : ∃ n, Derives (T.at n) .bot := by
     by_contra h
     exact inconsistent (fun n contradiction => h ⟨n, contradiction⟩)
