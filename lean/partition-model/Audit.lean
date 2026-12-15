@@ -1,3 +1,5 @@
+import InternalRotationConjugacy
+import InternalRotationWeightInvariant
 import InternalRotationLexMinimum
 import InternalDefinableWeightSelection
 import InternalInjectiveWeightSelection
@@ -5780,3 +5782,19 @@ info: 'OAI.PartitionConsistency.InternalRotationLexMinimum.rotationSet_has_uniqu
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalRotationLexMinimum.rotationSet_has_unique_lexLeast_of_equalLength
+
+/--
+info: 'OAI.PartitionConsistency.InternalRotationWeightInvariant.wordRotation_preserves_abelianWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRotationWeightInvariant.wordRotation_preserves_abelianWeight
+
+/--
+info: 'OAI.PartitionConsistency.InternalRotationConjugacy.wordRotation_evaluates_to_conjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRotationConjugacy.wordRotation_evaluates_to_conjugate

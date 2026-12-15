@@ -1812,3 +1812,9 @@ name = "InternalWordRotations"
 
 [[lean_lib]]
 name = "InternalRotationLexMinimum"
+
+[[lean_lib]]
+name = "InternalRotationWeightInvariant"
+
+[[lean_lib]]
+name = "InternalRotationConjugacy"

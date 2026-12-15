@@ -644,3 +644,7 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalDefinableWeightSelection.realize_selectedByWeight` expresses the least-tuple candidate property as a first-order formula, so the conditional unique-selection result can be used with Replacement once the internal candidate and weight graphs are available.
 
 `InternalWordRotations.exists_rotationSet` constructs the internal set of all rotations obtained by exchanging two concatenated word factors; `rotation_preserves_occurs` proves rotations contain exactly the same letters. `InternalRotationLexMinimum.rotationSet_has_unique_lexLeast_of_equalLength` gives this family a unique lexicographic minimum for a supplied linear alphabet order, assuming the rotations all have the source length. Equal-length preservation and the connection to weight-one cyclic conjugates remain to be proved.
+
+`InternalRotationWeightInvariant.wordRotation_preserves_abelianWeight` proves that evaluation in a commutative internal group is invariant under these rotations, assuming the displayed letter-evaluation and fold specifications. Connecting this to the manuscript's integer-valued weight and proving injectivity of weight-one rotation tuples remain open.
+
+`InternalRotationConjugacy.wordRotation_evaluates_to_conjugate` proves that evaluation of a factor-swap rotation is a conjugate of the original word's evaluation in any internal group. The converse statement for cyclically reduced representatives is not established by this theorem.
