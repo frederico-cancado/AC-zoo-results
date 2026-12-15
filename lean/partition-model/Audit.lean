@@ -1,3 +1,6 @@
+import InternalSingleCoordinateWords
+import InternalPointwiseGroupEvaluation
+import InternalGroupCoordinateTracker
 import InternalHomFiniteLift
 import InternalBlockSingleLift
 import InternalBlockCoordinateLift
@@ -5233,3 +5236,27 @@ info: 'OAI.PartitionConsistency.InternalHomFiniteLift.finiteWord_has_lift_of_let
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalHomFiniteLift.finiteWord_has_lift_of_letter_preimages
+
+/--
+info: 'OAI.PartitionConsistency.InternalGroupCoordinateTracker.tracker_computes_groupCoordinateFold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalGroupCoordinateTracker.tracker_computes_groupCoordinateFold
+
+/--
+info: 'OAI.PartitionConsistency.InternalPointwiseGroupEvaluation.exists_coordinateGroupHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPointwiseGroupEvaluation.exists_coordinateGroupHom
+
+/--
+info: 'OAI.PartitionConsistency.InternalSingleCoordinateWords.exists_singleCoordinateWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSingleCoordinateWords.exists_singleCoordinateWord

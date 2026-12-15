@@ -1647,3 +1647,12 @@ name = "InternalBlockSingleLift"
 
 [[lean_lib]]
 name = "InternalHomFiniteLift"
+
+[[lean_lib]]
+name = "InternalGroupCoordinateTracker"
+
+[[lean_lib]]
+name = "InternalPointwiseGroupEvaluation"
+
+[[lean_lib]]
+name = "InternalSingleCoordinateWords"
