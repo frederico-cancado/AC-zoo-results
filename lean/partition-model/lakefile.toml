@@ -1437,3 +1437,6 @@ name = "InternalIndependentOrdinalStages"
 
 [[lean_lib]]
 name = "InternalNonzeroScaleSpan"
+
+[[lean_lib]]
+name = "InternalSingleActiveCombination"
