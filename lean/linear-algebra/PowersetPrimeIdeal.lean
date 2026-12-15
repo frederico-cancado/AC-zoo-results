@@ -29,6 +29,10 @@ def BooleanPrimeIdealExtension (B : Type*) [BooleanAlgebra B] : Prop :=
   ∀ I : Set B, ProperBooleanIdeal I →
     ∃ J, ProperBooleanIdeal J ∧ (∀ a b, a ⊓ b ∈ J → a ∈ J ∨ b ∈ J) ∧ I ⊆ J
 
+/-- Boolean prime ideal extension for all Boolean algebras in one universe. -/
+def BooleanPrimeIdealPrinciple.{u} : Prop :=
+  ∀ (B : Type u) (boolAlg : BooleanAlgebra B), @BooleanPrimeIdealExtension B boolAlg
+
 /-- A proper ideal of the Boolean algebra of subsets of a type. -/
 def ProperSetIdeal (I : Set (Set α)) : Prop :=
   ∅ ∈ I ∧ (∀ A B, A ⊆ B → B ∈ I → A ∈ I) ∧
@@ -208,6 +212,52 @@ theorem algebraicFamilies_equipotent_of_booleanPrimeIdeal
     (fun family => powersetBPI_of_booleanPrimeIdealExtension (bpiBC family))
     (fun family => powersetBPI_of_booleanPrimeIdealExtension (bpiCB family))
 
+/-- Two supplied transcendence bases are equipotent assuming prime-ideal
+extension on the Boolean algebras of their finite-matching spaces. -/
+theorem transcendenceBases_equipotent_of_booleanPrimeIdeal
+    (K L : Type*) [Field K] [Field L] [Algebra K L] [DecidableEq L]
+    {B C : Set L}
+    (basisB : IsTranscendenceBasis K ((↑) : B → L))
+    (basisC : IsTranscendenceBasis K ((↑) : C → L))
+    (bpiBC : ∀ family : B → Finset L,
+      BooleanPrimeIdealExtension (Set (PartialMatching family)))
+    (bpiCB : ∀ family : C → Finset L,
+      BooleanPrimeIdealExtension (Set (PartialMatching family))) :
+    Nonempty (B ≃ C) := by
+  classical
+  have indB : AlgebraicIndepOn K id B := basisB.1
+  have indC : AlgebraicIndepOn K id C := basisC.1
+  have rangeB : Set.range ((↑) : B → L) = B := by
+    ext x
+    exact ⟨fun ⟨b, eq⟩ => eq ▸ b.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
+  have rangeC : Set.range ((↑) : C → L) = C := by
+    ext x
+    exact ⟨fun ⟨c, eq⟩ => eq ▸ c.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
+  have algB : Algebra.IsAlgebraic (IntermediateField.adjoin K B) L := by
+    rw [← rangeB]
+    exact basisB.isAlgebraic_field
+  have algC : Algebra.IsAlgebraic (IntermediateField.adjoin K C) L := by
+    rw [← rangeC]
+    exact basisC.isAlgebraic_field
+  exact algebraicFamilies_equipotent_of_booleanPrimeIdeal K L indB indC
+    (fun b _ => algC.isAlgebraic b) (fun c _ => algB.isAlgebraic c) bpiBC bpiCB
+
+/-- In the typed setting, the Boolean prime ideal principle in the ambient
+universe implies that any two supplied transcendence bases are equipotent. -/
+theorem transcendenceBases_equipotent_of_BPI.{u, v}
+    (K : Type v) (L : Type u) [Field K] [Field L] [Algebra K L] [DecidableEq L]
+    {B C : Set L}
+    (basisB : IsTranscendenceBasis K ((↑) : B → L))
+    (basisC : IsTranscendenceBasis K ((↑) : C → L))
+    (bpi : BooleanPrimeIdealPrinciple.{u}) :
+    Nonempty (B ≃ C) := by
+  classical
+  apply transcendenceBases_equipotent_of_booleanPrimeIdeal K L basisB basisC
+  · intro family
+    exact bpi (Set (PartialMatching family)) inferInstance
+  · intro family
+    exact bpi (Set (PartialMatching family)) inferInstance
+
 /-- info: 'ACZoo.PowersetPrimeIdeal.powersetBPI_iff_ultrafilterExtension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms powersetBPI_iff_ultrafilterExtension
@@ -219,5 +269,13 @@ theorem algebraicFamilies_equipotent_of_booleanPrimeIdeal
 /-- info: 'ACZoo.PowersetPrimeIdeal.algebraicFamilies_equipotent_of_booleanPrimeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms algebraicFamilies_equipotent_of_booleanPrimeIdeal
+
+/-- info: 'ACZoo.PowersetPrimeIdeal.transcendenceBases_equipotent_of_booleanPrimeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms transcendenceBases_equipotent_of_booleanPrimeIdeal
+
+/-- info: 'ACZoo.PowersetPrimeIdeal.transcendenceBases_equipotent_of_BPI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms transcendenceBases_equipotent_of_BPI
 
 end ACZoo.PowersetPrimeIdeal
