@@ -126,4 +126,51 @@ theorem all_sets_wellorderable_of_AC (model : Models E ZF) (choice : Realize E F
   intro bound histories pairs projection _ _ _ onto _
   exact surjection_has_section E model choice onto
 
+/-- Full Choice supplies the choice functions required by ordinal-indexed
+Choice, for any internal ordinal-indexed family. -/
+theorem ACwo_of_AC (model : Models E ZF) (choice : Realize E Fin.elim0 AC) :
+    Realize E Fin.elim0 ACwo := by
+  apply (realize_ACwo E).mpr
+  intro domain _ family nonemptyFamily
+  let p : Formula 3 := edge 0 1 2
+  have interpretation (i set : M) : Realize E (Fin.snoc (Fin.snoc ![family] i) set) p ↔
+      EdgeSpec E family i set := realize_edge E _ 0 1 2
+  have total (i : M) (hi : E i domain) :
+      ∃! set, Realize E (Fin.snoc (Fin.snoc ![family] i) set) p := by
+    obtain ⟨set, edge, only⟩ := nonemptyFamily.1.2 i hi
+    exact ⟨set, (interpretation i set).mpr edge, fun other h => only other ((interpretation i other).mp h)⟩
+  obtain ⟨selected, graph, selects⟩ := exists_definable_choiceGraph E model choice domain p ![family]
+    total (fun i hi set hSet => nonemptyFamily.2 i hi set ((interpretation i set).mp hSet))
+  refine ⟨selected, graph, ?_⟩
+  intro i hi set hSet
+  obtain ⟨y, edge, _⟩ := graph.2 i hi
+  exact ⟨y, edge, selects i hi y edge set ((interpretation i set).mpr hSet)⟩
+
+/-- The implication from Choice to ordinal-indexed Choice holds in every
+model of the full first-order ZF theory. -/
+theorem realize_AC_implies_ACwo (model : Models E ZF) :
+    Realize E Fin.elim0 (AC.imp ACwo) := fun choice => ACwo_of_AC E model choice
+
+/-- First-order completeness turns the model-theoretic result into a finite
+formal derivation from ZF. -/
+theorem derives_AC_implies_ACwo :
+    ∃ n, Derives (ZF.at n) (rename Fin.elim0 (AC.imp ACwo)) := by
+  classical
+  let sentence := AC.imp ACwo
+  let T : Theory := insert sentence.neg ZF
+  have inconsistent : ¬ Consistent T := by
+    intro consistent
+    obtain ⟨_, _, _, member, model⟩ := Completeness.exists_countable_model consistent
+    have zf : Models member ZF := fun p hp => model p (Set.mem_insert_of_mem _ hp)
+    exact model sentence.neg (Set.mem_insert _ _) (realize_AC_implies_ACwo member zf)
+  have derivation : ∃ n, Derives (T.at n) .bot := by
+    by_contra h
+    exact inconsistent (fun n contradiction => h ⟨n, contradiction⟩)
+  obtain ⟨n, contradiction⟩ := derivation
+  refine ⟨n, Derives.classical (contradiction.weaken ?_)⟩
+  rintro _ ⟨q, hq, rfl⟩
+  rcases Set.mem_insert_iff.mp hq with rfl | hq
+  · exact Set.mem_insert _ _
+  · exact Set.mem_insert_of_mem _ ⟨q, hq, rfl⟩
+
 end OAI.PartitionConsistency.InternalFullChoiceGraphs

@@ -4,6 +4,8 @@
 
 [`InternalFullChoiceGraphs.surjection_has_section`](partition-model/InternalFullChoiceGraphs.lean) proves that every internal surjection has an internal section in any model of ZF satisfying the encoded Axiom of Choice. [`all_sets_wellorderable_of_AC`](partition-model/InternalFullChoiceGraphs.lean) then proves that every internal set is well-orderable, including in externally ill-founded models. These are ingredients for the converse; neither constructs bases nor establishes that converse.
 
+[`InternalFullChoiceGraphs.derives_AC_implies_ACwo`](partition-model/InternalFullChoiceGraphs.lean) derives the encoded implication from full Choice to ordinal-indexed Choice from first-order ZF via completeness.
+
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
 [`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) turns an encoded field table in a model of ZF into an ordinary Lean field on its external carrier. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) match the induced operations to the internal graphs; `field_zero_val` and `field_one_val` match the constants. This metatheoretic result does not yet cover internal bases and does not prove `AC ⇒ B(F)` inside ZF.

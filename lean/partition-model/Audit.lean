@@ -4440,3 +4440,11 @@ info: 'OAI.PartitionConsistency.InternalFullChoiceGraphs.all_sets_wellorderable_
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFullChoiceGraphs.all_sets_wellorderable_of_AC
+
+/--
+info: 'OAI.PartitionConsistency.InternalFullChoiceGraphs.derives_AC_implies_ACwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFullChoiceGraphs.derives_AC_implies_ACwo
