@@ -1818,3 +1818,12 @@ name = "InternalRotationWeightInvariant"
 
 [[lean_lib]]
 name = "InternalRotationConjugacy"
+
+[[lean_lib]]
+name = "InternalPointwiseWordMap"
+
+[[lean_lib]]
+name = "InternalPointwiseWordMapRange"
+
+[[lean_lib]]
+name = "InternalRotationWeightTuples"

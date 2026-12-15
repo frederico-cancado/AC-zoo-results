@@ -648,3 +648,9 @@ The 10 December 2026 recheck read the [current contribution guide at `7308d77`](
 `InternalRotationWeightInvariant.wordRotation_preserves_abelianWeight` proves that evaluation in a commutative internal group is invariant under these rotations, assuming the displayed letter-evaluation and fold specifications. Connecting this to the manuscript's integer-valued weight and proving injectivity of weight-one rotation tuples remain open.
 
 `InternalRotationConjugacy.wordRotation_evaluates_to_conjugate` proves that evaluation of a factor-swap rotation is a conjugate of the original word's evaluation in any internal group. The converse statement for cyclically reduced representatives is not established by this theorem.
+
+`InternalPointwiseWordMap.exists_pointwiseWordMapGraph` constructs, by Replacement, one internal graph mapping every word over an alphabet to its positionwise image under a supplied letter map. The output word has the same internal length. An integer-valued letter-weight map and the remaining rotation-selection properties are not constructed by this theorem.
+
+`InternalPointwiseWordMapRange.mappedRotation_preserves_occurs` shows that the mapped rotation and mapped source have exactly the same occurring values. This supplies the common-range ingredient for lexicographic selection once length preservation and the actual weight map have been established.
+
+`InternalRotationWeightTuples.exists_rotationWeightTuples` constructs the internal family of pointwise images of every rotation under a supplied letter map, together with a source tuple and the common-occurring-values property. It does not yet show the tuples have equal lengths or distinct values for distinct rotations.

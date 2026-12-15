@@ -1,3 +1,6 @@
+import InternalRotationWeightTuples
+import InternalPointwiseWordMapRange
+import InternalPointwiseWordMap
 import InternalRotationConjugacy
 import InternalRotationWeightInvariant
 import InternalRotationLexMinimum
@@ -5798,3 +5801,27 @@ info: 'OAI.PartitionConsistency.InternalRotationConjugacy.wordRotation_evaluates
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalRotationConjugacy.wordRotation_evaluates_to_conjugate
+
+/--
+info: 'OAI.PartitionConsistency.InternalPointwiseWordMap.exists_pointwiseWordMapGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPointwiseWordMap.exists_pointwiseWordMapGraph
+
+/--
+info: 'OAI.PartitionConsistency.InternalPointwiseWordMapRange.mappedRotation_preserves_occurs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPointwiseWordMapRange.mappedRotation_preserves_occurs
+
+/--
+info: 'OAI.PartitionConsistency.InternalRotationWeightTuples.exists_rotationWeightTuples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRotationWeightTuples.exists_rotationWeightTuples
