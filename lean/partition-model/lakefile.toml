@@ -1620,3 +1620,18 @@ name = "InternalFreeBlockFiniteSupport"
 
 [[lean_lib]]
 name = "InternalRankOneFiniteSupportSystem"
+
+[[lean_lib]]
+name = "InternalBlockProfiles"
+
+[[lean_lib]]
+name = "InternalBlockProfileKernel"
+
+[[lean_lib]]
+name = "InternalBlockProfileHom"
+
+[[lean_lib]]
+name = "InternalBlockDirectSumHom"
+
+[[lean_lib]]
+name = "InternalRankOneDirectSumSystem"

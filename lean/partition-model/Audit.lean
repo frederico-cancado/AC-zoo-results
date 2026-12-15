@@ -1,3 +1,8 @@
+import InternalRankOneDirectSumSystem
+import InternalBlockDirectSumHom
+import InternalBlockProfileHom
+import InternalBlockProfileKernel
+import InternalBlockProfiles
 import InternalRankOneFiniteSupportSystem
 import InternalFreeBlockFiniteSupport
 import InternalUniformBlockHoms
@@ -5176,3 +5181,19 @@ info: 'OAI.PartitionConsistency.InternalRankOneFiniteSupportSystem.exists_rankOn
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalRankOneFiniteSupportSystem.exists_rankOneSystem_with_finiteSupports
+
+/--
+info: 'OAI.PartitionConsistency.InternalBlockDirectSumHom.exists_blockDirectSumHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBlockDirectSumHom.exists_blockDirectSumHom
+
+/--
+info: 'OAI.PartitionConsistency.InternalRankOneDirectSumSystem.exists_rankOneDirectSumSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRankOneDirectSumSystem.exists_rankOneDirectSumSystem
