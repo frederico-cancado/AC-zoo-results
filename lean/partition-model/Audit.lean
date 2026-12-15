@@ -1,3 +1,4 @@
+import InternalZeroOneMetric
 import InternalDiscreteCoverEquivalence
 import InternalSetupFaithfulness
 import InternalDiscreteCover
@@ -4916,3 +4917,27 @@ info: 'OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.derives_topolog
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.derives_topologicalCoverIffMultipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalZeroOneMetric.zeroOne_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalZeroOneMetric.zeroOne_triangle
+
+/--
+info: 'OAI.PartitionConsistency.InternalZeroOneMetric.exists_zeroOneDistance_with_discrete_topology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalZeroOneMetric.exists_zeroOneDistance_with_discrete_topology
+
+/--
+info: 'OAI.PartitionConsistency.InternalZeroOneMetric.zeroOneMetricCover_iff_boundedMultipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalZeroOneMetric.zeroOneMetricCover_iff_boundedMultipleSelection
