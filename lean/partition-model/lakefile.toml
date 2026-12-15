@@ -1521,3 +1521,6 @@ name = "InternalPowersetDuality"
 
 [[lean_lib]]
 name = "InternalPowersetPrinciples"
+
+[[lean_lib]]
+name = "InternalPowersetOperations"

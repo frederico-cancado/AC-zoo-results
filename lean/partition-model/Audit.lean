@@ -1,3 +1,4 @@
+import InternalPowersetOperations
 import InternalPowersetPrinciples
 import InternalPowersetDuality
 import InternalTwoField
@@ -4991,3 +4992,19 @@ info: 'OAI.PartitionConsistency.InternalPowersetPrinciples.derives_powersetBPIIf
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalPowersetPrinciples.derives_powersetBPIIffUltrafilterExtension
+
+/--
+info: 'OAI.PartitionConsistency.InternalPowersetOperations.exists_powersetOperations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPowersetOperations.exists_powersetOperations
+
+/--
+info: 'OAI.PartitionConsistency.InternalPowersetOperations.intersection_distributes_over_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalPowersetOperations.intersection_distributes_over_union
