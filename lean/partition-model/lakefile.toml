@@ -1473,3 +1473,6 @@ name = "InternalSeededGreedyBasis"
 
 [[lean_lib]]
 name = "InternalBasisSingletonBlocks"
+
+[[lean_lib]]
+name = "InternalFixedFieldConsequences"

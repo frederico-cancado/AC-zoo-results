@@ -1,3 +1,4 @@
+import InternalFixedFieldConsequences
 import InternalFixedFieldChoiceComplete
 import InternalCodedReplacementFamily
 import InternalIndependentSupportedCombination
@@ -4650,3 +4651,19 @@ info: 'OAI.PartitionConsistency.InternalBasisSingletonBlocks.basis_with_disjoint
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBasisSingletonBlocks.basis_with_disjoint_singleton_blocks
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldConsequences.AC_of_some_field_with_bases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldConsequences.AC_of_some_field_with_bases
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldConsequences.exists_space_without_basis_of_not_AC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldConsequences.exists_space_without_basis_of_not_AC
