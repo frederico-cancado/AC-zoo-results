@@ -4667,3 +4667,11 @@ info: 'OAI.PartitionConsistency.InternalFixedFieldConsequences.exists_space_with
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFixedFieldConsequences.exists_space_without_basis_of_not_AC
+
+/--
+info: 'OAI.PartitionConsistency.InternalFixedFieldConsequences.derives_someFieldBasesImpliesAC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFixedFieldConsequences.derives_someFieldBasesImpliesAC
