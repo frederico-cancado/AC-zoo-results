@@ -10,6 +10,8 @@ The objective is to locate and inventory the AC ZOO archives, formalize their pr
 
 ## Verified builds
 
+- The pinned guarded `lake build Audit` passed 9,485 jobs after adding [`basis_with_disjoint_singleton_blocks`](lean/partition-model/InternalBasisSingletonBlocks.lean), an alternative internal-model proof of the paper's disjoint-block conclusion for any index set, using Choice derived from the fixed-field hypothesis. The manuscript's particular allocation proof was not formalized by this theorem.
+
 - The pinned guarded `lake build Audit` passed 9,480 jobs after adding [`derives_fixedFieldBasisIffAC`](lean/partition-model/InternalFixedFieldBasisEquivalence.lean), the first-order ZF derivation of both encoded directions. The manuscript correspondence and full archive coverage still need verification.
 
 - The pinned guarded `lake build Audit` passed with 9,466 jobs after adding [`basisSpec_iff_external`](lean/partition-model/InternalConcreteBasisEquivalence.lean) and `concrete_ZFC_joint_witness`. The former matches the internal basis predicate with ordinary independence and spanning in the concrete model under its explicit hypotheses; the latter witnesses ZFC together with a nontrivial two-element field and the full encoded universal basis hypothesis. These use standard Lean axioms in the metatheory. The first-order converse in arbitrary ZF models, broader faithfulness audit and full archive coverage remain open.

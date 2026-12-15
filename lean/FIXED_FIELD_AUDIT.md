@@ -50,6 +50,8 @@ For standard `n` in the concrete `ZFSet.{0}` model, [`numeralEquiv`](partition-m
 
 ## Proof correspondence and remaining checks
 
+The source's Section 2 disjoint-block lemma has a checked alternative proof: [`basis_with_disjoint_singleton_blocks`](partition-model/InternalBasisSingletonBlocks.lean) derives Choice from the basis hypothesis and extends the coordinate units of a full product to an internal basis. It produces pairwise disjoint nonempty finite blocks for any internal index set. This theorem uses the equivalence proved independently by the coded-section route; it does not certify the manuscript's particular allocation proof.
+
 The present formal proof uses a route through coded bases and sections. It need not formalize every line of the manuscript's product-allocation argument. Its checked path includes:
 
 1. [`pointwiseFiniteSubspace_has_codedBasis`](partition-model/InternalCodedInheritedBasis.lean): from the encoded basis hypothesis, a closed inherited subspace of the indicated pointwise finite-support space has a basis coded by an ordinal powerset.
@@ -60,4 +62,4 @@ The compiled theorem is a strong formal result about the project's explicitly en
 
 ## Reproduction
 
-Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the encoded fixed-field equivalence, `lake build Audit` completed with 9,480 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
+Use the exact OpenAI source, Lean and Mathlib revisions in [`partition-model/README.md`](partition-model/README.md). With the encoded equivalence and singleton-block result, `lake build Audit` completed with 9,485 jobs; the named results were included in its guarded axiom checks. Preserve the OpenAI source attribution and Apache-2.0 notices, the repository's CC BY 4.0 terms, and the manuscript's authorship and AI-assistance disclosure when adapting material.
