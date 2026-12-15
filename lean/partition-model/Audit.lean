@@ -241,6 +241,7 @@ import InternalIndependentEmpty
 import InternalIndependentFiniteCapture
 import InternalIndependentStageCapture
 import InternalIndependentStageOwners
+import InternalIndependentOrdinalStages
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4508,3 +4509,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentStageOwners.exists_least_stag
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentStageOwners.exists_least_stage_owner
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentOrdinalStages.independent_of_ordinal_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentOrdinalStages.independent_of_ordinal_stages

@@ -14,7 +14,9 @@
 
 [`InternalIndependentStageCapture.independent_of_owned_monotone_stages`](partition-model/InternalIndependentStageCapture.lean) derives independence for a family with a supplied internal assignment of each element to an independent stage, provided the stages are monotone under the stated internal linear order. Constructing these graphs and proving the hypotheses for a transfinite basis construction remain open.
 
-[`InternalIndependentStageOwners.exists_least_stage_owner`](partition-model/InternalIndependentStageOwners.lean) constructs the internal graph assigning the least ordinal-indexed stage to each element of a covered family. Applying it to a recursive basis construction, producing the required stage order and proving spanning and extension remain open.
+[`InternalIndependentStageOwners.exists_least_stage_owner`](partition-model/InternalIndependentStageOwners.lean) constructs the internal graph assigning the least ordinal-indexed stage to each element of a covered family. Applying it to a recursive basis construction and proving spanning and extension remain open.
+
+[`InternalIndependentOrdinalStages.independent_of_ordinal_stages`](partition-model/InternalIndependentOrdinalStages.lean) proves independence of a covered, increasing ordinal-indexed family of internally independent stages. It constructs the required reverse ordinal order and least-stage assignment; constructing the stages, the extension step, and spanning remain open.
 
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
