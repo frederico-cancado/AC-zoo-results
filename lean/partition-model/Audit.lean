@@ -237,6 +237,7 @@ import InternalConcreteWordBridge
 import InternalConcreteCombinationBridge
 import InternalConcreteBasisEquivalence
 import InternalFullChoiceGraphs
+import InternalIndependentEmpty
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4456,3 +4457,11 @@ info: 'OAI.PartitionConsistency.InternalFullChoiceGraphs.derives_AC_iff_allSetsW
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFullChoiceGraphs.derives_AC_iff_allSetsWellorderable
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentEmpty.empty_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentEmpty.empty_independent

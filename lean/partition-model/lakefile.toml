@@ -1419,3 +1419,6 @@ name = "InternalConcreteBasisEquivalence"
 
 [[lean_lib]]
 name = "InternalFullChoiceGraphs"
+
+[[lean_lib]]
+name = "InternalIndependentEmpty"

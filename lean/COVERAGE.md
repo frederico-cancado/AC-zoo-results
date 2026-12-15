@@ -8,6 +8,8 @@
 
 [`InternalFullChoiceGraphs.derives_AC_iff_allSetsWellorderable`](partition-model/InternalFullChoiceGraphs.lean) derives the equivalence of encoded Choice and well-orderability of every set from first-order ZF, using the internal well-ordering theorem and its existing reverse implication.
 
+[`InternalIndependentEmpty.empty_independent`](partition-model/InternalIndependentEmpty.lean) proves that an internally empty set satisfies the encoded independence predicate. This is only the initial case for a basis construction; independence under extensions and suitable unions and the construction itself remain to be proved.
+
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
 [`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) turns an encoded field table in a model of ZF into an ordinary Lean field on its external carrier. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) match the induced operations to the internal graphs; `field_zero_val` and `field_one_val` match the constants. This metatheoretic result does not yet cover internal bases and does not prove `AC ⇒ B(F)` inside ZF.
