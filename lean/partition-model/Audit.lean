@@ -1,3 +1,4 @@
+import InternalOrdinalCoverSelections
 import InternalFixedFieldConsequences
 import InternalFixedFieldChoiceComplete
 import InternalCodedReplacementFamily
@@ -4675,3 +4676,11 @@ info: 'OAI.PartitionConsistency.InternalFixedFieldConsequences.derives_someField
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFixedFieldConsequences.derives_someFieldBasesImpliesAC
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.cover_yields_bounded_selections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.cover_yields_bounded_selections

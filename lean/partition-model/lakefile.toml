@@ -1476,3 +1476,6 @@ name = "InternalBasisSingletonBlocks"
 
 [[lean_lib]]
 name = "InternalFixedFieldConsequences"
+
+[[lean_lib]]
+name = "InternalOrdinalCoverSelections"
