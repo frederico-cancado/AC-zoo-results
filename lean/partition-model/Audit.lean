@@ -1,3 +1,4 @@
+import InternalDiscreteCoverEquivalence
 import InternalSetupFaithfulness
 import InternalDiscreteCover
 import InternalStarCover
@@ -4891,3 +4892,27 @@ info: 'OAI.PartitionConsistency.InternalSetupFaithfulness.basesForField_iff_exis
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSetupFaithfulness.basesForField_iff_exists_setup_basis
+
+/--
+info: 'OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.realize_topologyFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.realize_topologyFormula
+
+/--
+info: 'OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.derives_discreteCoverIffMultipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.derives_discreteCoverIffMultipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.derives_topologicalCoverIffMultipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalDiscreteCoverEquivalence.derives_topologicalCoverIffMultipleSelection

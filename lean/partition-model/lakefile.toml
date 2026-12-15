@@ -1503,3 +1503,6 @@ name = "InternalDiscreteCover"
 
 [[lean_lib]]
 name = "InternalSetupFaithfulness"
+
+[[lean_lib]]
+name = "InternalDiscreteCoverEquivalence"
