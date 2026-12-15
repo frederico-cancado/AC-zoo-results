@@ -239,6 +239,7 @@ import InternalConcreteBasisEquivalence
 import InternalFullChoiceGraphs
 import InternalIndependentEmpty
 import InternalIndependentFiniteCapture
+import InternalIndependentStageCapture
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4490,3 +4491,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentFiniteCapture.basis_of_spanni
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentFiniteCapture.basis_of_spanning_and_finite_capture
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentStageCapture.independent_of_owned_monotone_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentStageCapture.independent_of_owned_monotone_stages

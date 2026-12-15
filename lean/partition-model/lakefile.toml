@@ -1425,3 +1425,6 @@ name = "InternalIndependentEmpty"
 
 [[lean_lib]]
 name = "InternalIndependentFiniteCapture"
+
+[[lean_lib]]
+name = "InternalIndependentStageCapture"
