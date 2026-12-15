@@ -1,3 +1,5 @@
+import InternalChoiceFromBlockLetters
+import InternalMarkerBlockCenter
 import InternalStrippedMarkerCenter
 import InternalReducedMarkerSymmetry
 import InternalReducedConcatenation
@@ -5667,3 +5669,35 @@ info: 'OAI.PartitionConsistency.InternalStrippedMarkerCenter.strippedConjugate_s
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalStrippedMarkerCenter.strippedConjugate_supplies_center
+
+/--
+info: 'OAI.PartitionConsistency.InternalStrippedMarkerCenter.strippedConjugate_center_is_prefixLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStrippedMarkerCenter.strippedConjugate_center_is_prefixLength
+
+/--
+info: 'OAI.PartitionConsistency.InternalMarkerBlockCenter.blockValue_conjugate_has_center_and_prefixHit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalMarkerBlockCenter.blockValue_conjugate_has_center_and_prefixHit
+
+/--
+info: 'OAI.PartitionConsistency.InternalChoiceFromBlockLetters.exists_choiceGraph_of_blockLetters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalChoiceFromBlockLetters.exists_choiceGraph_of_blockLetters
+
+/--
+info: 'OAI.PartitionConsistency.InternalChoiceFromBlockLetters.exists_choiceGraph_of_somePrefixHit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalChoiceFromBlockLetters.exists_choiceGraph_of_somePrefixHit

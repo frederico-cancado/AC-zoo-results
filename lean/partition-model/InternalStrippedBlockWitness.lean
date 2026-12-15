@@ -51,13 +51,16 @@ theorem nonidentity_blockValue_has_strippedWitness (model : Models E ZF)
       Realize E (Fin.snoc ![positiveMarker, negativeMarker] suffix) markerOnly ∧
       WordConcatenation E w alphabet words initial suffix code ∧
       Realize E ![initial, positiveMarker, middle] (wordAppend 0 1 2) ∧ WordReduced E w alphabet inverse middle ∧
+      (EmptyWord E w alphabet initial ∨ ∃ before last,
+        E before words ∧ E last alphabet ∧ Realize E ![before, last, initial] (wordAppend 0 1 2) ∧
+          last ≠ positiveMarker ∧ last ≠ negativeMarker) ∧
       OrderedPairSpec E initial length word ∧ E i length ∧ EdgeSpec E word i letter ∧
       OrderedPairSpec E letter sign generator ∧ E generator block ∧
       (∀ q, E q reduced → (Conjugates E reduced sourceOp zero markerWord code q ↔
         Conjugates E reduced sourceOp zero markerWord initial q)) ∧
       EdgeSpec E supplied initial result := by
   obtain ⟨initial, suffix, middle, initialIn, suffixIn, middleIn, suffixOnly, concat, middleAppend,
-    middleReduced, _, conjugateEq, valueEq⟩ :=
+    middleReduced, lastShape, conjugateEq, valueEq⟩ :=
     exists_strippedPrefix_with_reducedMarkerAppend E model omegaSpec wordsSpec inverseMap symmetric sourceZero
       reducedMembers sourceGroup sourceProduct group suppliedHom markerIn positiveIn negativeIn opposite
       positiveAppend markerIdentity codeIn
@@ -67,6 +70,6 @@ theorem nonidentity_blockValue_has_strippedWitness (model : Models E ZF)
       inverseMap inverseSpec symmetric sourceZero reducedMembers sourceProduct genSpec universal group weightIn initialIn
       indicator suppliedHom suppliedExtension initialValue nonidentity
   exact ⟨initial, suffix, middle, length, word, i, letter, sign, generator, initialIn, suffixIn, middleIn,
-    suffixOnly, concat, middleAppend, middleReduced, pair, iIn, wordEdge, letterPair, blockIn, conjugateEq, initialValue⟩
+    suffixOnly, concat, middleAppend, middleReduced, lastShape, pair, iIn, wordEdge, letterPair, blockIn, conjugateEq, initialValue⟩
 
 end OAI.PartitionConsistency.InternalStrippedBlockWitness

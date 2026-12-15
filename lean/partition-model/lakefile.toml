@@ -1782,3 +1782,9 @@ name = "InternalReducedMarkerSymmetry"
 
 [[lean_lib]]
 name = "InternalStrippedMarkerCenter"
+
+[[lean_lib]]
+name = "InternalMarkerBlockCenter"
+
+[[lean_lib]]
+name = "InternalChoiceFromBlockLetters"

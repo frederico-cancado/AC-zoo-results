@@ -20,13 +20,17 @@ variable {M : Type*} (E : M → M → Prop)
 the group conjugate is the reduction of the literal symmetric spelling
 `initial · marker · inverse(initial)`. This does not assert that the literal
 spelling is already reduced. -/
-theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
-    {w alphabet words inverse reduced square op zero initial positive marker middle q : M}
+theorem markerConjugate_is_symmetricWordReduction_fixedGraph (model : Models E ZF)
+    {w alphabet words inverse reduced square op zero initial positive marker middle q inverseProduct inverseOp inverseWords : M}
     (omegaSpec : Realize E ![w] (omega 0))
     (wordsSpec : Realize E ![words, w, alphabet] (wordCodesSet 0 1 2))
     (inverseMap : Realize E ![inverse, alphabet, alphabet] (mapsTo 0 1 2))
     (symmetric : ∀ a b, EdgeSpec E inverse a b → EdgeSpec E inverse b a)
     (empty : EmptyWord E w alphabet zero)
+    (inverseGraph : InvertingGraph E w alphabet words inverse zero inverseProduct inverseOp)
+    (inverseWordsMap : Realize E ![inverseWords, words, words] (mapsTo 0 1 2))
+    (inverseEdges : ∀ code result, EdgeSpec E inverseWords code result ↔ E code words ∧ E result words ∧
+      WordFold E w alphabet inverseOp words zero code result)
     (reducedMembers : ∀ x, E x reduced ↔ WordReduced E w alphabet inverse x)
     (group : GroupTable E reduced square op zero)
     (sourceProduct : ∀ a b c, StepValue E op a b c → ReducedProduct E w alphabet words inverse a b c)
@@ -35,9 +39,7 @@ theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
     (positiveAppend : Realize E ![zero, positive, marker] (wordAppend 0 1 2))
     (middleAppend : Realize E ![initial, positive, middle] (wordAppend 0 1 2))
     (conjugate : Conjugates E reduced op zero marker initial q) :
-    ∃ inverseProduct inverseOp inverseWords rawInverse normalizedInverse raw,
-      InvertingGraph E w alphabet words inverse zero inverseProduct inverseOp ∧
-      Realize E ![inverseWords, words, words] (mapsTo 0 1 2) ∧
+    ∃ rawInverse normalizedInverse raw,
       EdgeSpec E inverseWords initial rawInverse ∧
       WordFold E w alphabet inverseOp words zero initial rawInverse ∧
       WordReduction E w alphabet words inverse rawInverse normalizedInverse ∧
@@ -54,8 +56,6 @@ theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
     have xWords := (codes x).mpr (wordReduced_code E ((reducedMembers x).mp xIn))
     obtain ⟨out, _, reduction⟩ := exists_wordReduction (inverse := inverse) E model omegaSpec wordsSpec xWords
     exact (wordReduction_fixes_reduced E model omegaSpec wordsSpec ((reducedMembers x).mp xIn) reduction) ▸ reduction
-  obtain ⟨inverseProduct, inverseOp, inverseWords, inverseGraph, inverseWordsMap, inverseEdges⟩ :=
-    exists_wordInverseGraph E model omegaSpec wordsSpec inverseMap empty
   have inverseInfo := (realize_mapsTo E ![inverseWords, words, words] 0 1 2).mp inverseWordsMap
   obtain ⟨rawInverse, inverseEdge, _⟩ := ((realize_functionOn E ![inverseWords, words] 0 1).mp inverseInfo.1).2 initial initialWords
   obtain ⟨_, rawInverseWords, inverseFold⟩ := (inverseEdges initial rawInverse).mp inverseEdge
@@ -98,6 +98,39 @@ theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
     (selfReduction middle middleIn) inverseReduction rawConcat (sourceProduct middle normalizedInverse q finalStep)
   have firstConcat := wordConcatenation_append E model omegaSpec wordsSpec initialWords zeroWords positiveIn positiveAppend
     (wordConcatenation_empty_right E model omegaSpec wordsSpec initialWords empty) middleAppend
+  exact ⟨rawInverse, normalizedInverse, raw, inverseEdge, inverseFold, inverseReduction, firstConcat, rawConcat, qReduction⟩
+
+
+theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
+    {w alphabet words inverse reduced square op zero initial positive marker middle q : M}
+    (omegaSpec : Realize E ![w] (omega 0))
+    (wordsSpec : Realize E ![words, w, alphabet] (wordCodesSet 0 1 2))
+    (inverseMap : Realize E ![inverse, alphabet, alphabet] (mapsTo 0 1 2))
+    (symmetric : ∀ a b, EdgeSpec E inverse a b → EdgeSpec E inverse b a)
+    (empty : EmptyWord E w alphabet zero)
+    (reducedMembers : ∀ x, E x reduced ↔ WordReduced E w alphabet inverse x)
+    (group : GroupTable E reduced square op zero)
+    (sourceProduct : ∀ a b c, StepValue E op a b c → ReducedProduct E w alphabet words inverse a b c)
+    (initialIn : E initial reduced) (markerIn : E marker reduced) (middleIn : E middle reduced)
+    (positiveIn : E positive alphabet)
+    (positiveAppend : Realize E ![zero, positive, marker] (wordAppend 0 1 2))
+    (middleAppend : Realize E ![initial, positive, middle] (wordAppend 0 1 2))
+    (conjugate : Conjugates E reduced op zero marker initial q) :
+    ∃ inverseProduct inverseOp inverseWords rawInverse normalizedInverse raw,
+      InvertingGraph E w alphabet words inverse zero inverseProduct inverseOp ∧
+      Realize E ![inverseWords, words, words] (mapsTo 0 1 2) ∧
+      EdgeSpec E inverseWords initial rawInverse ∧
+      WordFold E w alphabet inverseOp words zero initial rawInverse ∧
+      WordReduction E w alphabet words inverse rawInverse normalizedInverse ∧
+      WordConcatenation E w alphabet words initial marker middle ∧
+      WordConcatenation E w alphabet words middle rawInverse raw ∧
+      WordReduction E w alphabet words inverse raw q := by
+  obtain ⟨inverseProduct, inverseOp, inverseWords, inverseGraph, inverseWordsMap, inverseEdges⟩ :=
+    exists_wordInverseGraph E model omegaSpec wordsSpec inverseMap empty
+  obtain ⟨rawInverse, normalizedInverse, raw, inverseEdge, inverseFold, inverseReduction, firstConcat, rawConcat, qReduction⟩ :=
+    markerConjugate_is_symmetricWordReduction_fixedGraph E model omegaSpec wordsSpec inverseMap symmetric empty
+      inverseGraph inverseWordsMap inverseEdges reducedMembers group sourceProduct initialIn markerIn middleIn
+      positiveIn positiveAppend middleAppend conjugate
   exact ⟨inverseProduct, inverseOp, inverseWords, rawInverse, normalizedInverse, raw, inverseGraph, inverseWordsMap,
     inverseEdge, inverseFold, inverseReduction, firstConcat, rawConcat, qReduction⟩
 
