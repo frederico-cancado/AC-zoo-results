@@ -1518,3 +1518,6 @@ name = "InternalTwoField"
 
 [[lean_lib]]
 name = "InternalPowersetDuality"
+
+[[lean_lib]]
+name = "InternalPowersetPrinciples"
