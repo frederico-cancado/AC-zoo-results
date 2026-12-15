@@ -1,3 +1,4 @@
+import InternalBoundedSelectionEquivalence
 import InternalBoundedRemovalRecursion
 import InternalOrdinalCoverSelections
 import InternalFixedFieldConsequences
@@ -4749,3 +4750,11 @@ info: 'OAI.PartitionConsistency.InternalBoundedRemovalRecursion.ordinalNonemptyB
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBoundedRemovalRecursion.ordinalNonemptyBoundedPartition_iff_boundedMultipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedSelectionEquivalence.derives_boundedCoverIffMultipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedSelectionEquivalence.derives_boundedCoverIffMultipleSelection
