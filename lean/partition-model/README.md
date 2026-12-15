@@ -1,5 +1,11 @@
 # The partition-principle model in Lean
 
+## Nielsen–Schreier over ZF
+
+[The two derivations](InternalNSEquivalence.lean) prove **NS ↔ AC** and **normal NS ↔ AC** from first-order ZF. Start with [the statement and proof guide](NIELSEN_SCHREIER.md) and the [pinned build](#nielsen-schreier-build). The [focused audit](InternalNSAudit.lean) checks 18 declarations, including both final theorems. The reversal uses finite detection on a parity kernel. See the [typed package](../nielsen-schreier/README.md) for the manuscript’s cyclic-weight argument.
+
+## Other results and checkpoint history
+
 **Current status:** [`derives_fixedFieldBasisIffAC`](InternalFixedFieldBasisEquivalence.lean) derives the encoded fixed-field basis equivalence with Choice from first-order ZF, under standard Lean axioms in the metatheory. [`exists_space_without_basis_of_not_AC`](InternalFixedFieldConsequences.lean) gives the corresponding counterexample-space consequence in arbitrary ZF models. Full encoding-to-manuscript correspondence remains to be audited. The following historical notes describe the status at their checkpoints. [`InternalBoundedRemovalRecursion.ordinalNonemptyBoundedPartition_iff_boundedMultipleSelection`](InternalBoundedRemovalRecursion.lean) proves the bounded-partition/multiple-selection equivalence in arbitrary ZF models using internal recursion and Hartogs; its statements and bounds are encoded as displayed in the theorem. [`InternalBoundedSelectionEquivalence.derives_boundedCoverIffMultipleSelection`](InternalBoundedSelectionEquivalence.lean) derives the corresponding bounded-cover equivalence as a first-order ZF sentence; `derives_boundedPartitionIffMultipleSelection` does the same for the nonempty partition formulation. [`InternalBoundedChoiceEquivalence.derives_boundedPrinciplesIffAC`](InternalBoundedChoiceEquivalence.lean) derives the additional bounded-ordinal-choice equivalence for nonempty ordinal bounds.
 
 [`InternalProductCharacterRetraction.bases_characterSpace_retracts_from_product`](InternalProductCharacterRetraction.lean) checks that the finite-support space on an internal family of ordinal subsets is a linear retract of a constructed function product, under the encoded field-basis hypothesis. It uses [`exists_basisCoordinateLinearIsomorphism`](InternalBasisCoordinateIsomorphism.lean) and the allocated block splitting. Product injectivity, extraction of coded sections, the fixed-field implication and basis-encoding equivalence remain open.
@@ -128,6 +134,8 @@ This package checks extensions and reusable lemmas for the first-order membershi
 
 [`exists_transitiveClosure`](InternalTransitiveClosures.lean) builds a transitive closure by internal omega iteration. [`collapses_agree`](InternalPointedCollapse.lean) proves that two membership realizations of the same code agree. [`exists_pointedCode` and `pointedCode_separates`](InternalPointedCodes.lean) construct and distinguish pointed codes for well-orderable closures. [`derives_ordinalPowersetWellOrdering_implies_AC`](InternalPowersetWellOrdering.lean) verifies the pure-set conclusion of Section 4 of the fixed-field paper using a Foundation-minimal counterexample.
 
+## Nielsen-Schreier build
+
 Run from this directory with Git and Elan installed. The package pins Lean 4.34.1 and the same Mathlib revision as the original formalization.
 
 ```sh
@@ -138,8 +146,11 @@ git -C .lake/openai-source sparse-checkout set lean/OAI/SetTheory/PartitionConsi
 git -C .lake/openai-source fetch --depth=1 --filter=blob:none origin adc7f1241b42e322a6451854ab7e4b4c146bf78a
 git -C .lake/openai-source checkout --detach adc7f1241b42e322a6451854ab7e4b4c146bf78a
 lake exe cache get Mathlib
-lake build Audit
+lake build InternalNSAudit
+lake env lean InspectNS.lean
 ```
+
+The focused target includes the two ZF derivations. Run `lake build Audit` for the full partition-model package. On 15 December 2026 the full audit completed successfully with 9,627 jobs, including cached dependencies. Both final derivations reported only `propext`, `Classical.choice` and `Quot.sound` in Lean’s metatheory.
 
 Use a short checkout path on Windows. The older toolchain's cache extractor can hit the Windows path-length limit on nested Mathlib artifacts. The upstream files and their license are fetched into the ignored build directory.
 

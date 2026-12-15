@@ -1833,3 +1833,69 @@ name = "InternalRotationWeightSelection"
 
 [[lean_lib]]
 name = "InternalWeightTupleEvaluation"
+
+[[lean_lib]]
+name = "InternalNSAmbientFamily"
+
+[[lean_lib]]
+name = "InternalNSAudit"
+
+[[lean_lib]]
+name = "InternalNSBasisFamily"
+
+[[lean_lib]]
+name = "InternalNSChoice"
+
+[[lean_lib]]
+name = "InternalNSDependence"
+
+[[lean_lib]]
+name = "InternalNSDetector"
+
+[[lean_lib]]
+name = "InternalNSDetectorEndpoints"
+
+[[lean_lib]]
+name = "InternalNSEquivalence"
+
+[[lean_lib]]
+name = "InternalNSEssential"
+
+[[lean_lib]]
+name = "InternalNSGeneration"
+
+[[lean_lib]]
+name = "InternalNSKernel"
+
+[[lean_lib]]
+name = "InternalNSPrinciples"
+
+[[lean_lib]]
+name = "InternalNSTree"
+
+[[lean_lib]]
+name = "InternalNSTreeBasis"
+
+[[lean_lib]]
+name = "InternalNSTreeCosets"
+
+[[lean_lib]]
+name = "InternalNSTreeForward"
+
+[[lean_lib]]
+name = "InternalNSTreeGenerators"
+
+[[lean_lib]]
+name = "InternalNSTreeTransversal"
+
+[[lean_lib]]
+name = "InternalNSTreeUniqueness"
+
+[[lean_lib]]
+name = "InternalNSWreath"
+
+[[lean_lib]]
+name = "InternalNSWreathCocycle"
+
+[[lean_lib]]
+name = "InternalNSWreathExtension"
