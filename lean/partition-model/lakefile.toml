@@ -1545,3 +1545,9 @@ name = "InternalBooleanFiniteDecisions"
 
 [[lean_lib]]
 name = "InternalBooleanDecisionFilter"
+
+[[lean_lib]]
+name = "InternalBooleanCones"
+
+[[lean_lib]]
+name = "InternalBooleanEquivalence"

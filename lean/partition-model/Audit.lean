@@ -1,3 +1,5 @@
+import InternalBooleanEquivalence
+import InternalBooleanCones
 import InternalBooleanDecisionFilter
 import InternalBooleanFiniteDecisions
 import InternalBooleanSplitting
@@ -5079,3 +5081,19 @@ info: 'OAI.PartitionConsistency.InternalBooleanDecisionFilter.decisionFamily_is_
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBooleanDecisionFilter.decisionFamily_is_filter
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanCones.coneIdeal_is_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanCones.coneIdeal_is_prime
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanEquivalence.derives_booleanBPIIffUltrafilterExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanEquivalence.derives_booleanBPIIffUltrafilterExtension
