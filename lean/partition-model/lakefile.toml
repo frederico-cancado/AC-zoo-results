@@ -1524,3 +1524,9 @@ name = "InternalPowersetPrinciples"
 
 [[lean_lib]]
 name = "InternalPowersetOperations"
+
+[[lean_lib]]
+name = "InternalBooleanIdeals"
+
+[[lean_lib]]
+name = "InternalBooleanTables"

@@ -1,3 +1,5 @@
+import InternalBooleanTables
+import InternalBooleanIdeals
 import InternalPowersetOperations
 import InternalPowersetPrinciples
 import InternalPowersetDuality
@@ -5008,3 +5010,27 @@ info: 'OAI.PartitionConsistency.InternalPowersetOperations.intersection_distribu
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalPowersetOperations.intersection_distributes_over_union
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanIdeals.tablePrimeIdeal_iff_powersetPrimeIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanIdeals.tablePrimeIdeal_iff_powersetPrimeIdeal
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanTables.exists_powersetBooleanTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanTables.exists_powersetBooleanTable
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanTables.ultrafilterExtension_of_booleanPrimeIdealExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanTables.ultrafilterExtension_of_booleanPrimeIdealExtension
