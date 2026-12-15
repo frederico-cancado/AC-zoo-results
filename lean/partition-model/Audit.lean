@@ -1,3 +1,6 @@
+import InternalRankOneSurjectiveSystem
+import InternalBlockDirectSumSurjectivity
+import InternalFiniteSupportGroupDecomposition
 import InternalSingleCoordinateWords
 import InternalPointwiseGroupEvaluation
 import InternalGroupCoordinateTracker
@@ -5260,3 +5263,35 @@ info: 'OAI.PartitionConsistency.InternalSingleCoordinateWords.exists_singleCoord
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSingleCoordinateWords.exists_singleCoordinateWord
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportGroupDecomposition.finiteSupportGroup_decomposes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportGroupDecomposition.finiteSupportGroup_decomposes
+
+/--
+info: 'OAI.PartitionConsistency.InternalFiniteSupportGroupDecomposition.finiteSupportGroup_surjective_of_singleCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFiniteSupportGroupDecomposition.finiteSupportGroup_surjective_of_singleCoordinates
+
+/--
+info: 'OAI.PartitionConsistency.InternalBlockDirectSumSurjectivity.blockCoordinateHom_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBlockDirectSumSurjectivity.blockCoordinateHom_surjective
+
+/--
+info: 'OAI.PartitionConsistency.InternalRankOneSurjectiveSystem.exists_surjectiveRankOneDirectSumSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRankOneSurjectiveSystem.exists_surjectiveRankOneDirectSumSystem

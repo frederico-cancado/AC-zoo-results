@@ -1656,3 +1656,12 @@ name = "InternalPointwiseGroupEvaluation"
 
 [[lean_lib]]
 name = "InternalSingleCoordinateWords"
+
+[[lean_lib]]
+name = "InternalFiniteSupportGroupDecomposition"
+
+[[lean_lib]]
+name = "InternalBlockDirectSumSurjectivity"
+
+[[lean_lib]]
+name = "InternalRankOneSurjectiveSystem"
