@@ -1422,3 +1422,6 @@ name = "InternalFullChoiceGraphs"
 
 [[lean_lib]]
 name = "InternalIndependentEmpty"
+
+[[lean_lib]]
+name = "InternalIndependentFiniteCapture"

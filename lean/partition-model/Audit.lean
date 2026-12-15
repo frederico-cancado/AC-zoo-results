@@ -238,6 +238,7 @@ import InternalConcreteCombinationBridge
 import InternalConcreteBasisEquivalence
 import InternalFullChoiceGraphs
 import InternalIndependentEmpty
+import InternalIndependentFiniteCapture
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4473,3 +4474,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentEmpty.exists_empty_independen
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentEmpty.exists_empty_independent
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentFiniteCapture.independent_of_finite_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentFiniteCapture.independent_of_finite_capture
