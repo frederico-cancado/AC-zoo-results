@@ -1,3 +1,4 @@
+import InternalBoundedChoiceEquivalence
 import InternalBoundedSelectionEquivalence
 import InternalBoundedRemovalRecursion
 import InternalOrdinalCoverSelections
@@ -4766,3 +4767,43 @@ info: 'OAI.PartitionConsistency.InternalBoundedSelectionEquivalence.derives_boun
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBoundedSelectionEquivalence.derives_boundedPartitionIffMultipleSelection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedOrdinalChoice.exists_injectionCandidateFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedOrdinalChoice.exists_injectionCandidateFamily
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedOrdinalChoice.exists_partitionInjectionChoice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedOrdinalChoice.exists_partitionInjectionChoice
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedOrdinalChoice.exists_partitionCoordinateInjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedOrdinalChoice.exists_partitionCoordinateInjection
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedOrdinalChoice.boundedPrinciples_iff_AC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedOrdinalChoice.boundedPrinciples_iff_AC
+
+/--
+info: 'OAI.PartitionConsistency.InternalBoundedChoiceEquivalence.derives_boundedPrinciplesIffAC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBoundedChoiceEquivalence.derives_boundedPrinciplesIffAC

@@ -1485,3 +1485,9 @@ name = "InternalBoundedRemovalRecursion"
 
 [[lean_lib]]
 name = "InternalBoundedSelectionEquivalence"
+
+[[lean_lib]]
+name = "InternalBoundedOrdinalChoice"
+
+[[lean_lib]]
+name = "InternalBoundedChoiceEquivalence"
