@@ -4684,3 +4684,11 @@ info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.cover_yields_boun
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.cover_yields_bounded_selections
+
+/--
+info: 'OAI.PartitionConsistency.InternalOrdinalCoverSelections.boundedMultipleSelection_of_ordinalBoundedCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalOrdinalCoverSelections.boundedMultipleSelection_of_ordinalBoundedCover

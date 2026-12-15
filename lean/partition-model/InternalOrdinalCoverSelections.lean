@@ -1,4 +1,5 @@
 import InternalGraphOperations
+import InternalSetOperations
 
 /-!
 # Selecting first intersections with an ordinal-indexed cover
@@ -10,7 +11,7 @@ injections into the bound are only individually assumed, not jointly chosen.
 
 namespace OAI.PartitionConsistency.InternalOrdinalCoverSelections
 
-open Formula SetLanguage InternalGraphs InternalSlices InternalGraphOperations
+open Formula SetLanguage InternalGraphs InternalSlices InternalGraphOperations InternalSetOperations
 
 set_option maxHeartbeats 100000
 
@@ -147,5 +148,35 @@ theorem cover_yields_bounded_selections (model : Models E ZF)
   obtain ⟨restricted, restrictedInj⟩ := exists_composition_injection E model inclInj inj
   exact ⟨⟨x, (intersection x).mpr ⟨hx, hxq⟩⟩,
     (fun x hx => ((intersection x).mp hx).1), restricted, restrictedInj⟩
+
+
+/-- Every internal set has an ordinal-indexed cover by individually bounded pieces. -/
+def OrdinalBoundedCover (bound : M) : Prop :=
+  ∀ X, ∃ eta parts, Realize E ![eta] (ordinal 0) ∧
+    Realize E ![parts, eta] (functionOn 0 1) ∧
+    (∀ x, E x X → ∃ i piece, E i eta ∧ EdgeSpec E parts i piece ∧ E x piece) ∧
+    ∀ i piece, E i eta → EdgeSpec E parts i piece →
+      ∃ inject, Realize E ![inject, piece, bound] (injection 0 1 2)
+
+/-- Every internal set of nonempty sets admits a graph of nonempty bounded subchoices. -/
+def BoundedMultipleSelection (bound : M) : Prop :=
+  ∀ family, (∀ row, E row family → ∃ x, E x row) →
+    ∃ selected, Realize E ![selected, family] (functionOn 0 1) ∧
+      ∀ row chosen, E row family → EdgeSpec E selected row chosen →
+        (∃ x, E x chosen) ∧ (∀ x, E x chosen → E x row) ∧
+          ∃ inject, Realize E ![inject, chosen, bound] (injection 0 1 2)
+
+/-- The ordinal-bounded-cover principle implies bounded multiple selection
+for all internal sets of nonempty sets, in every model of ZF. -/
+theorem boundedMultipleSelection_of_ordinalBoundedCover (model : Models E ZF)
+    {bound : M} (cover : OrdinalBoundedCover E bound) : BoundedMultipleSelection E bound := by
+  intro family nonempty
+  obtain ⟨union, unionSpec⟩ := exists_union E model family
+  obtain ⟨eta, parts, ord, partsGraph, covers, bounded⟩ := cover union
+  apply cover_yields_bounded_selections E model ord partsGraph _ bounded
+  intro row hrow
+  obtain ⟨x, hx⟩ := nonempty row hrow
+  obtain ⟨i, piece, hi, edge, hxPiece⟩ := covers x ((unionSpec x).mpr ⟨row, hrow, hx⟩)
+  exact ⟨i, hi, piece, x, edge, hx, hxPiece⟩
 
 end OAI.PartitionConsistency.InternalOrdinalCoverSelections
