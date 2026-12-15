@@ -1,3 +1,6 @@
+import InternalStrippedMarkerCenter
+import InternalReducedMarkerSymmetry
+import InternalReducedConcatenation
 import InternalInverseReducedWords
 import InternalConcatenationReducedPrefix
 import InternalMarkerConjugateReduction
@@ -5640,3 +5643,27 @@ info: 'OAI.PartitionConsistency.InternalInverseReducedWords.inverseWord_preserve
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalInverseReducedWords.inverseWord_preserves_reduced
+
+/--
+info: 'OAI.PartitionConsistency.InternalReducedConcatenation.concatenate_reduced_of_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalReducedConcatenation.concatenate_reduced_of_boundary
+
+/--
+info: 'OAI.PartitionConsistency.InternalReducedMarkerSymmetry.stripped_symmetricWord_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalReducedMarkerSymmetry.stripped_symmetricWord_reduced
+
+/--
+info: 'OAI.PartitionConsistency.InternalStrippedMarkerCenter.strippedConjugate_supplies_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStrippedMarkerCenter.strippedConjugate_supplies_center

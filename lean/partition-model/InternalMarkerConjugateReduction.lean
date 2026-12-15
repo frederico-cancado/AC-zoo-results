@@ -39,6 +39,7 @@ theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
       InvertingGraph E w alphabet words inverse zero inverseProduct inverseOp ∧
       Realize E ![inverseWords, words, words] (mapsTo 0 1 2) ∧
       EdgeSpec E inverseWords initial rawInverse ∧
+      WordFold E w alphabet inverseOp words zero initial rawInverse ∧
       WordReduction E w alphabet words inverse rawInverse normalizedInverse ∧
       WordConcatenation E w alphabet words initial marker middle ∧
       WordConcatenation E w alphabet words middle rawInverse raw ∧
@@ -98,7 +99,7 @@ theorem markerConjugate_is_symmetricWordReduction (model : Models E ZF)
   have firstConcat := wordConcatenation_append E model omegaSpec wordsSpec initialWords zeroWords positiveIn positiveAppend
     (wordConcatenation_empty_right E model omegaSpec wordsSpec initialWords empty) middleAppend
   exact ⟨inverseProduct, inverseOp, inverseWords, rawInverse, normalizedInverse, raw, inverseGraph, inverseWordsMap,
-    inverseEdge, inverseReduction, firstConcat, rawConcat, qReduction⟩
+    inverseEdge, inverseFold, inverseReduction, firstConcat, rawConcat, qReduction⟩
 
 /-- If a literal symmetric marker spelling is reduced, its reduction is the
 same word and therefore supplies a candidate center for that conjugate. -/

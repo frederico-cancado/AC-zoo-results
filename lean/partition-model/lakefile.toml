@@ -1773,3 +1773,12 @@ name = "InternalInverseFirstLast"
 
 [[lean_lib]]
 name = "InternalInverseReducedWords"
+
+[[lean_lib]]
+name = "InternalReducedConcatenation"
+
+[[lean_lib]]
+name = "InternalReducedMarkerSymmetry"
+
+[[lean_lib]]
+name = "InternalStrippedMarkerCenter"
