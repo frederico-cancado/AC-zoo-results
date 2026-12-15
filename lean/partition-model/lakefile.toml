@@ -1635,3 +1635,12 @@ name = "InternalBlockDirectSumHom"
 
 [[lean_lib]]
 name = "InternalRankOneDirectSumSystem"
+
+[[lean_lib]]
+name = "InternalGroupHomComposition"
+
+[[lean_lib]]
+name = "InternalBlockCoordinateLift"
+
+[[lean_lib]]
+name = "InternalBlockSingleLift"
