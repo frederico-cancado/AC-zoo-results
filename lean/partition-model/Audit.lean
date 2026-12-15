@@ -1,3 +1,14 @@
+import InternalRankOneFiniteSupportSystem
+import InternalFreeBlockFiniteSupport
+import InternalUniformBlockHoms
+import InternalFreePresentation
+import InternalBlockHomSupport
+import InternalBlockEvaluationSupport
+import InternalSignedValueLocality
+import InternalEvaluationLocality
+import InternalEvaluationFaithful
+import InternalFiniteTouchedBlocks
+import InternalSignedWordSupport
 import InternalFreeRankOneKernel
 import InternalConjugateWeight
 import InternalFreeRankOneCentral
@@ -5149,3 +5160,19 @@ info: 'OAI.PartitionConsistency.InternalFreeRankOneKernel.exists_rankOneBlockKer
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalFreeRankOneKernel.exists_rankOneBlockKernel_with_markerWeight
+
+/--
+info: 'OAI.PartitionConsistency.InternalFreeBlockFiniteSupport.exists_freeBlockSystem_with_finiteSupports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFreeBlockFiniteSupport.exists_freeBlockSystem_with_finiteSupports
+
+/--
+info: 'OAI.PartitionConsistency.InternalRankOneFiniteSupportSystem.exists_rankOneSystem_with_finiteSupports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRankOneFiniteSupportSystem.exists_rankOneSystem_with_finiteSupports

@@ -1587,3 +1587,36 @@ name = "InternalConjugateWeight"
 
 [[lean_lib]]
 name = "InternalFreeRankOneKernel"
+
+[[lean_lib]]
+name = "InternalSignedWordSupport"
+
+[[lean_lib]]
+name = "InternalFiniteTouchedBlocks"
+
+[[lean_lib]]
+name = "InternalEvaluationFaithful"
+
+[[lean_lib]]
+name = "InternalEvaluationLocality"
+
+[[lean_lib]]
+name = "InternalSignedValueLocality"
+
+[[lean_lib]]
+name = "InternalBlockEvaluationSupport"
+
+[[lean_lib]]
+name = "InternalBlockHomSupport"
+
+[[lean_lib]]
+name = "InternalFreePresentation"
+
+[[lean_lib]]
+name = "InternalUniformBlockHoms"
+
+[[lean_lib]]
+name = "InternalFreeBlockFiniteSupport"
+
+[[lean_lib]]
+name = "InternalRankOneFiniteSupportSystem"
