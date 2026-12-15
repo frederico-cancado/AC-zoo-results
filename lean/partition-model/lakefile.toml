@@ -1554,3 +1554,15 @@ name = "InternalBooleanEquivalence"
 
 [[lean_lib]]
 name = "InternalBasisBijectionFaithfulness"
+
+[[lean_lib]]
+name = "InternalGroupHomKernel"
+
+[[lean_lib]]
+name = "InternalFreeBlockKernels"
+
+[[lean_lib]]
+name = "InternalGroupConjugation"
+
+[[lean_lib]]
+name = "InternalFreeBlockConjugates"

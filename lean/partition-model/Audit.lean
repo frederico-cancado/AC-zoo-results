@@ -1,3 +1,7 @@
+import InternalFreeBlockConjugates
+import InternalGroupConjugation
+import InternalFreeBlockKernels
+import InternalGroupHomKernel
 import InternalBasisBijectionFaithfulness
 import InternalBooleanEquivalence
 import InternalBooleanCones
@@ -5106,3 +5110,19 @@ info: 'OAI.PartitionConsistency.InternalBasisBijectionFaithfulness.basisSpec_iff
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBasisBijectionFaithfulness.basisSpec_iff_coordinateBijection
+
+/--
+info: 'OAI.PartitionConsistency.InternalGroupHomKernel.freeGroup_commonKernel_of_assignments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalGroupHomKernel.freeGroup_commonKernel_of_assignments
+
+/--
+info: 'OAI.PartitionConsistency.InternalFreeBlockConjugates.exists_freeBlockKernel_with_conjugates_in_ZF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalFreeBlockConjugates.exists_freeBlockKernel_with_conjugates_in_ZF
