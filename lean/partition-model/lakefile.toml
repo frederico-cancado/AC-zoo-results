@@ -1500,3 +1500,6 @@ name = "InternalStarCover"
 
 [[lean_lib]]
 name = "InternalDiscreteCover"
+
+[[lean_lib]]
+name = "InternalSetupFaithfulness"

@@ -1,3 +1,4 @@
+import InternalSetupFaithfulness
 import InternalDiscreteCover
 import InternalStarCover
 import InternalBoundedChoiceMonotonicity
@@ -4874,3 +4875,19 @@ info: 'OAI.PartitionConsistency.InternalDiscreteCover.exists_zeroOneDistance' de
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalDiscreteCover.exists_zeroOneDistance
+
+/--
+info: 'OAI.PartitionConsistency.InternalSetupFaithfulness.combinationSetup_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSetupFaithfulness.combinationSetup_unique
+
+/--
+info: 'OAI.PartitionConsistency.InternalSetupFaithfulness.basesForField_iff_exists_setup_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSetupFaithfulness.basesForField_iff_exists_setup_basis
