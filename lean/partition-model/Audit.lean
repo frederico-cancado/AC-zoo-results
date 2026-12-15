@@ -1,3 +1,4 @@
+import InternalRotationLexMinimum
 import InternalDefinableWeightSelection
 import InternalInjectiveWeightSelection
 import InternalFiniteWordRangeLexMinimum
@@ -5755,3 +5756,27 @@ info: 'OAI.PartitionConsistency.InternalDefinableWeightSelection.realize_selecte
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalDefinableWeightSelection.realize_selectedByWeight
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordRotations.rotation_preserves_occurs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordRotations.rotation_preserves_occurs
+
+/--
+info: 'OAI.PartitionConsistency.InternalWordRotations.exists_rotationSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalWordRotations.exists_rotationSet
+
+/--
+info: 'OAI.PartitionConsistency.InternalRotationLexMinimum.rotationSet_has_unique_lexLeast_of_equalLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalRotationLexMinimum.rotationSet_has_unique_lexLeast_of_equalLength

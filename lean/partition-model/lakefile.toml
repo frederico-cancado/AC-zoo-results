@@ -1806,3 +1806,9 @@ name = "InternalInjectiveWeightSelection"
 
 [[lean_lib]]
 name = "InternalDefinableWeightSelection"
+
+[[lean_lib]]
+name = "InternalWordRotations"
+
+[[lean_lib]]
+name = "InternalRotationLexMinimum"
