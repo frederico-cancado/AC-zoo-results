@@ -1,3 +1,7 @@
+import InternalBooleanDecisionFilter
+import InternalBooleanFiniteDecisions
+import InternalBooleanSplitting
+import InternalBooleanBridge
 import InternalBooleanFormulas
 import InternalBooleanTables
 import InternalBooleanIdeals
@@ -5043,3 +5047,35 @@ info: 'OAI.PartitionConsistency.InternalBooleanFormulas.derives_booleanBPIImplie
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBooleanFormulas.derives_booleanBPIImpliesUltrafilterExtension
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanBridge.booleanStructure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanBridge.booleanStructure
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanSplitting.finite_splits_decide_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanSplitting.finite_splits_decide_word
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanFiniteDecisions.finite_set_has_deciding_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanFiniteDecisions.finite_set_has_deciding_refinement
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanDecisionFilter.decisionFamily_is_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanDecisionFilter.decisionFamily_is_filter

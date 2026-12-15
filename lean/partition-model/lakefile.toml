@@ -1533,3 +1533,15 @@ name = "InternalBooleanTables"
 
 [[lean_lib]]
 name = "InternalBooleanFormulas"
+
+[[lean_lib]]
+name = "InternalBooleanBridge"
+
+[[lean_lib]]
+name = "InternalBooleanSplitting"
+
+[[lean_lib]]
+name = "InternalBooleanFiniteDecisions"
+
+[[lean_lib]]
+name = "InternalBooleanDecisionFilter"
