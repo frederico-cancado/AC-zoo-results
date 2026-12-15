@@ -1,3 +1,4 @@
+import InternalBooleanFormulas
 import InternalBooleanTables
 import InternalBooleanIdeals
 import InternalPowersetOperations
@@ -5034,3 +5035,11 @@ info: 'OAI.PartitionConsistency.InternalBooleanTables.ultrafilterExtension_of_bo
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBooleanTables.ultrafilterExtension_of_booleanPrimeIdealExtension
+
+/--
+info: 'OAI.PartitionConsistency.InternalBooleanFormulas.derives_booleanBPIImpliesUltrafilterExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalBooleanFormulas.derives_booleanBPIImpliesUltrafilterExtension

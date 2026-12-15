@@ -1530,3 +1530,6 @@ name = "InternalBooleanIdeals"
 
 [[lean_lib]]
 name = "InternalBooleanTables"
+
+[[lean_lib]]
+name = "InternalBooleanFormulas"
