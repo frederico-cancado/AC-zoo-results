@@ -1461,3 +1461,6 @@ name = "InternalFixedFieldBasisEquivalence"
 
 [[lean_lib]]
 name = "InternalSeededGreedyRecursion"
+
+[[lean_lib]]
+name = "InternalSeededGreedyInvariants"

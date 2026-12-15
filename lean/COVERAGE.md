@@ -36,6 +36,8 @@
 
 [`InternalSeededGreedyRecursion.exists_seeded_greedy_recursion`](partition-model/InternalSeededGreedyRecursion.lean) constructs a first-order greedy recursion that begins from an internal seed family. Independence and spanning for this seeded variant, and its application to the manuscript's disjoint-block lemma, remain open.
 
+[`InternalSeededGreedyInvariants.seed_in_stage`](partition-model/InternalSeededGreedyInvariants.lean) proves that each seeded stage contains every seed vector; `stages_increasing` proves monotonicity. Independence and spanning for the seeded recursion remain open.
+
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 
 [`InternalFieldBridge.fieldStructure`](partition-model/InternalFieldBridge.lean) turns an encoded field table in a model of ZF into an ordinary Lean field on its external carrier. [`field_add_spec`](partition-model/InternalFieldBridge.lean) and [`field_mul_spec`](partition-model/InternalFieldBridge.lean) match the induced operations to the internal graphs; `field_zero_val` and `field_one_val` match the constants. This metatheoretic result does not yet cover internal bases and does not prove `AC ⇒ B(F)` inside ZF.

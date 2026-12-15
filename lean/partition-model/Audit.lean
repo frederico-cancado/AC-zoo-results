@@ -251,6 +251,7 @@ import InternalGreedyIndependence
 import InternalGreedyBasis
 import InternalFixedFieldBasisEquivalence
 import InternalSeededGreedyRecursion
+import InternalSeededGreedyInvariants
 import InternalCantorBernstein
 import InternalCardinalDependentChoice
 import InternalCardinalMinima
@@ -4614,3 +4615,11 @@ info: 'OAI.PartitionConsistency.InternalSeededGreedyRecursion.exists_seeded_gree
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalSeededGreedyRecursion.exists_seeded_greedy_recursion
+
+/--
+info: 'OAI.PartitionConsistency.InternalSeededGreedyInvariants.stages_increasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalSeededGreedyInvariants.stages_increasing
