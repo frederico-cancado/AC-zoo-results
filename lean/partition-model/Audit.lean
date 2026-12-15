@@ -4482,3 +4482,11 @@ info: 'OAI.PartitionConsistency.InternalIndependentFiniteCapture.independent_of_
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalIndependentFiniteCapture.independent_of_finite_capture
+
+/--
+info: 'OAI.PartitionConsistency.InternalIndependentFiniteCapture.basis_of_spanning_and_finite_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalIndependentFiniteCapture.basis_of_spanning_and_finite_capture

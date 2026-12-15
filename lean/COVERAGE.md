@@ -10,7 +10,7 @@
 
 [`InternalIndependentEmpty.empty_independent`](partition-model/InternalIndependentEmpty.lean) proves that an internally empty set satisfies the encoded independence predicate; `exists_empty_independent` obtains such a set in each ZF model. This is only the initial case for a basis construction; independence under extensions and suitable unions and the construction itself remain to be proved.
 
-[`InternalIndependentFiniteCapture.independent_of_finite_capture`](partition-model/InternalIndependentFiniteCapture.lean) proves independence of a family when each internally finite list of distinct family elements is contained in an internally independent set. The theorem assumes this capture property; proving it for the intended recursive construction remains open.
+[`InternalIndependentFiniteCapture.independent_of_finite_capture`](partition-model/InternalIndependentFiniteCapture.lean) proves independence of a family when each internally finite list of distinct family elements is contained in an internally independent set. `basis_of_spanning_and_finite_capture` derives the encoded basis predicate when the family also spans. Both assume the capture property; proving it and spanning for the intended recursive construction remains open.
 
 [`InternalF2Witness.two_field`](partition-model/InternalF2Witness.lean) constructs a two-element field table in the concrete `ZFSet` membership model; [`InternalF2Witness.two_field_has_finiteSupportSpace`](partition-model/InternalF2Witness.lean) supplies its finitely supported vector spaces for every internal coordinate set. These two results alone do not establish the universal basis hypothesis; the concrete-model witness below adds it for that model. They do not prove the converse implication in ZF.
 

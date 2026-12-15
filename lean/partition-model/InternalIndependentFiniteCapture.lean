@@ -34,4 +34,20 @@ theorem independent_of_finite_capture
     ⟨length, tags, word, lengthIn, coeffMap, newInj, wordMap, codeSpec, terms⟩
   exact independent.2 code coefficients stageCombination fold i c edge
 
+/-- A spanning family satisfying the finite-capture criterion is a basis in
+the internal finite-combination encoding. -/
+theorem basis_of_spanning_and_finite_capture
+    {w scalars vectors family scalarZero vectorZero alphabet eval : M}
+    (familySub : ∀ x, E x family → E x vectors)
+    (spans : ∀ x, E x vectors → ∃ code coefficients,
+      Combination E w scalars family alphabet code coefficients ∧
+        InternalWordFold.WordFold E w alphabet eval vectors vectorZero code x)
+    (capture : ∀ length tags, E length w →
+      Realize E ![tags, length, family] (injection 0 1 2) →
+      ∃ stage, Independent E w scalars vectors stage scalarZero vectorZero alphabet eval ∧
+        ∀ i x, E i length → EdgeSpec E tags i x → E x stage) :
+    BasisSpec E w scalars vectors family scalarZero vectorZero alphabet eval := by
+  have independent := independent_of_finite_capture E familySub capture
+  exact ⟨independent.1, spans, independent.2⟩
+
 end OAI.PartitionConsistency.InternalIndependentFiniteCapture
