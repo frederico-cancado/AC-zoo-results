@@ -1644,3 +1644,6 @@ name = "InternalBlockCoordinateLift"
 
 [[lean_lib]]
 name = "InternalBlockSingleLift"
+
+[[lean_lib]]
+name = "InternalHomFiniteLift"

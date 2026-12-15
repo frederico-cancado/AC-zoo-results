@@ -1,3 +1,4 @@
+import InternalHomFiniteLift
 import InternalBlockSingleLift
 import InternalBlockCoordinateLift
 import InternalGroupHomComposition
@@ -5224,3 +5225,11 @@ info: 'OAI.PartitionConsistency.InternalBlockSingleLift.singleCoordinate_has_lif
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBlockSingleLift.singleCoordinate_has_lift_of_nonempty_block
+
+/--
+info: 'OAI.PartitionConsistency.InternalHomFiniteLift.finiteWord_has_lift_of_letter_preimages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalHomFiniteLift.finiteWord_has_lift_of_letter_preimages
