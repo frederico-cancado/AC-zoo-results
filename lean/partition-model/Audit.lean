@@ -1,3 +1,4 @@
+import InternalStarCover
 import InternalBoundedChoiceMonotonicity
 import InternalBoundedChoiceEquivalence
 import InternalBoundedSelectionEquivalence
@@ -4824,3 +4825,27 @@ info: 'OAI.PartitionConsistency.InternalBoundedChoiceMonotonicity.derives_multip
 -/
 #guard_msgs in
 #print axioms OAI.PartitionConsistency.InternalBoundedChoiceMonotonicity.derives_multipleSelectionMonotone
+
+/--
+info: 'OAI.PartitionConsistency.InternalStarCover.exists_common_point_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStarCover.exists_common_point_family
+
+/--
+info: 'OAI.PartitionConsistency.InternalStarCover.pullback_bounded_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStarCover.pullback_bounded_cover
+
+/--
+info: 'OAI.PartitionConsistency.InternalStarCover.twoPointStarDecomposition_iff_boundedMultipleSelection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms OAI.PartitionConsistency.InternalStarCover.twoPointStarDecomposition_iff_boundedMultipleSelection

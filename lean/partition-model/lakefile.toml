@@ -1494,3 +1494,6 @@ name = "InternalBoundedChoiceEquivalence"
 
 [[lean_lib]]
 name = "InternalBoundedChoiceMonotonicity"
+
+[[lean_lib]]
+name = "InternalStarCover"
