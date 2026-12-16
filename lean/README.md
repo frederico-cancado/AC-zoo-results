@@ -14,6 +14,19 @@ This directory contains independently checkable steps from Frederico Cançado's 
 
 | Transcendence bases and multiple choice (2 December working note) | [`fieldSupport_spec`](linear-algebra/AlgebraicLeastSupport.lean) proves existence of a least finite algebraic support over generated intermediate fields, and `algebraicSupport_base_mul` verifies invariance under nonzero base-field scaling, in typed Mathlib. | Internalize the algebraic constructions and establish the stated ZF and ZFA choice implications. |
 
+## First-order ZF proofs for Palomar
+
+The [standalone Lean 4.36 snapshot](https://github.com/frederico-cancado/AC-zoo-results/tree/d724c4609e278653908fe3f23ed07957f2c0e6fb) contains two independently stated Challenges. Its [source index](https://github.com/frederico-cancado/AC-zoo-results/blob/d724c4609e278653908fe3f23ed07957f2c0e6fb/INDEX.md) maps the proofs back to this archive and to the pinned OpenAI sources.
+
+- [Nielsen–Schreier](https://github.com/frederico-cancado/AC-zoo-results/blob/d724c4609e278653908fe3f23ed07957f2c0e6fb/NS/Solution.lean) checks `derives_nielsenSchreierIffAC` and `derives_normalNielsenSchreierIffAC`. Its reversal uses an eight-element group. The separate splitting result in the preprint is outside this comparison.
+- [Fixed-field bases](https://github.com/frederico-cancado/AC-zoo-results/blob/d724c4609e278653908fe3f23ed07957f2c0e6fb/Basis/Solution.lean) checks `derives_fixedFieldBasisIffAC`. The same field is used for all vector spaces in the antecedent of the reversal.
+
+For each comparison, Lean proves equality of the ZF theories in both encodings and checks the closed sentences by reflexivity. The [axiom audit](https://github.com/frederico-cancado/AC-zoo-results/blob/d724c4609e278653908fe3f23ed07957f2c0e6fb/Audit.lean) guards all three original results and their comparison declarations. The formal claims concern derivability from ZF. The Lean metatheory uses `propext`, `Classical.choice` and `Quot.sound`.
+
+Both full checks in the [16 December 2026 GitHub run](https://github.com/frederico-cancado/AC-zoo-results/actions/runs/49712712388) passed with Lean, con-ron and NanoDa. This is a mechanical preflight. Registration and independent mathematical review are separate steps.
+
+## Other packages and build instructions
+
 The [mathlib review package](mathlib-review/README.md) isolates two small results on integer rotations and independent families with bounded support. It pins Lean 4.37.0.
 
 Run these commands from the repository root with Elan on `PATH`.
