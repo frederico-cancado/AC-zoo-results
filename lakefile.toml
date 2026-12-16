@@ -1,0 +1,19 @@
+name = "ACZoo"
+defaultTargets = ["NS.Solution", "Basis.Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ACZoo"
+globs = ["ACZoo.+"]
+
+[[lean_lib]]
+name = "NS"
+globs = ["NS.+"]
+
+[[lean_lib]]
+name = "Basis"
+globs = ["Basis.+"]

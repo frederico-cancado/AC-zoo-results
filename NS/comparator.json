@@ -1,0 +1,13 @@
+{
+  "challenge_module": "NS.Challenge",
+  "solution_module": "NS.Solution",
+  "theorem_names": [
+    "ACZoo.NS.InternalNSEquivalence.derives_nielsenSchreierIffAC",
+    "ACZoo.NS.InternalNSEquivalence.derives_normalNielsenSchreierIffAC"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

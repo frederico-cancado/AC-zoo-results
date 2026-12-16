@@ -1,83 +1,110 @@
-# AC zoo research: choice and cardinal order
+# Three equivalences with the axiom of choice over ZF
 
-**Frederico Cançado — articles and preliminary research**
+Frederico Cançado · AC ZOO
 
-[Lean formalizations and checked coverage](lean/README.md)
+Let NS be the assertion that every subgroup of a free group is free. Let
+NSₙ be the same assertion restricted to normal subgroups. For a fixed
+commutative field F with 0 ≠ 1, let B(F) mean that every vector space over F
+has a Hamel basis. The following statements are proved in the first-order
+language of set theory.
 
-## Bases over one fixed field and the axiom of choice
+| Result | Independent statement | Proof in Lean |
+| --- | --- | --- |
+| ZF ⊢ NS ↔ AC | [Nielsen–Schreier](NS/Challenge.lean) | [`derives_nielsenSchreierIffAC`](ACZoo/Part26.lean#L1161) |
+| ZF ⊢ NSₙ ↔ AC | [Normal subgroups](NS/Challenge.lean) | [`derives_normalNielsenSchreierIffAC`](ACZoo/Part26.lean#L1166) |
+| ZF ⊢ ∀ F (Field(F) → (B(F) ↔ AC)) | [Fixed-field bases](Basis/Challenge.lean) | [`derives_fixedFieldBasisIffAC`](ACZoo/Part23.lean#L2294) |
 
-**Frederico Cançado · Research preprint · 7 December 2026**
+The quantifier on F is outside the equivalence. For example, the assertion
+that every vector space over the two-element field has a basis already
+implies choice. No ordering of F is given.
 
-Fix a field $F$. Does the existence of a Hamel basis in every vector space over $F$ imply the axiom of choice? This preprint gives a proof in pure ZF that uses the same field throughout, including when $F$ is the two-element field or the rationals. The proof was developed with AI assistance and awaits independent mathematical review.
+## What Lean checks
 
-[Read the five-page preprint](articles/2026-12-07-fixed-field-bases/fixed-field-bases.pdf) · [Manuscript source](articles/2026-12-07-fixed-field-bases/fixed-field-bases.md) · [Literature check](articles/2026-12-07-fixed-field-bases/literature-check.md) · [Weak Choice Atlas entry](https://frederico-cancado.github.io/weak-choice-atlas/#principle/vector_basis_fixed_field?theory=ZF&research=1)
+The formulas quantify over the sets of a model, including its groups, maps,
+fields, vector spaces and bases. The proofs first establish the equivalences
+in every model of ZF. Completeness then gives the existence of finite
+natural-deduction proofs. The parameter `n` in `∃ n, Derives (ZF.at n) …`
+counts variables in the proof context. Each conclusion is a closed sentence.
+The code does not print a derivation tree.
 
-## Article — 14 October 2026 (corrected 15 October 2026)
+Choice is absent from the object theory ZF. In the surrounding Lean
+metatheory these results use `propext`, `Classical.choice` and `Quot.sound`.
+The definitions of the calculus, Separation and Replacement are included
+in each independent statement so that a reader can inspect the premises.
 
-### Algebraic closures: existence without uniqueness
+### Nielsen–Schreier
 
-[Read the 14-page article](articles/2026-10-14-algebraic-closures/algebraic_closures.pdf) · [Proofs, supplement, sources and research record](articles/2026-10-14-algebraic-closures/) · [Related articles](articles/2026-10-14-algebraic-closures/RELATED_ARTICLES.md) · [Website](https://frederico-cancado.github.io/weak-choice-atlas/articles/algebraic-closures/)
+With choice, take a connected transversal of the cosets. The proof uses a
+wreath product to extend assignments on the Schreier generators and proves
+uniqueness by generation. Conversely, it suffices to assume freeness for
+normal subgroups. An eight-element group detects which inputs affect an
+evaluation. Finite dependence gives finite sets meeting the fibers of a
+surjection. A reduction in pure ZF yields choice.
 
-Relative to Con(ZF), a pure-ZF symmetric model separates universal existence of algebraic closures from their conditional uniqueness, even with dependent choice. Under existence, uniqueness is equivalent to the stated finite-group projection and finite-torsor compactness principles; existence and uniqueness together imply choice for arbitrary families of nonempty finite sets. The reverse implication from uniqueness to existence over pure ZF remains unresolved here.
+The [1 December preprint](https://github.com/frederico-cancado/AC-zoo-results/blob/5de22fd6e142abc5d30b7397398cb6e9c7599b78/articles/2026-12-01-nielsen-schreier/Nielsen-Schreier-and-Choice-preprint.pdf)
+uses cyclic weights in the reverse direction. The statements selected here
+are both equivalences on page 1. The separate splitting assertion on page 3
+is outside this comparison.
 
-Version **2026-10-15.1** is a preliminary preprint with complete proofs, a 33-page technical supplement, and two unchanged related papers redistributed under CC BY 4.0. Internal audits used AI assistance and are not external peer review or formal verification. No worldwide novelty certification is claimed.
+### Bases over one fixed field
 
-## Latest complete report — 7 October 2026
+The reverse implication uses a basis for the kernel of a fiber-sum map.
+It gives sections of surjections for which the domain embeds in the power
+set of an ordinal. These sections suffice for choice in ZF. In the other
+direction, well-order the vectors and construct a basis by transfinite
+recursion. The [7 December preprint](https://github.com/frederico-cancado/AC-zoo-results/tree/74eb32d5a90f63ab8896a0d6ad2cd91f6c50abaa/articles/2026-12-07-fixed-field-bases)
+and the Lean development give different constructions in parts of the proof.
 
-[Read the 40-page PDF](reports/2026-10-07/Complete_research_results.pdf) · [Report and editable sources](reports/2026-10-07/) · [Source and evidence archive](reports/2026-10-07/complete-research-source-and-evidence.zip)
+## Reproduce the checks
 
-Version **2026-10-07.1** consolidates the finite-basis, NDS and cardinal-antichain consequences; BPI and order-extension obstruction; explicit compactness witnesses; cardinal arithmetic and choice consequences; parameter and Ramsey spectra; a finite-order extension; and earlier permutation-model criteria and counterexamples. The source archive includes **201 supporting mathematical and verification records**.
+Install [Lean with elan](https://lean-lang.org/install/). From a checkout
+of this branch, run the following commands in the directory containing
+`lean-toolchain`. Lake selects Lean 4.36.0. The manifest fixes Mathlib at
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
-OpenAI's partition-principle construction is the external source. The report separates cited theorems, additional audited deductions, conditional statements and open questions. General PP ⇒ NDS is not established here; PP and BPI remain unresolved in the finite-order extension. The report is preliminary and AI-assisted; separate AI audits are not independent human peer review. Full formalization and worldwide novelty certification are not claimed.
+```sh
+lake exe cache get
+lake build NS.Solution Basis.Solution
+lake env lean Audit.lean
+```
 
-[Verification record](reports/2026-10-07/DOCUMENT_CHECK.txt) · [Citation metadata](reports/2026-10-07/CITATION.cff) · [Version history](VERSION_HISTORY.txt) · [Checksums](SHA256SUMS.txt)
+The audit checks all three original derivations and their three Palomar
+counterparts against the axiom list above. To compare the declarations with the two
+independent statements, use Linux with working bubblewrap and user namespaces.
 
-For a fixed citation, use the named author, report title, version and exact GitHub commit. No DOI is assigned. The original material is under CC BY 4.0 to the extent the contributor holds rights; see [LICENSE](LICENSE). Preserve the OpenAI construction attribution and AI-assistance disclosure.
+```sh
+lake comparator --config NS/comparator.json
+lake comparator --config Basis/comparator.json
+```
 
-## Earlier focused note — version 0.1
+Each Challenge file contains the definitions and an intentional `sorry`
+in place of each proof. The [NS Solution](NS/Solution.lean)
+and [basis Solution](Basis/Solution.lean) import only the proof modules.
+Each proves that the displayed ZF axioms and both schemes give the same
+theory as the archived development. Lean verifies that the corresponding
+sentences are definitionally equal by reflexivity. This lets the two
+standalone statements use their own namespaces while retaining the original
+theorems and their proofs.
+Comparator checks that the selected types agree, that the proofs check,
+and that their dependencies use only the permitted axioms. The statement
+files must be checked separately from the Solutions, since the names agree.
 
-The earlier PDF and LaTeX remain unchanged below. Its narrower status statements should be read in their original context; the complete report supplies the current research status.
+## Sources and attribution
 
-### Finite cardinal bases in the OpenAI partition-principle model
+The [proof index](INDEX.md) maps the Lean modules to the pinned
+[AC ZOO development](https://github.com/frederico-cancado/AC-zoo-results/tree/04d3af99628826b4511d8ea2eafb77d6b1573db2/lean/partition-model).
+The port groups related files into sections, introduces Lean module headers,
+exposes definitions needed in public statements, and omits unrelated
+developments and intermediate diagnostic commands. It preserves the names of
+the three conclusions. The two [NS](NS/formalization.yaml) and
+[basis](Basis/formalization.yaml) records document the sources, related work,
+differences from the manuscripts and use of AI. Neither record claims
+priority or independent mathematical review.
 
-**Version 0.1 — preliminary research note, 7 October 2026.**
-
-[Read the paper (PDF)](Finite_cardinal_bases_v0_1.pdf) · [LaTeX source](Finite_cardinal_bases_v0_1.tex)
-
-This note extracts a finite coinitial basis property for the injection order on cardinalities from the stronger structural hypotheses of OpenAI’s partition-principle model. The consequences include NDS (no infinite strictly decreasing sequence of cardinalities) and the absence of infinite set-sized cardinal antichains, in the same model in which the axiom of choice fails.
-
-### Contribution and dependencies
-
-The model construction and the resolution of the partition-principle problem belong to **OpenAI**, in *The Partition Principle does not imply Choice*. This note proves an abstract finite-basis implication from the homogeneous-image hypotheses and applies it to the cited construction. It also records further cardinal-order consequences and open research questions.
-
-The source is pinned to [OpenAI/math commit adc7f1241b42e322a6451854ab7e4b4c146bf78a](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a). See the [source manuscript](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf). No third-party manuscript or Lean source is redistributed here.
-
-The note does **not** prove the unrestricted implications PP ⇒ NDS or PP ⇒ FB, and it does not claim an independently constructed model. The historical references and exact dependencies appear in the paper.
-
-### Status and attribution
-
-This is a preliminary draft for review, not a peer-reviewed publication. It was prepared with substantial OpenAI Codex assistance in proof development, checking, literature searches, and drafting. The new deductions are not Lean-formalized. A bounded search completed on 7 October 2026 found no earlier publication of the central application; this is not a certification of worldwide priority or novelty.
-
-Author: **Frederico Cançado** ([@frederico-cancado](https://github.com/frederico-cancado)). No DOI is assigned. For a fixed version, cite the author, paper title, version, and the specific release or commit URL.
-
-### Supporting records
-
-- [Literature search](LITERATURE_SEARCH_2026-10-07.txt): dated search scope and limitations.
-- [OpenAI source audit](OPENAI_SOURCE_AUDIT_2026-10-07.txt): pinned source and attribution checks.
-- [Mathematical review](MATHEMATICAL_REVIEW_2026-10-07.txt): separate AI-assisted proof audit, not human peer review.
-- [Document check](DOCUMENT_CHECK.txt): compilation and visual inspection record.
-- [Version history](VERSION_HISTORY.txt) and [file checksums](SHA256SUMS.txt).
-
-Some audit records refer to retained local working files that are not distributed in this repository. The paper itself contains the arguments and bibliography.
-
-### Rebuilding
-
-Compile the LaTeX source twice with pdfLaTeX to resolve references. It uses standard mathematics and document-layout packages.
-
-### License
-
-Except where otherwise stated, the original material in this repository, including the paper PDF, its LaTeX source, and research notes, is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), to the extent the contributor holds rights in it. See [LICENSE](LICENSE) for the full terms.
-
-For attribution, credit **Frederico Cançado** (GitHub: **frederico-cancado**), identify the paper title and version, and link to [this repository](https://github.com/frederico-cancado/AC-zoo-results). Include a license link and indicate changes, as required by CC BY 4.0. This permits sharing and adaptation, including commercial reuse, under those terms.
-
-Third-party material retains its own terms. This license concerns protected expression; it does not assert exclusive rights over mathematical ideas or results. The attribution to OpenAI's model construction and the AI-assistance disclosure above remain applicable.
+Original AC ZOO material by Frederico Cançado is distributed under
+[CC BY 4.0](LICENSE) to the extent the author holds the relevant rights.
+OpenAI's [partition-principle formalization](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/SetTheory/PartitionConsistency)
+supplies the logic, ZF axioms, completeness argument and related definitions
+excerpted and adapted in [Foundations](ACZoo/Foundations.lean) and the two
+Challenge files. These contributions retain their [Apache 2.0 terms](third_party/openai/LICENSE).
+Mathlib is an external [Apache 2.0 dependency](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE).

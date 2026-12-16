@@ -1,0 +1,30 @@
+name: Palomar verification for the two ZF results
+on:
+  push:
+    branches: ["palomar/zf-choice"]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  ns:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: aczoozfns001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"NS/comparator.json","formalization_metadata_path":"NS/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  basis:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: aczoozfbf001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Basis/comparator.json","formalization_metadata_path":"Basis/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

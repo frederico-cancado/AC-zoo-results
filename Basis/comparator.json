@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Basis.Challenge",
+  "solution_module": "Basis.Solution",
+  "theorem_names": [
+    "ACZoo.Basis.InternalFixedFieldBasisEquivalence.derives_fixedFieldBasisIffAC"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

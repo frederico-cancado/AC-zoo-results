@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nielsen–Schreier and its normal-subgroup form are equivalent to choice over ZF"
+  description: >-
+    The Nielsen–Schreier theorem says that every subgroup of a free group is
+    free. This Lean formalization proves that first-order Zermelo–Fraenkel
+    set theory derives the equivalence of this assertion with the axiom of
+    choice. It also proves the equivalence when the assertion is restricted
+    to normal subgroups. The two results apply to arbitrary sets of
+    generators. Freeness is expressed by the universal mapping property.
+  authors: ["Frederico Cançado"]
+  responsible_maintainers: ["Frederico Cançado"]
+  license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03E25", "20E05", "03B35"]
+
+sources:
+  - title: "Nielsen–Schreier and the axiom of choice over ZF"
+    authors: ["Frederico Cançado"]
+    type: "preprint"
+    id: "https://github.com/frederico-cancado/AC-zoo-results/blob/5de22fd6e142abc5d30b7397398cb6e9c7599b78/articles/2026-12-01-nielsen-schreier/Nielsen-Schreier-and-Choice-preprint.pdf"
+    location: "Version 1, 1 December 2026, theorem on page 1"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: >-
+      Both equivalences are stated together on the first page. The preprint
+      describes AI assistance. The Lean reversal uses a different selection
+      argument, described below.
+  - title: "Nielsen-Schreier implies choice"
+    authors: ["Matthew A. Niemiro"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/2612.02977v1"
+    location: "Section 4, Theorem 4.1"
+    relationship: "background"
+    note: >-
+      This work gives a proof of the reversal via abelian cohomology.
+      The present formalization does not claim to verify that proof.
+
+related_formalizations:
+  - id: "https://github.com/frederico-cancado/AC-zoo-results/blob/04d3af99628826b4511d8ea2eafb77d6b1573db2/lean/partition-model/InternalNSEquivalence.lean"
+    relationship: "adapts"
+    note: >-
+      This project contains a Lean 4.36 port of the AC ZOO first-order proof
+      and its dependencies. The original declarations retain their names.
+      The comparison uses separately named copies of the formulas.
+      Each Solution proves that the axiom sets coincide and that each
+      closed conclusion agrees by definitional equality.
+  - id: "https://github.com/frederico-cancado/AC-zoo-results/blob/e731555dbce4a0e105f5e76d29c47067d225e73d/lean/nielsen-schreier/NielsenSchreierChoice.lean"
+    relationship: "other"
+    note: >-
+      The earlier typed proof uses excluded middle and unique choice in a
+      common Lean universe and follows the cyclic-weight argument. The
+      present theorems concern derivability in the language of membership.
+  - id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/SetTheory/PartitionConsistency/Logic/Completeness.lean"
+    relationship: "builds-on"
+    note: >-
+      OpenAI's The Partition Principle does not imply Choice supplies
+      the first-order syntax, natural deduction, ZF, and completeness
+      development. The adapted files retain their Apache-2.0 terms.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/FreeGroup/NielsenSchreier.lean"
+    relationship: "other"
+    note: >-
+      David Wärn's Mathlib formalization proves ordinary subgroup freeness
+      in Lean. The present object-theory equivalences require explicit
+      treatment of both implications inside first-order set theory.
+  - id: "https://changkun.de/axiom-of-choice/en/src/lean/AC/Ch08/FreeGroup.lean.html"
+    relationship: "other"
+    note: >-
+      The Lean companion to The Axiom of Choice includes the ordinary
+      theorem and a choice-for-pairs consequence. This is a comparison
+      with related work, outside the dependency chain.
+
+status:
+  scope: >-
+    Two closed sentences are treated. The subgroup carrier is included in
+    the ambient carrier and its group table uses the ambient multiplication
+    and identity. Normality means closure under ambient conjugation. An
+    internal injection of generators must extend every internal assignment
+    uniquely to a group homomorphism into any internal group. Empty and
+    infinite bases are allowed. The proof verifies both equivalences in
+    arbitrary models of pure ZF. Completeness yields existence of finite
+    natural-deduction derivations without assuming choice in the object
+    theory. The three listed Lean axioms are used in the metatheory.
+    The proof does not extract a concrete derivation tree.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents developed arguments, wrote and revised Lean proofs,
+        ran builds and axiom checks, and prepared the module port and
+        separate Challenge. Lean and Mathlib provided the checking environment.
+      prompting_notes: >-
+        The research author requested a full first-order ZF formalization,
+        including verification of the scope of the existing typed result.
+  notes: >-
+    Frederico Cançado directed this research and reports that ChatGPT
+    versions 6.0 through 6.3 developed the informal proofs and that versions
+    6.2 and 6.3 carried out most of the Lean formalization. Codex agents
+    prepared this submission. The model history is based on the author's
+    account. No independent record of every session is available.
+
+fidelity:
+  divergences: >-
+    The preprint selects by comparing cyclic rotations weighted by integers.
+    The first-order proof uses a common parity kernel, an eight-element group
+    and finite dependence to find finite sets meeting the fibers of a
+    surjection. It then invokes a section argument in pure ZF. In the other
+    direction, choice supplies a connected coset transversal and the proof
+    uses a wreath product to establish the universal property of the
+    Schreier generators. The separate local splitting statement on page 3
+    of the preprint is outside these two results. The formal claims are
+    specifically about the displayed set-theoretic encodings. No extension
+    to theories with atoms or without Foundation is asserted.
+
+review:
+  status: "unchecked"
+  notes: >-
+    The author reports studying the informal proof and checking the
+    mathematical statements. This does not establish an independent review.
+    The archive records Lean compilation and guarded checks of axiom
+    dependencies. Automated source comparisons and compilation checks are
+    part of the development workflow. Independent human review of the proof
+    and its statement correspondence has not been established. Novelty and
+    priority remain unverified.
+
+alignment:
+  namespace: "ACZoo.NS.InternalNSEquivalence"
+  statements:
+    - source: "Cançado, page 1, AC iff NS"
+      lean: "ACZoo.NS.InternalNSEquivalence.derives_nielsenSchreierIffAC"
+      module: "NS.Solution"
+      status: "proved"
+      note: "ZF derives the equivalence for all subgroups of all free groups."
+    - source: "Cançado, page 1, AC iff NS for normal subgroups"
+      lean: "ACZoo.NS.InternalNSEquivalence.derives_normalNielsenSchreierIffAC"
+      module: "NS.Solution"
+      status: "proved"
+      note: "The restriction to normal subgroups alone still implies full choice over ZF."
+
+acknowledgements: >-
+  Frederico Cançado's original AC ZOO material is covered by CC BY 4.0
+  to the extent stated in its source terms. OpenAI's partition-principle
+  formalization and Mathlib retain their Apache-2.0 terms. The project
+  uses Lean, Mathlib and OpenAI Codex.

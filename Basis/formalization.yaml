@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bases over one fixed field and the axiom of choice over ZF"
+  description: >-
+    Fix any commutative field F with distinct zero and one. The assertion
+    that every vector space over F has a Hamel basis is equivalent to the
+    axiom of choice. This Lean formalization proves that first-order
+    Zermelo–Fraenkel set theory derives this equivalence for each field
+    separately. In the implication to choice the same field is used
+    throughout, including when F has only two elements.
+  authors: ["Frederico Cançado"]
+  responsible_maintainers: ["Frederico Cançado"]
+  license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.LO", "math.RA"]
+  msc2020: ["03E25", "15A03", "03B35"]
+
+sources:
+  - title: "Bases over one fixed field and the axiom of choice"
+    authors: ["Frederico Cançado"]
+    type: "preprint"
+    id: "https://github.com/frederico-cancado/AC-zoo-results/blob/74eb32d5a90f63ab8896a0d6ad2cd91f6c50abaa/articles/2026-12-07-fixed-field-bases/fixed-field-bases.md"
+    location: "7 December 2026, opening theorem and Sections 1–4"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: >-
+      The opening theorem states the equivalence for a single prescribed
+      field. The preprint records AI assistance and pending independent review.
+  - title: "Bases over a fixed field and the axiom of choice"
+    authors: ["Zihao Guo"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/2612.11596v1"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: >-
+      This preprint also proves the fixed-field implication to choice via
+      a retraction onto finite-rank matrices. Its proof and its separate
+      result about a model with atoms are outside this formalization.
+
+related_formalizations:
+  - id: "https://github.com/frederico-cancado/AC-zoo-results/blob/04d3af99628826b4511d8ea2eafb77d6b1573db2/lean/partition-model/InternalFixedFieldBasisEquivalence.lean"
+    relationship: "adapts"
+    note: >-
+      This project contains a Lean 4.36 port of the AC ZOO derivation
+      and its dependencies. The original declarations retain their names.
+      The comparison uses separately named copies of the formulas.
+      Each Solution proves that the axiom sets coincide and that each
+      closed conclusion agrees by definitional equality.
+  - id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/SetTheory/PartitionConsistency/Logic/Completeness.lean"
+    relationship: "builds-on"
+    note: >-
+      OpenAI's The Partition Principle does not imply Choice supplies the
+      first-order syntax, natural deduction, ZF, and completeness development.
+      The adapted files retain their Apache-2.0 terms.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Basis/VectorSpace.lean"
+    relationship: "other"
+    note: >-
+      Mathlib proves ordinary existence of a vector-space basis in
+      Module.Basis.exists_basis. Here the existence assertion is encoded in
+      the membership language so its strength over ZF can be compared with
+      choice.
+  - id: "https://changkun.de/axiom-of-choice/en/src/lean/AC/Ch08/Basis.lean.html"
+    relationship: "other"
+    note: >-
+      The Lean companion to The Axiom of Choice treats basis selection
+      using a well-order and Hamel bases of the reals. These are related
+      formalizations outside the dependency chain.
+
+status:
+  scope: >-
+    A single closed sentence universally quantifies over the six components
+    of the field presentation. Every vector-space table over that field is
+    considered, with each valid table for evaluating finite linear
+    combinations. A basis is a subset satisfying spanning and independence.
+    The lengths belong to the model's own natural numbers. Positions in a
+    combination are mapped injectively to basis elements. A combination
+    giving vector zero must have all coefficients equal to scalar zero.
+    The quantifiers allow the zero space, empty sums and arbitrary dimension.
+    No simultaneous assignment of bases to all spaces is assumed. The proof
+    establishes validity in every model of pure ZF and uses completeness to
+    obtain existence of a finite first-order derivation. The three Lean
+    axioms listed below are used in the metatheory. Choice is absent from
+    the object-theory premises. No explicit derivation tree is extracted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents developed arguments, wrote and revised the Lean proofs,
+        ran builds and axiom checks, and prepared the module port and
+        separate Challenge. Lean and Mathlib provided the checking environment.
+      prompting_notes: >-
+        The research author requested formalization of the fixed-field
+        result over ZF and verification against the archived Lean work.
+  notes: >-
+    Frederico Cançado directed this research and reports that ChatGPT
+    versions 6.0 through 6.3 developed the informal proofs and that versions
+    6.2 and 6.3 carried out most of the Lean formalization. Codex agents
+    prepared this submission. The model history is based on the author's
+    account. No independent record of every session is available.
+
+fidelity:
+  divergences: >-
+    The proof obtains a coded basis for a kernel of a fiber-sum map and
+    derives sections of surjections whose domains embed in power sets of
+    ordinals. These sections imply choice in pure ZF. The converse constructs
+    a basis by a greedy recursion along a well-order. This establishes the
+    encoded main theorem without certifying every step of the manuscript's
+    product-basis allocation argument or its use of Zorn's lemma. Earlier
+    archive drafts conflated the scalar and vector zero in the independence
+    condition. The selected statement distinguishes them. The result is
+    confined to the displayed membership-language encodings, and does not
+    assert that external Lean bases belong to arbitrary models of ZF.
+    No claim is made for theories with atoms or without Foundation.
+
+review:
+  status: "unchecked"
+  notes: >-
+    The author reports studying the informal proof and checking the
+    mathematical statements. This does not establish an independent review.
+    The archive records Lean compilation, guarded axiom checks and
+    comparisons of the encodings in a concrete model. The independent
+    end-to-end review of the encodings and the informal mathematics remains
+    open. Automated source comparisons and builds are part of development.
+    Novelty and priority remain unverified.
+
+alignment:
+  namespace: "ACZoo.Basis.InternalFixedFieldBasisEquivalence"
+  statements:
+    - source: "Cançado, opening theorem, both directions for each fixed field"
+      lean: "ACZoo.Basis.InternalFixedFieldBasisEquivalence.derives_fixedFieldBasisIffAC"
+      module: "Basis.Solution"
+      status: "proved"
+      note: "ZF derives the equivalence for every individual field satisfying the field predicate."
+
+acknowledgements: >-
+  Frederico Cançado's original AC ZOO material is covered by CC BY 4.0
+  to the extent stated in its source terms. OpenAI's partition-principle
+  formalization and Mathlib retain their Apache-2.0 terms. The project
+  uses Lean, Mathlib and OpenAI Codex.
